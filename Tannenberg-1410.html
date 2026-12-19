@@ -1,0 +1,154 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tannenberg, 1410</title><style>
+  *{box-sizing:border-box}body{margin:0;color:#f0ead6;background:#1a1710;font:14px system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}header,footer{padding:11px 3vw}header,section,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #4a4030}h1,h2,h3{font:normal 24px Georgia;margin:0;color:#ffd98e}h1{letter-spacing:1px}small,.fine{color:#c4b89a;font-size:12px}button,select{color:#f0ead6;background:#3a3220;border:1px solid #6a5c3e;padding:7px 10px;font:inherit;border-radius:5px;cursor:pointer}button:hover,.on,#play{color:#241f12;background:#ffd98e}button:focus-visible,select:focus-visible{outline:2px solid white}#play{min-width:72px}main{position:relative;flex:1;min-height:320px;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#tools{position:absolute;bottom:8px;right:8px}#hint{position:absolute;bottom:8px;left:9px;padding:5px 8px;background:#14110ae8;pointer-events:none}#card{position:absolute;top:38px;right:8px;width:min(340px,90%);background:#221d12f7;padding:14px;border-left:3px solid #e8c877;box-shadow:0 6px 20px #14110a66}#card button,dialog button{float:right}p{line-height:1.42;margin:6px 0 10px}#story{min-height:2.9em}#date{color:#ffe1a0;font-size:13px;font-weight:600}input{flex:1;min-width:55px;width:70px;accent-color:#e8c877}nav{margin:8px 0}#scene{max-width:230px}nav button{flex:1;white-space:nowrap}dialog{background:#241f12;color:#f0ead6;border:1px solid #be9b67;padding:22px;width:min(650px,94vw);max-height:88vh;line-height:1.55}dialog::backdrop{background:#0c0a06bc}a{color:#ffd99e}li{margin:5px 0}#error{margin:8px;color:#ffb9a4}#count{font:14px Georgia;color:wheat}#key{display:flex;gap:10px;font-size:13px}@media(max-width:720px){body{font-size:12px}header,footer{padding:7px 9px}button,select{padding:6px 7px}h1,h2,h3{font-size:19px}}
+</style></head>
+<body><header><div><a href="./index.html" style="display:block;font:11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:inherit;opacity:.6;text-decoration:none;margin-bottom:3px">← Battle Catalogue</a><h1>Tannenberg, 1410</h1><small>PRUSSIA · 15 JULY 1410</small></div><div id="count">15 July 1410</div><button id="help">Field notes</button></header><main><canvas id="map"></canvas><div id="tools"><button id="zoomIn">+</button><button id="zoomOut">-</button><button id="reset">Reset</button></div><div id="hint">Drag to pan, scroll to zoom, click a unit.</div><aside id="card" hidden><button id="close">x</button><h3 id="unit"></h3><p id="desc"></p><p id="date"></p></aside></main><footer><div id="story">15 July 1410. The largest battle Europe has yet seen. The Teutonic Order anchors its right on the village of Grunwald; King Władysław II Jagiełło and Vytautas, Grand Duke of Lithuania, face them on the open plain between the two villages. The Order's white banner is already advancing.</div><nav><button id="play">Play</button><input id="speed" type="range" min="0.5" max="3" step="0.25" value="1" aria-label="Speed"><select id="scene" aria-label="Chapter"></select><button id="prev">Prev</button><button id="next">Next</button></nav><div id="key"><span style="color:#e8e8e8">■ Teutonic Order</span><span style="color:#ff8a7a">■ Polish-Lithuanian coalition</span><span style="color:#ffd98e">■ Lithuanian heavy cavalry</span></div></footer><div id="error" hidden></div>
+<dialog id="notes"><h3>Field notes</h3><p><b>Why Tannenberg mattered.</b> The Battle of Grunwald — Tannenberg — was the largest battle in Europe up to that time, and it decided the balance of power in Eastern Europe for a generation. The Teutonic Order never recovered its initiative; the Polish-Lithuanian union became the dominant state between the Baltic and the Black Sea.</p><p><b>The history.</b> On 15 July 1410 the armies of Poland, Lithuania, and their Tatar allies met the Order near the villages of Grunwald and Stębark in Prussia. The coalition — under King Władysław II Jagiełło and Vytautas — outnumbered the Order, though the numbers in the chronicles are much debated. The fighting was a single terrible day of close combat.</p><p><b>The feigned retreat.</b> Vytautas's Tatar light cavalry pretended to flee, drawing knights out of the Order's battle line in pursuit. When the pursuit had broken the line, the Lithuanian heavy cavalry struck the exposed flank. The manoeuvre is the battle's decisive stroke — and the reason the Order's centre collapsed.</p><p><b>The Grand Master.</b> Ulrich von Jungingen, Grand Master of the Order, was killed in the fighting, along with most of the Order's senior leadership. The Order's banner — the black field with the white cross — was captured. It survives today in Turin as the "Banner of Vytautas."</p><p><b>The aftermath.</b> The First Peace of Thorn (1411) left the Order with most of its conquests but lost Lithuania and faced a Samogitian uprising; the siege of Marienburg (1410) failed. The Order kept Prussia — but it kept it as a second-rank power, and the "golden age" of the Order's expansion was over.</p><p class="fine">Schematic visualization, not to scale. Sources: Jan Długosz, Historia Polonica; Wigand von Marburg; the annals of the Polish-Lithuanian coalition.</p><button id="closeNotes">Close</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('map'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){DPR=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);draw();}
+window.addEventListener('resize',resize);
+const view={x:0,y:0,z:1};
+function fit(){view.z=Math.min(W/1000,H/640);view.x=(W-1000*view.z)/2;view.y=(H-640*view.z)/2;}
+function sx(x){return x*view.z+view.x;}
+function sy(y){return y*view.z+view.y;}
+// ---- terrain (schematic, 1000x640 world) ----
+function drawTerrain(){
+  cx.fillStyle='#2a2418';cx.fillRect(0,0,W,H);
+  // ploughed fields: faint parallel stripes across the plain
+  cx.strokeStyle='rgba(90,76,51,0.35)';cx.lineWidth=1*view.z;
+  for(let i=0;i<14;i++){const fy=30+i*45;cx.beginPath();cx.moveTo(sx(0),sy(fy));cx.lineTo(sx(1000),sy(fy+14));cx.stroke();}
+  // the stream below the battlefield
+  cx.strokeStyle='#3a5a6a';cx.lineWidth=3*view.z;
+  cx.beginPath();cx.moveTo(sx(0),sy(560));cx.lineTo(sx(300),sy(540));cx.lineTo(sx(620),sy(575));cx.lineTo(sx(1000),sy(555));cx.stroke();
+  // the village of Grunwald (Tannenberg): cluster of roofs on the right
+  cx.fillStyle='#4a3a22';
+  const vx=905,vy=290;
+  for(let i=0;i<7;i++){const rx=vx+((i*37)%55)-25,ry=vy+((i*53)%70)-30;cx.fillRect(sx(rx),sy(ry),14*view.z,10*view.z);}
+  // the church spire
+  cx.fillStyle='#5a4a2e';cx.fillRect(sx(vx+8),sy(vy-46),6*view.z,26*view.z);
+  // place names
+  cx.fillStyle='#d8cfae';cx.font=(12*view.z)+'px Georgia';cx.textAlign='center';
+  cx.fillText('Grunwald (Tannenberg)',sx(905),sy(240));
+  cx.fillText('Stębark',sx(120),sy(120));
+  cx.fillText('the battlefield',sx(500),sy(60));
+  cx.fillText('to Marienburg',sx(930),sy(600));
+  cx.fillText('the Polish camp',sx(120),sy(600));
+  cx.fillText('the stream',sx(300),sy(590));
+}
+// ---- units ----
+// side: 'T' Teutonic Order, 'P' Polish-Lithuanian coalition, 'L' Lithuanian heavy cavalry.
+const UNITS=[
+ {id:'orderline',name:'Teutonic battle line',side:'T',x:760,y:320,w:170,h:22,color:'#e8e8e8',desc:'The battle line of the Teutonic Order — knights, mounted sergeants, and foot companies, with the right anchored on the village of Grunwald. The heaviest cavalry force in Europe, and the most disciplined.',date:'Anchored on the village.'},
+ {id:'orderbanner',name:'The Order\'s banner and vanguard',side:'T',x:650,y:270,w:90,h:16,color:'#f5f5f5',desc:'The black banner with the white cross, carried at the head of the vanguard. Where the banner stands, the line holds; where it falls, the battle is lost. It will be captured and carried to Turin.',date:'Advancing first.'},
+ {id:'ulrich',name:'Ulrich von Jungingen, Grand Master',side:'T',x:790,y:295,w:70,h:14,color:'#ffffff',desc:'Grand Master of the Teutonic Order, commanding in person. He leads the Order\'s vanguard into the fight and is killed among his knights — the Order loses its head in a single day.',date:'Dies at Grunwald.'},
+ {id:'plauen',name:'Heinrich von Plauen, marshal',side:'T',x:800,y:345,w:70,h:14,color:'#d8d8d8',desc:'Marshal of the Order, wounded in the battle. He escapes to Marienburg and holds the Order\'s remaining lands through the siege that follows — the difference between defeat and dissolution.',date:'Escapes to Marienburg.'},
+ {id:'village',name:'The village of Grunwald',side:'T',x:920,y:300,w:60,h:18,color:'#c8b878',desc:'The village anchors the Order\'s right flank. Its roofs and church spire mark the boundary between the battlefield and the Order\'s lands — the ground the survivors will run toward.',date:'The Order\'s anchor.'},
+ {id:'polish',name:'Polish-Lithuanian coalition centre',side:'P',x:270,y:320,w:160,h:22,color:'#ff8a7a',desc:'The centre of the coalition — Polish crown knights and Lithuanian retinues under King Władysław II Jagiełło. It absorbs the Order\'s vanguard and gives ground deliberately.',date:'Facing the Order.'},
+ {id:'jagielo',name:'Władysław II Jagiełło',side:'P',x:240,y:295,w:70,h:14,color:'#ff9a8a',desc:'King of Poland, commanding the coalition. A convert from Lithuania himself, he fought the Order for two decades; at Grunwald he wins the battle that secures the union he built with Vytautas.',date:'Commands the coalition.'},
+ {id:'vytautas',name:'Vytautas, Grand Duke of Lithuania',side:'P',x:250,y:360,w:70,h:14,color:'#ffb0a0',desc:'Grand Duke of Lithuania, co-commander. His Tatar cavalry feigns flight to break the Order\'s line; his Lithuanian heavy cavalry delivers the blow. The captured Order\'s banner is named for him.',date:'Commands the right.'},
+ {id:'tatars',name:'Tatar light cavalry',side:'P',x:180,y:430,w:110,h:14,color:'#e87a5a',desc:'Tatar horse archers in the coalition\'s service. Their feigned retreat is the battle\'s decisive manoeuvre: they pretend to flee, drawing knights out of the Order\'s line — then wheel about and loose from the rear.',date:'Feigns flight.'},
+ {id:'lithcav',name:'Lithuanian heavy cavalry',side:'L',x:170,y:230,w:120,h:18,color:'#ffd98e',desc:'The heavy cavalry of Lithuania, held back on the coalition\'s left. When the Order\'s line is broken by the feigned retreat, they charge into the exposed flank — the hammer blow of Grunwald.',date:'Held for the flank.'}
+];
+// ---- chapters ----
+const CH=[
+ {t:'Both armies deploy',s:'15 July 1410. The largest battle Europe has yet seen. The Teutonic Order anchors its right on the village of Grunwald; King Władysław II Jagiełło and Vytautas face them on the open plain. The Order\'s white banner is already advancing.',
+  moves:[{id:'orderline',x:760,y:320},{id:'orderbanner',x:650,y:270},{id:'ulrich',x:790,y:295},{id:'plauen',x:800,y:345},{id:'village',x:920,y:300},{id:'polish',x:270,y:320},{id:'jagielo',x:240,y:295},{id:'vytautas',x:250,y:360},{id:'tatars',x:180,y:430},{id:'lithcav',x:170,y:230}]},
+ {t:'The Order\'s vanguard advances',s:'The Order\'s banner and vanguard charge the coalition centre. The battle line follows; the ground between the two armies fills with knights. The coalition centre absorbs the charge and gives ground deliberately.',
+  moves:[{id:'orderbanner',x:520,y:290},{id:'ulrich',x:560,y:300},{id:'orderline',x:730,y:320},{id:'polish',x:290,y:320},{id:'jagielo',x:260,y:300}]},
+ {t:'The Tatar feigned retreat',s:'Vytautas\'s Tatar light cavalry pretend to flee. Knights pour out of the Order\'s line in pursuit — the banner itself is drawn forward. The line is breaking, and no one on either side yet knows it is the trap.',
+  moves:[{id:'tatars',x:430,y:440},{id:'orderbanner',x:450,y:390},{id:'ulrich',x:490,y:380},{id:'plauen',x:500,y:360},{id:'orderline',x:720,y:320},{id:'polish',x:300,y:330}]},
+ {t:'The Lithuanian hammer',s:'The Tatars wheel about and loose from the rear. The Lithuanian heavy cavalry — held back until now — charge into the exposed flank of the Order. The coalition centre presses forward. The battle line is shattered.',
+  moves:[{id:'tatars',x:520,y:430},{id:'lithcav',x:470,y:260},{id:'orderbanner',x:470,y:370},{id:'ulrich',x:500,y:340},{id:'plauen',x:520,y:350},{id:'polish',x:400,y:330},{id:'vytautas',x:380,y:360}]},
+ {t:'The Grand Master falls',s:'Ulrich von Jungingen is killed among his knights, with most of the Order\'s senior leadership. The Order\'s banner — the black field with the white cross — is captured by the Lithuanians and carried away as a trophy.',
+  moves:[{id:'ulrich',x:500,y:310},{id:'orderbanner',x:505,y:300},{id:'lithcav',x:510,y:290},{id:'polish',x:430,y:320},{id:'jagielo',x:420,y:300},{id:'orderline',x:700,y:320},{id:'plauen',x:540,y:340}]},
+ {t:'The rout and the peace',s:'The remnants of the Order\'s army flee toward the fortified towns. The First Peace of Thorn (1411) leaves the Order with most of its conquests but lost Lithuania — and the initiative. The captured banner survives in Turin as the "Banner of Vytautas."',
+  moves:[{id:'orderline',x:830,y:320},{id:'plauen',x:870,y:330},{id:'village',x:920,y:300},{id:'polish',x:600,y:330},{id:'jagielo',x:580,y:310},{id:'vytautas',x:590,y:360},{id:'lithcav',x:640,y:300},{id:'tatars',x:620,y:420},{id:'ulrich',x:500,y:310},{id:'orderbanner',x:640,y:290}]}
+];
+// ---- state ----
+let cur=0, playing=false, raf=null, lastT=0;
+const pos={}; // id -> {x,y}
+UNITS.forEach(u=>pos[u.id]={x:u.x,y:u.y});
+let anim=null; // {from:{},to:{},t0,dur}
+
+function applyChapter(i,instant){
+  cur=Math.max(0,Math.min(CH.length-1,i));
+  const ch=CH[cur];
+  $('story').textContent=ch.s;
+  $('scene').value=String(cur);
+  const from={};UNITS.forEach(u=>from[u.id]={x:pos[u.id].x,y:pos[u.id].y});
+  const to={};UNITS.forEach(u=>to[u.id]={x:u.x,y:u.y});
+  ch.moves.forEach(m=>{if(to[m.id]){to[m.id].x=m.x;to[m.id].y=m.y;}});
+  if(instant){UNITS.forEach(u=>{pos[u.id].x=to[u.id].x;pos[u.id].y=to[u.id].y;});anim=null;}
+  else{anim={from,to,t0:performance.now(),dur:1600};}
+  draw();
+}
+
+function step(ts){
+  if(anim){
+    const k=Math.min(1,(ts-anim.t0)/anim.dur);
+    const e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    UNITS.forEach(u=>{pos[u.id].x=anim.from[u.id].x+(anim.to[u.id].x-anim.from[u.id].x)*e;pos[u.id].y=anim.from[u.id].y+(anim.to[u.id].y-anim.from[u.id].y)*e;});
+    if(k>=1)anim=null;
+  }
+  draw();
+  if(playing)raf=requestAnimationFrame(step);
+}
+
+function play(){playing=true;$('play').textContent='Pause';lastT=performance.now();raf=requestAnimationFrame(step);}
+function pause(){playing=false;$('play').textContent='Play';if(raf)cancelAnimationFrame(raf);}
+
+// ---- drawing ----
+function draw(){
+  if(!W||!H)return;
+  drawTerrain();
+  UNITS.forEach(u=>{
+    const p=pos[u.id];
+    const x=sx(p.x),y=sy(p.y),w=u.w*view.z,h=u.h*view.z;
+    cx.fillStyle=u.color;
+    cx.strokeStyle='#14110a';cx.lineWidth=1.5;
+    cx.fillRect(x-w/2,y-h/2,w,h);
+    cx.strokeRect(x-w/2,y-h/2,w,h);
+    if(view.z>0.55){cx.fillStyle='#14110a';cx.font=(9*view.z)+'px system-ui';cx.textAlign='center';cx.fillText(u.name.split('(')[0].trim().slice(0,18),x,y+h/2+11*view.z);}
+  });
+}
+
+// ---- interaction: pan/zoom/click ----
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;view.x=drag.vx+dx;view.y=drag.vy+dy;draw();});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved)pick(e);drag=null;});
+cv.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY<0?1.15:0.87;zoomAt(e.clientX,e.clientY,f);},{passive:false});
+function zoomAt(px,py,f){const nz=Math.max(0.3,Math.min(4,view.z*f));const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;view.z=nz;view.x=px-wx*nz;view.y=py-wy*nz;draw();}
+function pick(e){
+  const r=cv.getBoundingClientRect();const px=e.clientX-r.left,py=e.clientY-r.top;
+  const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;
+  let hit=null;
+  UNITS.forEach(u=>{const p=pos[u.id];if(Math.abs(wx-p.x)<u.w/2+6&&Math.abs(wy-p.y)<u.h/2+6)hit=u;});
+  if(hit){$('unit').textContent=hit.name;$('desc').textContent=hit.desc;$('date').textContent=hit.date;$('card').hidden=false;}
+  else{$('card').hidden=true;}
+}
+
+// ---- controls ----
+function buildScene(){const sel=$('scene');CH.forEach((c,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+c.t;sel.appendChild(o);});}
+$('play').addEventListener('click',()=>{playing?pause():play();});
+$('prev').addEventListener('click',()=>{applyChapter(cur-1);});
+$('next').addEventListener('click',()=>{applyChapter(cur+1);});
+$('scene').addEventListener('change',e=>{applyChapter(parseInt(e.target.value,10));});
+$('zoomIn').addEventListener('click',()=>zoomAt(W/2,H/2,1.25));
+$('zoomOut').addEventListener('click',()=>zoomAt(W/2,H/2,0.8));
+$('reset').addEventListener('click',()=>{fit();applyChapter(cur,true);});
+$('close').addEventListener('click',()=>{$('card').hidden=true;});
+$('help').addEventListener('click',()=>$('notes').showModal());
+$('closeNotes').addEventListener('click',()=>$('notes').close());
+
+// ---- boot ----
+try{
+  buildScene();
+  resize();fit();
+  applyChapter(0,true);
+  window.addEventListener('resize',()=>{resize();fit();draw();});
+}catch(err){$('error').hidden=false;$('error').textContent='Error: '+err.message;}
+</script></body></html>

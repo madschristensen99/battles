@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leipzig, 1813</title><style>
+  *{box-sizing:border-box}body{margin:0;color:#f0ead6;background:#1a1710;font:14px system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}header,footer{padding:11px 3vw}header,section,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #4a4030}h1,h2,h3{font:normal 24px Georgia;margin:0;color:#ffd98e}h1{letter-spacing:1px}small,.fine{color:#c4b89a;font-size:12px}button,select{color:#f0ead6;background:#3a3220;border:1px solid #6a5c3e;padding:7px 10px;font:inherit;border-radius:5px;cursor:pointer}button:hover,.on,#play{color:#241f12;background:#ffd98e}button:focus-visible,select:focus-visible{outline:2px solid white}#play{min-width:72px}main{position:relative;flex:1;min-height:320px;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#tools{position:absolute;bottom:8px;right:8px}#hint{position:absolute;bottom:8px;left:9px;padding:5px 8px;background:#14110ae8;pointer-events:none}#card{position:absolute;top:38px;right:8px;width:min(340px,90%);background:#221d12f7;padding:14px;border-left:3px solid #e8c877;box-shadow:0 6px 20px #14110a66}#card button,dialog button{float:right}p{line-height:1.42;margin:6px 0 10px}#story{min-height:2.9em}#date{color:#ffe1a0;font-size:13px;font-weight:600}input{flex:1;min-width:55px;width:70px;accent-color:#e8c877}nav{margin:8px 0}#scene{max-width:230px}nav button{flex:1;white-space:nowrap}dialog{background:#241f12;color:#f0ead6;border:1px solid #be9b67;padding:22px;width:min(650px,94vw);max-height:88vh;line-height:1.55}dialog::backdrop{background:#0c0a06bc}a{color:#ffd99e}li{margin:5px 0}#error{margin:8px;color:#ffb9a4}#count{font:14px Georgia;color:wheat}#key{display:flex;gap:10px;font-size:13px}@media(max-width:720px){body{font-size:12px}header,footer{padding:7px 9px}button,select{padding:6px 7px}h1,h2,h3{font-size:19px}}
+</style></head>
+<body><header><div><a href="./index.html" style="display:block;font:11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:inherit;opacity:.6;text-decoration:none;margin-bottom:3px">← Battle Catalogue</a><h1>Leipzig, 1813</h1><small>SAXONY · 16–19 OCTOBER 1813</small></div><div id="count">16–19 October 1813</div><button id="help">Field notes</button></header><main><canvas id="map"></canvas><div id="tools"><button id="zoomIn">+</button><button id="zoomOut">-</button><button id="reset">Reset</button></div><div id="hint">Drag to pan, scroll to zoom, click a unit.</div><aside id="card" hidden><button id="close">x</button><h3 id="unit"></h3><p id="desc"></p><p id="date"></p></aside></main><footer><div id="story">16 October 1813. Around Leipzig, the largest battle Europe had yet seen is taking shape. Napoleon — his army a patchwork of French, Saxons, Poles, and Italians — faces a coalition of Russia, Prussia, Austria, and Sweden nearly twice his size. The Germans call it the Völkerschlacht: the Battle of the Nations.</div><nav><button id="play">Play</button><input id="speed" type="range" min="0.5" max="3" step="0.25" value="1" aria-label="Speed"><select id="scene" aria-label="Chapter"></select><button id="prev">Prev</button><button id="next">Next</button></nav><div id="key"><span style="color:#ff8a7a">■ Napoleon (France)</span><span style="color:#d8d8d8">■ Saxons and allies</span><span style="color:#8ab4d8">■ the coalition</span></div></footer><div id="error" hidden></div>
+<dialog id="notes"><h3>Field notes</h3><p><b>Why Leipzig mattered.</b> The Battle of the Nations, fought around Leipzig from 16 to 19 October 1813, was the largest battle in Europe before the twentieth century — nearly half a million men under arms, and casualties approaching ninety thousand. It broke Napoleon's grip on Germany. After Leipzig he was back behind the Rhine, and the coalition would invade France itself. Austerlitz had been the emperor's masterpiece; Leipzig was the beginning of the end.</p><p><b>The armies.</b> Napoleon gathered roughly 195,000 men — French veterans, but also Saxons, Westphalians, Poles, and Italians, many of them new to the field. Against him the coalition fielded perhaps 300,000: Schwarzenberg's Austrians, Blücher's Prussians, Wittgenstein's Russians, and Bernadotte's Swedes, under the overall command of the Austrian prince and with the Tsar Alexander riding with them. Napoleon's plan was the old one — drive a wedge between the enemy wings before they could close.</p><p><b>The battle.</b> On the first day, Ney's corps took the coalition bridgehead at Möckern and the Golden Bridge over the Elster. On 18 October the coalition launched a vast attack on Napoleon's right at Wachau and Liebertwolkwitz; the Young Guard was committed piecemeal and the day became a meat grinder. Napoleon held — until a false report reached him that the Saxon and Württemberg divisions had broken. They had not; they were falling back under orders. But the emperor believed his centre had dissolved, and he ordered a general retreat across the Elster.</p><p><b>The explosion.</b> The retreat became a rout. Crowds of fleeing men jammed the bridges, and as the rearguard crossed, the Rosenthal powder magazine at Probstheida blew up — some eight hundred men killed in a single flash, among them the emperor's equerry. Napoleon escaped across the last bridge. The coalition, spent after four days of horror, did not pursue. The road to the Rhine lay open.</p><p class="fine">Schematic visualization, not to scale. Sources: the standard accounts of the campaign (Chandler, <i>The Campaigns of Napoleon</i>; Zamoyski, 1812; the German staff histories of the Völkerschlacht).</p><button id="closeNotes">Close</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('map'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){DPR=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);draw();}
+window.addEventListener('resize',resize);
+const view={x:0,y:0,z:1};
+function fit(){view.z=Math.min(W/1000,H/640);view.x=(W-1000*view.z)/2;view.y=(H-640*view.z)/2;}
+function sx(x){return x*view.z+view.x;}
+function sy(y){return y*view.z+view.y;}
+// ---- terrain (schematic, 1000x640 world) ----
+function drawTerrain(){
+  cx.fillStyle='#2a2418';cx.fillRect(0,0,W,H);
+  // ploughed fields: faint parallel stripes across the plain
+  cx.strokeStyle='rgba(90,76,51,0.35)';cx.lineWidth=1*view.z;
+  for(let i=0;i<14;i++){const fy=30+i*45;cx.beginPath();cx.moveTo(sx(0),sy(fy));cx.lineTo(sx(1000),sy(fy+14));cx.stroke();}
+  // the Elster: the broad watercourse south of the field
+  cx.strokeStyle='#3a5a6a';cx.lineWidth=4*view.z;
+  cx.beginPath();cx.moveTo(sx(0),sy(585));cx.lineTo(sx(280),sy(572));cx.lineTo(sx(600),sy(592));cx.lineTo(sx(1000),sy(578));cx.stroke();
+  // the Pleisse: a smaller stream running into the Elster from the north
+  cx.strokeStyle='#3a5a6a';cx.lineWidth=2.5*view.z;
+  cx.beginPath();cx.moveTo(sx(620),sy(120));cx.lineTo(sx(560),sy(300));cx.lineTo(sx(590),sy(470));cx.lineTo(sx(600),sy(592));cx.stroke();
+  // the Wachau heights: a ridge on the western flank
+  cx.strokeStyle='#4a5a30';cx.lineWidth=2*view.z;
+  cx.beginPath();cx.moveTo(sx(100),sy(240));cx.lineTo(sx(230),sy(280));cx.lineTo(sx(300),sy(340));cx.stroke();
+  // Leipzig: the city at the top of the map
+  cx.fillStyle='#4a3a22';
+  const lx=470,ly=55;
+  for(let i=0;i<9;i++){const rx=lx+((i*41)%70)-30,ry=ly+((i*59)%36)-16;cx.fillRect(sx(rx),sy(ry),13*view.z,9*view.z);}
+  // the Thomas church tower and the castle at Pleissenburg
+  cx.fillStyle='#6a5a38';cx.fillRect(sx(500),sy(30),9*view.z,20*view.z);
+  cx.fillRect(sx(545),sy(48),16*view.z,12*view.z);
+  // villages: small clusters of buildings
+  cx.fillStyle='#4a3a22';
+  const vil=[[250,480],[180,300],[300,170],[720,480],[500,505],[790,430],[760,140]];
+  vil.forEach(v=>{for(let i=0;i<5;i++){const rx=v[0]+((i*37)%45)-20,ry=v[1]+((i*53)%32)-16;cx.fillRect(sx(rx),sy(ry),11*view.z,8*view.z);}});
+  // place names
+  cx.fillStyle='#d8cfae';cx.font=(12*view.z)+'px Georgia';cx.textAlign='center';
+  cx.fillText('Leipzig',sx(500),sy(105));
+  cx.fillText('Moekern',sx(250),sy(515));
+  cx.fillText('Wachau',sx(180),sy(335));
+  cx.fillText('Liebertwolkwitz',sx(300),sy(205));
+  cx.fillText('Probstheida',sx(720),sy(515));
+  cx.fillText('Connewitz',sx(500),sy(540));
+  cx.fillText('Paunsdorf',sx(760),sy(175));
+  cx.fillText('the Elster',sx(320),sy(612));
+}
+// ---- units ----
+// side: 'F' Napoleon (France), 'S' Saxons and allies, 'C' the coalition, 'X' terrain.
+const UNITS=[
+ {id:'napoleon',name:'Napoleon, emperor',side:'F',x:500,y:400,w:70,h:14,color:'#ff9a8a',desc:'Napoleon I, commanding in person. After Moscow he has raised a new army from the wreckage of the Grande Armee — French, Saxon, Polish, Italian — and means to crush the coalition before it can close around Leipzig.',date:'Commands in person.'},
+ {id:'ney',name:'Marshal Ney',side:'F',x:350,y:420,w:110,h:18,color:'#ff8a7a',desc:'Marshal Michel Ney, "the Bravest of the Brave", commands the corps that attacks the coalition bridgehead at Moekern on the first day. He takes the Golden Bridge over the Elster and holds it.',date:'Takes Moekern on day one.'},
+ {id:'macdonald',name:'Marshal Macdonald',side:'F',x:620,y:400,w:120,h:18,color:'#e87a5a',desc:'Marshal Etienne Jacques Joseph Macdonald commands the corps on the right centre — the Saxon and Wurttemberg divisions among them. When the false report of their defeat reaches Napoleon, it is Macdonald\'s sector that is falling back.',date:'Holds the right centre.'},
+ {id:'youngguard',name:'The Young Guard',side:'F',x:520,y:430,w:90,h:16,color:'#ffb0a0',desc:'The Young Guard — boys raised on the emperor\'s own promises, drilled to stand where others break. At Wachau they are committed piecemeal into the forest and the farms, and the cost is terrible.',date:'Committed at Wachau.'},
+ {id:'saxony',name:'Prince John of Saxony',side:'S',x:450,y:350,w:100,h:16,color:'#d8d8d8',desc:'Prince John of Saxony commands the Saxon division — the king\'s own troops, once Napoleon\'s faithful allies. On the evening of 19 October they fall back under orders, and the emperor mistakes their orderly withdrawal for a rout.',date:'The false report.'},
+ {id:'wuerttemberg',name:'The Wurttemberg division',side:'S',x:580,y:350,w:110,h:16,color:'#c8c8c8',desc:'General Count von der Schulenburg\'s Wurttembergers, allies of France since Dresden. Their withdrawal alongside the Saxons completes the illusion that Napoleon\'s centre has dissolved.',date:'Withdraws with the Saxons.'},
+ {id:'blucher',name:'Blucher',side:'C',x:300,y:120,w:90,h:16,color:'#8ab4d8',desc:'Field Marshal Gebhard von Blucher commands the Prussian First Army of the North. He has been waiting for this battle since Jena, and he presses Napoleon\'s right flank relentlessly at Wachau.',date:'Prussian First Army.'},
+ {id:'wittgenstein',name:'Wittgenstein',side:'C',x:500,y:100,w:100,h:16,color:'#7aa8cc',desc:'General Count Wittgenstein commands the Russian guard and reserve cavalry. His men sweep across the plain north of Leipzig, cutting the French lines of communication and closing the trap.',date:'Russian guard and cavalry.'},
+ {id:'schwarzenberg',name:'Schwarzenberg',side:'C',x:720,y:150,w:110,h:16,color:'#6a98bc',desc:'Prince Karl of Schwarzenberg commands the Austrians and the coalition as a whole. His plan is to close around Napoleon from north and south; when the French centre wavers, he wants the whole army forward.',date:'Commands the coalition.'},
+ {id:'rosenthal',name:'The Rosenthal powder magazine',side:'X',x:750,y:500,w:40,h:40,color:'#c8b878',desc:'The powder magazine at Rosenthal, near Probstheida. During the retreat, as the rearguard crosses the Elster, it explodes — some eight hundred men killed in a single flash. The retreat becomes a rout.',date:'Explodes during the retreat.'}
+];
+// ---- chapters ----
+const CH=[
+ {t:'The nations converge',s:'October 1813. Napoleon gathers a new army around Leipzig — French, Saxon, Polish, Italian, nearly two hundred thousand men. Against him the coalition converges from every direction: Schwarzenberg\'s Austrians from the south, Blucher\'s Prussians from the north, Wittgenstein\'s Russians, Bernadotte\'s Swedes. Nearly three hundred thousand men. The Battle of the Nations is about to begin.',
+  moves:[{id:'napoleon',x:500,y:400},{id:'ney',x:350,y:420},{id:'macdonald',x:620,y:400},{id:'youngguard',x:520,y:430},{id:'saxony',x:450,y:350},{id:'wuerttemberg',x:580,y:350},{id:'blucher',x:300,y:120},{id:'wittgenstein',x:500,y:100},{id:'schwarzenberg',x:720,y:150},{id:'rosenthal',x:750,y:500}]},
+ {t:'The first day at Moekern',s:'16 October. Napoleon opens the battle himself, sending Ney against the coalition bridgehead at Moekern, where the Elster is crossed by the Golden Bridge. The fighting is fierce and close — village to village, farm to farm — but Ney takes the bridgehead and holds it. The coalition has been cut in two. The main battle will come on the 18th.',
+  moves:[{id:'ney',x:260,y:470},{id:'napoleon',x:480,y:410},{id:'macdonald',x:600,y:410},{id:'youngguard',x:510,y:430},{id:'saxony',x:440,y:360},{id:'wuerttemberg',x:570,y:360},{id:'blucher',x:290,y:140},{id:'wittgenstein',x:490,y:110},{id:'schwarzenberg',x:710,y:160}]},
+ {t:'The wedge',s:'18 October. Napoleon commits his army to a vast frontal attack, driving a wedge between the coalition wings. The Duerreiche redoubt falls; the push toward the Ploetzitz heights is bloody but real. For a moment it looks as though the emperor\'s old trick — the central position, the wedge, the destruction in detail — will work again. But the coalition wings are not broken, and Schwarzenberg feeds men into the centre.',
+  moves:[{id:'napoleon',x:500,y:330},{id:'ney',x:300,y:380},{id:'macdonald',x:620,y:340},{id:'youngguard',x:520,y:360},{id:'saxony',x:450,y:320},{id:'wuerttemberg',x:580,y:320},{id:'blucher',x:280,y:200},{id:'wittgenstein',x:480,y:160},{id:'schwarzenberg',x:700,y:220}]},
+ {t:'Wachau',s:'19 October. The coalition launches its grand attack on Napoleon\'s right at Wachau and Liebertwolkwitz. Blucher\'s Prussians press the flank; Wittgenstein\'s cavalry sweeps the plain. The Young Guard is committed piecemeal into the forest and the farms, and the day becomes a meat grinder — the bloodiest of the four days. Napoleon holds. But his centre is strained to breaking.',
+  moves:[{id:'blucher',x:250,y:300},{id:'wittgenstein',x:400,y:250},{id:'youngguard',x:380,y:330},{id:'napoleon',x:480,y:350},{id:'ney',x:320,y:360},{id:'macdonald',x:600,y:350},{id:'saxony',x:460,y:330},{id:'wuerttemberg',x:570,y:330},{id:'schwarzenberg',x:680,y:260}]},
+ {t:'The false report',s:'Evening of 19 October. A report reaches Napoleon: the Saxon and Wurttemberg divisions have broken, the centre is dissolving. It is not true — Prince John\'s men are falling back under orders, in good order — but the emperor believes it. He orders a general retreat across the Elster. The order goes out to an army that has not yet been beaten.',
+  moves:[{id:'saxony',x:480,y:400},{id:'wuerttemberg',x:560,y:400},{id:'napoleon',x:510,y:420},{id:'macdonald',x:590,y:410},{id:'ney',x:340,y:400},{id:'youngguard',x:500,y:430},{id:'blucher',x:280,y:320},{id:'wittgenstein',x:420,y:280},{id:'schwarzenberg',x:660,y:290}]},
+ {t:'The explosion',s:'The retreat becomes a rout. Crowds of fleeing men jam the bridges over the Elster, and as the rearguard crosses, the Rosenthal powder magazine at Probstheida blows up — some eight hundred men killed in a single flash. Napoleon escapes across the last bridge. The coalition, spent after four days of horror, does not pursue. The road to the Rhine lies open, and the Battle of the Nations is over.',
+  moves:[{id:'napoleon',x:520,y:560},{id:'ney',x:360,y:540},{id:'macdonald',x:580,y:550},{id:'youngguard',x:500,y:560},{id:'saxony',x:470,y:520},{id:'wuerttemberg',x:560,y:520},{id:'blucher',x:300,y:340},{id:'wittgenstein',x:440,y:300},{id:'schwarzenberg',x:640,y:320},{id:'rosenthal',x:750,y:500}]}
+];
+// ---- state ----
+let cur=0, playing=false, raf=null, lastT=0;
+const pos={}; // id -> {x,y}
+UNITS.forEach(u=>pos[u.id]={x:u.x,y:u.y});
+let anim=null; // {from:{},to:{},t0,dur}
+
+function applyChapter(i,instant){
+  cur=Math.max(0,Math.min(CH.length-1,i));
+  const ch=CH[cur];
+  $('story').textContent=ch.s;
+  $('scene').value=String(cur);
+  const from={};UNITS.forEach(u=>from[u.id]={x:pos[u.id].x,y:pos[u.id].y});
+  const to={};UNITS.forEach(u=>to[u.id]={x:u.x,y:u.y});
+  ch.moves.forEach(m=>{if(to[m.id]){to[m.id].x=m.x;to[m.id].y=m.y;}});
+  if(instant){UNITS.forEach(u=>{pos[u.id].x=to[u.id].x;pos[u.id].y=to[u.id].y;});anim=null;}
+  else{anim={from,to,t0:performance.now(),dur:1600};}
+  draw();
+}
+
+function step(ts){
+  if(anim){
+    const k=Math.min(1,(ts-anim.t0)/anim.dur);
+    const e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    UNITS.forEach(u=>{pos[u.id].x=anim.from[u.id].x+(anim.to[u.id].x-anim.from[u.id].x)*e;pos[u.id].y=anim.from[u.id].y+(anim.to[u.id].y-anim.from[u.id].y)*e;});
+    if(k>=1)anim=null;
+  }
+  draw();
+  if(playing)raf=requestAnimationFrame(step);
+}
+
+function play(){playing=true;$('play').textContent='Pause';lastT=performance.now();raf=requestAnimationFrame(step);}
+function pause(){playing=false;$('play').textContent='Play';if(raf)cancelAnimationFrame(raf);}
+
+// ---- drawing ----
+function draw(){
+  if(!W||!H)return;
+  drawTerrain();
+  UNITS.forEach(u=>{
+    const p=pos[u.id];
+    const x=sx(p.x),y=sy(p.y),w=u.w*view.z,h=u.h*view.z;
+    cx.fillStyle=u.color;
+    cx.strokeStyle='#14110a';cx.lineWidth=1.5;
+    cx.fillRect(x-w/2,y-h/2,w,h);
+    cx.strokeRect(x-w/2,y-h/2,w,h);
+    if(view.z>0.55){cx.fillStyle='#14110a';cx.font=(9*view.z)+'px system-ui';cx.textAlign='center';cx.fillText(u.name.split('(')[0].trim().slice(0,18),x,y+h/2+11*view.z);}
+  });
+}
+
+// ---- interaction: pan/zoom/click ----
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;view.x=drag.vx+dx;view.y=drag.vy+dy;draw();});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved)pick(e);drag=null;});
+cv.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY<0?1.15:0.87;zoomAt(e.clientX,e.clientY,f);},{passive:false});
+function zoomAt(px,py,f){const nz=Math.max(0.3,Math.min(4,view.z*f));const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;view.z=nz;view.x=px-wx*nz;view.y=py-wy*nz;draw();}
+function pick(e){
+  const r=cv.getBoundingClientRect();const px=e.clientX-r.left,py=e.clientY-r.top;
+  const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;
+  let hit=null;
+  UNITS.forEach(u=>{const p=pos[u.id];if(Math.abs(wx-p.x)<u.w/2+6&&Math.abs(wy-p.y)<u.h/2+6)hit=u;});
+  if(hit){$('unit').textContent=hit.name;$('desc').textContent=hit.desc;$('date').textContent=hit.date;$('card').hidden=false;}
+  else{$('card').hidden=true;}
+}
+
+// ---- controls ----
+function buildScene(){const sel=$('scene');CH.forEach((c,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+c.t;sel.appendChild(o);});}
+$('play').addEventListener('click',()=>{playing?pause():play();});
+$('prev').addEventListener('click',()=>{applyChapter(cur-1);});
+$('next').addEventListener('click',()=>{applyChapter(cur+1);});
+$('scene').addEventListener('change',e=>{applyChapter(parseInt(e.target.value,10));});
+$('zoomIn').addEventListener('click',()=>zoomAt(W/2,H/2,1.25));
+$('zoomOut').addEventListener('click',()=>zoomAt(W/2,H/2,0.8));
+$('reset').addEventListener('click',()=>{fit();applyChapter(cur,true);});
+$('close').addEventListener('click',()=>{$('card').hidden=true;});
+$('help').addEventListener('click',()=>$('notes').showModal());
+$('closeNotes').addEventListener('click',()=>$('notes').close());
+
+// ---- boot ----
+try{
+  buildScene();
+  resize();fit();
+  applyChapter(0,true);
+  window.addEventListener('resize',()=>{resize();fit();draw();});
+}catch(err){$('error').hidden=false;$('error').textContent='Error: '+err.message;}
+</script></body></html>

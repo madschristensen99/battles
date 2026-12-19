@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharsalus, 48 BC — The Battle Catalogue</title>
+<meta name="description" content="Interactive atlas of the Battle of Pharsalus, 48 BC — Caesar against Pompey in Thessaly, the cavalry charge that broke the optimates, and the end of the Roman Republic.">
+<meta property="og:title" content="Pharsalus, 48 BC">
+<meta property="og:description" content="Caesar's outnumbered legions break Pompey's fortified line in Thessaly — the battle that decided the Roman Republic's fate.">
+<meta property="og:type" content="website">
+<style>
+  :root{--bg:#0e0f11;--card:#17191d;--border:#2a2e35;--ink:#e8e4d8;--muted:#9a958a;--accent:#b8963e;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh;display:flex;flex-direction:column;}
+  header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1rem;border-bottom:1px solid var(--border);background:var(--card);}
+  header h1{font-size:1.15rem;letter-spacing:.06em;font-weight:normal;}
+  header small{color:var(--muted);letter-spacing:.12em;}
+  #count{color:var(--accent);font:12px system-ui;letter-spacing:.06em;}
+  #help{background:none;border:1px solid var(--border);color:var(--ink);font:12px system-ui;padding:.35rem .7rem;cursor:pointer;border-radius:3px;}
+  #help:hover{border-color:var(--accent);}
+  main{position:relative;flex:1;min-height:420px;}
+  #map{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;}
+  #tools{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;z-index:5;}
+  #tools button{width:34px;height:34px;background:var(--card);border:1px solid var(--border);color:var(--ink);font:16px system-ui;cursor:pointer;border-radius:3px;}
+  #tools button:hover{border-color:var(--accent);}
+  #hint{position:absolute;left:10px;bottom:10px;color:var(--muted);font:11px system-ui;z-index:5;pointer-events:none;}
+  #card{position:absolute;left:10px;top:10px;max-width:320px;background:var(--card);border:1px solid var(--border);border-radius:4px;padding:.8rem .9rem;z-index:6;}
+  #card h3{font-size:.95rem;color:var(--accent);margin-bottom:.3rem;}
+  #card p{font-size:.8rem;line-height:1.5;color:var(--ink);}
+  #card #date{color:var(--muted);font-style:italic;margin-top:.3rem;}
+  #close{position:absolute;top:4px;right:6px;background:none;border:none;color:var(--muted);cursor:pointer;font:12px system-ui;}
+  footer{border-top:1px solid var(--border);background:var(--card);padding:.8rem 1rem;}
+  #story{font-size:.9rem;line-height:1.55;max-width:900px;}
+  footer nav{display:flex;align-items:center;gap:.5rem;margin-top:.6rem;flex-wrap:wrap;}
+  footer nav button,footer nav select{background:var(--bg);border:1px solid var(--border);color:var(--ink);font:12px system-ui;padding:.35rem .6rem;cursor:pointer;border-radius:3px;}
+  footer nav button:hover{border-color:var(--accent);}
+  #speed{width:110px;accent-color:var(--accent);}
+  #key{margin-top:.5rem;font:11px system-ui;color:var(--muted);display:flex;gap:1rem;flex-wrap:wrap;}
+  #error{position:fixed;inset:auto 10px 10px 10px;background:#3a1f1f;border:1px solid #7a3a3a;color:#f0c0c0;font:12px system-ui;padding:.6rem;border-radius:4px;z-index:20;}
+  dialog{background:var(--card);color:var(--ink);border:1px solid var(--border);border-radius:6px;max-width:640px;width:92%;padding:1.2rem 1.4rem;line-height:1.6;font-size:.9rem;}
+  dialog h3{color:var(--accent);margin-bottom:.6rem;}
+  dialog p{margin-bottom:.7rem;}
+  dialog .fine{color:var(--muted);font-size:.78rem;}
+  dialog button{background:var(--bg);border:1px solid var(--border);color:var(--ink);font:12px system-ui;padding:.4rem .8rem;cursor:pointer;border-radius:3px;}
+  @media(max-width:640px){#card{max-width:240px;}#hint{display:none;}}
+</style>
+</head>
+<body><header><div><a href="./index.html" style="display:block;font:11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:inherit;opacity:.6;text-decoration:none;margin-bottom:3px">← Battle Catalogue</a><h1>Pharsalus, 48 BC</h1><small>CIVIL WAR · 9 AUGUST 48 BC</small></div><div id="count">August 48 BC</div><button id="help">Field notes</button></header><main><canvas id="map"></canvas><div id="tools"><button id="zoomIn">+</button><button id="zoomOut">-</button><button id="reset">Reset</button></div><div id="hint">Drag to pan, scroll to zoom, click a unit.</div><aside id="card" hidden><button id="close">x</button><h3 id="unit"></h3><p id="desc"></p><p id="date"></p></aside></main><footer><div id="story">August 48 BC. Caesar and Pompey face each other on the plain of Thessaly. Pompey holds a fortified ridge with his right anchored on a stream; his cavalry is seven times Caesar's. Caesar has one card left to play — and he intends to play it in front of the enemy.</div><nav><button id="play">Play</button><input id="speed" type="range" min="0.5" max="3" step="0.25" value="1" aria-label="Speed"><select id="scene" aria-label="Chapter"></select><button id="prev">Prev</button><button id="next">Next</button></nav><div id="key"><span style="color:#e0a860">■ Caesar&#x27;s army</span><span style="color:#8ab4d8">■ Pompey&#x27;s army</span><span style="color:#7ac08a">■ the cavalry</span><span style="color:#c8b878">■ the ground</span></div><details style="margin-top:10px;font-size:12px;line-height:1.55;opacity:.9"><summary style="cursor:pointer">Sources and further reading</summary><ul style="margin:6px 0 2px;padding-left:18px"><li>Julius Caesar, <i>De Bello Civili</i>, Book III — the primary source for the battle; Caesar wrote it as an account of his own generalship.</li><li>Cicero, <i>Letters to Atticus</i> — contemporary correspondence on the campaign and its aftermath.</li><li>Appian, <i>Civil Wars</i>, Book IV — the ancient synthesis of the civil wars.</li><li>The order of battle, the timing of the cavalry charges, and the exact numbers are reconstructed and debated; Caesar&#x27;s figures should be read as an order of magnitude.</li></ul></details></footer><dialog id="notes"><h3>Field notes</h3><p><b>Why Pharsalus matters.</b> The Battle of Pharsalus on 9 August 48 BC decided the Roman Republic&#x27;s fate without ever being called a battle for the Republic. Caesar and Pompey — Rome&#x27;s two strongest men — had split the state between them; the war that followed ended on this plain in Thessaly. Caesar won against an army roughly twice the size of his own, and the victory made him master of the Roman world. His pursuit of Pompey to Egypt, and the murder of the Pompeian leader there, closed the first round of the civil wars.</p><p><b>The armies.</b> Caesar claims around 22,000–25,000 men and about 1,000 cavalry; Pompey claims to command around 45,000 infantry and 7,000 cavalry. Modern estimates run lower for both, but the asymmetry is real: Caesar had a decisive disadvantage in cavalry, and Pompey knew it.</p><p><b>Pompey&#x27;s plan.</b> Pompey entrenched his army on rising ground with his right wing anchored on a stream and a deep ravine, and planned to use his superior cavalry to ride around Caesar&#x27;s weaker left and hit his rear. It was a sound plan — and it nearly worked.</p><p><b>Caesar&#x27;s answer.</b> Caesar ordered his own cavalry to engage and hold, then ordered the 16th legion — the veterans — to advance in open order behind them, target the enemy cavalry, and then charge the Pompeian horsemen in the flank and rear. When the Pompeian cavalry swept around to pursue Caesar&#x27;s fleeing horsemen, they left the fortified camp uncovered; the 16th legion rode through the gap and took it. The battle turned on that single audacious order.</p><p><b>The end.</b> Pompey&#x27;s infantry, unsupported and surrounded, broke. He fled to Egypt, where he was murdered. The catalogue&#x27;s reconstruction of the ground is schematic; the site&#x27;s exact identification near modern Pharsala is debated.</p><p class="fine">Unit positions and timings on this page are interpretive. Numbers follow Caesar&#x27;s own claims, read as an order of magnitude.</p><button id="closeNotes">Close</button></dialog><div id="error" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('map'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){DPR=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);draw();}
+window.addEventListener('resize',resize);
+const view={x:0,y:0,z:1};
+function fit(){view.z=Math.min(W/1000,H/640);view.x=(W-1000*view.z)/2;view.y=(H-640*view.z)/2;}
+// ---- chapters ----
+const CH=[
+ {t:'The road to Pharsalus',s:'The civil war. Caesar has crossed the Rubicon and driven Pompey&#x27;s forces from Italy into Greece. At Dyrrhachium Caesar&#x27;s siege nearly backfired — his own breakout failed and he was forced to retreat — but Pompey would not press his advantage, and the two armies converged on the plain of Thessaly. On 9 August 48 BC they face each other.',
+  moves:[{id:'caesar',x:500,y:520},{id:'legions16',x:430,y:500},{id:'romcavalry',x:330,y:480},{id:'pompey',x:500,y:160},{id:'pompeylegions',x:500,y:210},{id:'pompeycavalry',x:700,y:250}]},
+ {t:'The armies face each other',s:'Pompey entrenches his army on rising ground, his right wing anchored on the stream. He has seven times Caesar&#x27;s cavalry and twice his infantry. His plan: let the horse ride around Caesar&#x27;s weaker left and hit his rear. Caesar draws up his legions in three lines and orders his cavalry to engage. The stage is set for the largest cavalry battle of the war.',
+  moves:[{id:'pompey',x:500,y:150},{id:'pompeylegions',x:500,y:200},{id:'pompeycavalry',x:680,y:260},{id:'caesar',x:500,y:500},{id:'legions16',x:430,y:480},{id:'romcavalry',x:320,y:460}]},
+ {t:'The cavalry battle',s:'Pompey&#x27;s cavalry charges and sweeps Caesar&#x27;s horsemen from the field. But Caesar has played his card: he has ordered the 16th legion — the veterans — to advance in open order behind the cavalry, target the enemy horse, and then charge the Pompeian riders in the flank and rear. The legions rise and move. The Pompeian cavalry, winning, begins to sweep around.',
+  moves:[{id:'romcavalry',x:300,y:420},{id:'pompeycavalry',x:420,y:400},{id:'legions16',x:400,y:430},{id:'caesar',x:480,y:470},{id:'pompey',x:500,y:150},{id:'pompeylegions',x:500,y:200}]},
+ {t:'The camp is taken',s:'The Pompeian cavalry, in pursuit of Caesar&#x27;s fleeing horsemen, leaves the entrenchments uncovered. The 16th legion rides through the gap and takes the camp from behind. Caesar&#x27;s veteran cohorts then turn on the enemy cavalry in the rear. The decisive arm of Pompey&#x27;s army is broken in a moment.',
+  moves:[{id:'legions16',x:500,y:230},{id:'pompeycavalry',x:350,y:380},{id:'romcavalry',x:280,y:430},{id:'caesar',x:480,y:300},{id:'pompeylegions',x:500,y:200},{id:'pompey',x:500,y:150}]},
+ {t:'The pincer closes',s:'Surrounded and unsupported, Pompey&#x27;s legions are cut to pieces. Caesar&#x27;s soldiers fight them from front and rear; the veterans show no mercy. Of Pompey&#x27;s army, roughly 15,000 fall or are captured; only a fraction escape. Pompey himself flees the field with a handful of horsemen.',
+  moves:[{id:'pompeylegions',x:520,y:260},{id:'legions16',x:480,y:280},{id:'caesar',x:500,y:320},{id:'pompey',x:560,y:120},{id:'pompeycavalry',x:330,y:360},{id:'romcavalry',x:300,y:400}]},
+ {t:'Flight to Egypt',s:'Pompey reaches Egypt, where he is murdered on the shore — a Roman killing a Roman, on the orders of the court of young Ptolemy. Caesar follows, installs himself in the Alexandrian war, and returns to Rome master of the Roman world. The Republic survives in name; at Pharsalus its substance was decided.',
+  moves:[{id:'pompey',x:820,y:80},{id:'caesar',x:500,y:340},{id:'legions16',x:480,y:300},{id:'pompeylegions',x:520,y:280},{id:'pompeycavalry',x:340,y:350},{id:'romcavalry',x:310,y:390}]}
+];
+// ---- units ----
+// side: 'R' Caesar, 'P' Pompey, 'X' terrain.
+const UNITS=[
+ {id:'caesar',name:'Gaius Julius Caesar',side:'R',x:500,y:520,w:70,h:14,color:'#e0a860',desc:'Gaius Julius Caesar, commanding the Roman army at Pharsalus. His account of the civil war — De Bello Civili Book III — is the primary source for the battle, and it is written as an account of his own generalship.',date:'Commands the army.'},
+ {id:'legions16',name:'The 16th legion',side:'R',x:430,y:500,w:110,h:18,color:'#d89a4a',desc:'The 16th legion, Caesar\'s veterans. At the climax of the battle Caesar ordered them to advance in open order behind his cavalry, break the Pompeian horse, and then charge the fleeing enemy in the rear — the order that decided the battle.',date:'The veterans.'},
+ {id:'romcavalry',name:'Caesar\'s cavalry',side:'R',x:330,y:480,w:90,h:14,color:'#e8b070',desc:'Caesar\'s cavalry, roughly 1,000 horsemen against Pompey\'s 7,000. Their task was not to win but to hold: to engage the enemy horse and keep their own line from collapsing while the legions moved.',date:'Holds the left wing.'},
+ {id:'pompey',name:'Gnaeus Pompeius',side:'P',x:500,y:160,w:80,h:16,color:'#8ab4d8',desc:'Gnaeus Pompeius — Pompey the Great — commander of the optimates\' army and Rome\'s other half. He held the fortified ridge and the better cavalry, and his plan to ride around Caesar\'s left nearly worked.',date:'Commands the optimates.'},
+ {id:'pompeylegions',name:'Pompey\'s legions',side:'P',x:500,y:210,w:120,h:18,color:'#7aa0c0',desc:'Pompey\'s legions, drawn from the levies of Italy, Greece, and the East — Caesar claims around 45,000 infantry. They held the entrenchments and fought as heavy infantry; when the camp fell, they were surrounded.',date:'Holds the ridge.'},
+ {id:'pompeycavalry',name:'Pompey\'s cavalry',side:'P',x:700,y:250,w:100,h:16,color:'#8ad098',desc:'Pompey\'s cavalry, roughly 7,000 horsemen — the decisive arm on the day. Their charge swept Caesar\'s horsemen from the field, and then swept too far: in pursuit they left the entrenchments uncovered.',date:'The decisive arm.'},
+ {id:'camp',name:'The entrenchments',side:'X',x:480,y:190,w:60,h:40,color:'#c8b878',desc:'Pompey\'s fortified camp on the ridge: ditches, ramparts, and anchored wings. It was meant to be unbreakable. The 16th legion took it from behind while the Pompeian cavalry chased shadows.',date:'The ground of the battle.'},
+ {id:'stream',name:'The stream',side:'X',x:870,y:300,w:40,h:60,color:'#3a5a6a',desc:'The stream anchoring Pompey\'s right wing. Its identification — and the exact site of the battle near modern Pharsala — is debated among historians.',date:'Anchors the right wing.'}
+];
+
+// ---- state ----
+let cur=0, playing=false, raf=null, lastT=0;
+const pos={}; // id -> {x,y}
+UNITS.forEach(u=>pos[u.id]={x:u.x,y:u.y});
+let anim=null; // {from:{},to:{},t0,dur}
+
+function applyChapter(i,instant){
+  cur=Math.max(0,Math.min(CH.length-1,i));
+  const ch=CH[cur];
+  $('story').textContent=ch.s;
+  $('scene').value=String(cur);
+  const from={};UNITS.forEach(u=>from[u.id]={x:pos[u.id].x,y:pos[u.id].y});
+  const to={};UNITS.forEach(u=>to[u.id]={x:u.x,y:u.y});
+  ch.moves.forEach(m=>{if(to[m.id]){to[m.id].x=m.x;to[m.id].y=m.y;}});
+  if(instant){UNITS.forEach(u=>{pos[u.id].x=to[u.id].x;pos[u.id].y=to[u.id].y;});anim=null;}
+  else{const sp=parseFloat($('speed').value)||1;anim={from,to,t0:performance.now(),dur:1600/sp};}
+  draw();
+}
+
+function step(ts){
+  if(anim){
+    const k=Math.min(1,(ts-anim.t0)/anim.dur);
+    const e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    UNITS.forEach(u=>{pos[u.id].x=anim.from[u.id].x+(anim.to[u.id].x-anim.from[u.id].x)*e;pos[u.id].y=anim.from[u.id].y+(anim.to[u.id].y-anim.from[u.id].y)*e;});
+    if(k>=1)anim=null;
+  }
+  draw();
+  if(playing)raf=requestAnimationFrame(step);
+}
+
+function play(){playing=true;$('play').textContent='Pause';lastT=performance.now();raf=requestAnimationFrame(step);}
+function pause(){playing=false;$('play').textContent='Play';if(raf)cancelAnimationFrame(raf);}
+function sx(x){return x*view.z+view.x;}
+function sy(y){return y*view.z+view.y;}
+// ---- terrain (schematic, 1000x640 world) ----
+function drawTerrain(){
+  cx.fillStyle='#2a2418';cx.fillRect(0,0,W,H);
+  // faint field stripes across the Thessalian plain
+  cx.strokeStyle='rgba(90,76,51,0.3)';cx.lineWidth=1*view.z;
+  for(let i=0;i<12;i++){const fy=60+i*50;cx.beginPath();cx.moveTo(sx(0),sy(fy));cx.lineTo(sx(1000),sy(fy+10));cx.stroke();}
+  // the stream anchoring Pompey's right wing, east side
+  cx.strokeStyle='#3a5a6a';cx.lineWidth=8*view.z;
+  cx.beginPath();cx.moveTo(sx(880),sy(40));cx.lineTo(sx(860),sy(200));cx.lineTo(sx(890),sy(360));cx.lineTo(sx(870),sy(520));cx.stroke();
+  // the ridge: rising ground behind Pompey's line
+  cx.fillStyle='#3a3020';
+  cx.beginPath();cx.ellipse(sx(480),sy(120),300*view.z,60*view.z,0,0,Math.PI*2);cx.fill();
+  // Pompey's entrenchments: the fortified camp line
+  cx.strokeStyle='#c8b878';cx.lineWidth=3*view.z;
+  cx.beginPath();cx.moveTo(sx(180),sy(190));cx.lineTo(sx(420),sy(175));cx.lineTo(sx(640),sy(185));cx.lineTo(sx(820),sy(200));cx.stroke();
+  // ditch marks along the entrenchment
+  cx.strokeStyle='#8a7a50';cx.lineWidth=1*view.z;
+  cx.beginPath();cx.moveTo(sx(180),sy(200));cx.lineTo(sx(420),sy(185));cx.lineTo(sx(640),sy(195));cx.lineTo(sx(820),sy(210));cx.stroke();
+  // place names
+  cx.fillStyle='#d8cfae';cx.font=(12*view.z)+'px Georgia';cx.textAlign='center';
+  cx.fillText('Pharsalus',sx(480),sy(120));
+  cx.fillText('the stream',sx(905),sy(280));
+  cx.fillText('Pompey\'s entrenchments',sx(480),sy(230));
+  cx.fillText('the plain of Thessaly',sx(480),sy(420));
+  cx.fillText('to Larisa',sx(120),sy(60));
+}
+// ---- drawing ----
+function draw(){
+  if(!W||!H)return;
+  drawTerrain();
+  UNITS.forEach(u=>{
+    const p=pos[u.id];
+    const x=sx(p.x),y=sy(p.y),w=u.w*view.z,h=u.h*view.z;
+    cx.fillStyle=u.color;
+    cx.strokeStyle='#14110a';cx.lineWidth=1.5;
+    cx.fillRect(x-w/2,y-h/2,w,h);
+    cx.strokeRect(x-w/2,y-h/2,w,h);
+    if(view.z>0.55){cx.fillStyle='#14110a';cx.font=(9*view.z)+'px system-ui';cx.textAlign='center';cx.fillText(u.name.split('(')[0].trim().slice(0,18),x,y+h/2+11*view.z);}
+  });
+}
+
+// ---- interaction: pan/zoom/click ----
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;view.x=drag.vx+dx;view.y=drag.vy+dy;draw();});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved)pick(e);drag=null;});
+cv.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY<0?1.15:0.87;zoomAt(e.clientX,e.clientY,f);},{passive:false});
+function zoomAt(px,py,f){const nz=Math.max(0.3,Math.min(4,view.z*f));const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;view.z=nz;view.x=px-wx*nz;view.y=py-wy*nz;draw();}
+function pick(e){
+  const r=cv.getBoundingClientRect();const px=e.clientX-r.left,py=e.clientY-r.top;
+  const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;
+  let hit=null;
+  UNITS.forEach(u=>{const p=pos[u.id];if(Math.abs(wx-p.x)<u.w/2+6&&Math.abs(wy-p.y)<u.h/2+6)hit=u;});
+  if(hit){$('unit').textContent=hit.name;$('desc').textContent=hit.desc;$('date').textContent=hit.date;$('card').hidden=false;}
+  else{$('card').hidden=true;}
+}
+
+// ---- controls ----
+function buildScene(){const sel=$('scene');CH.forEach((c,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+c.t;sel.appendChild(o);});}
+$('play').addEventListener('click',()=>{playing?pause():play();});
+$('prev').addEventListener('click',()=>{applyChapter(cur-1);});
+$('next').addEventListener('click',()=>{applyChapter(cur+1);});
+$('scene').addEventListener('change',e=>{applyChapter(parseInt(e.target.value,10));});
+$('zoomIn').addEventListener('click',()=>zoomAt(W/2,H/2,1.25));
+$('zoomOut').addEventListener('click',()=>zoomAt(W/2,H/2,0.8));
+$('reset').addEventListener('click',()=>{fit();applyChapter(cur,true);});
+$('close').addEventListener('click',()=>{$('card').hidden=true;});
+$('help').addEventListener('click',()=>$('notes').showModal());
+$('closeNotes').addEventListener('click',()=>$('notes').close());
+
+// ---- boot ----
+try{
+  buildScene();
+  resize();fit();
+  applyChapter(0,true);
+  window.addEventListener('resize',()=>{resize();fit();draw();});
+}catch(err){$('error').hidden=false;$('error').textContent='Error: '+err.message;}
+</script></body></html>

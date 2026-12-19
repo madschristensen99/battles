@@ -1,12 +1,12 @@
 # The Battle Catalogue
 
-Twenty-nine interactive battle atlases — from Thermopylae in 480 BC to Stalingrad in 1943 — spanning five continents and twenty-five centuries of warfare.
+Thirty interactive battle atlases — from Thermopylae in 480 BC to Stalingrad in 1943 — spanning five continents and twenty-five centuries of warfare.
 
 Every battle is a **single self-contained HTML file**: no build step, no dependencies, no server required. Open `index.html` in any modern browser and browse.
 
 ## How to use
 
-1. Open `index.html` — the catalogue of all twenty-nine battles.
+1. Open `index.html` — the catalogue of all thirty battles.
 2. Pick a battle card to open its atlas — or open `timeline.html` for every
    battle in chronological order, filterable by era, or `campaigns.html` to
    browse battles grouped by the campaigns they belong to.
@@ -24,6 +24,7 @@ Every battle is a **single self-contained HTML file**: no build step, no depende
 | [Thermopylae](Thermopylae-480BC.html) | 480 BC | Greco-Persian Wars — the pass, the 300, and the flanking path |
 | [Gaugamela](Gaugamela-331BC.html) | 331 BC | Alexander's wedge against Darius III's empire |
 | [Alesia](Alesia-52BC.html) | 52 BC | Caesar's double line of walls ends the Gallic Wars |
+| [Pharsalus](Pharsalus-48BC.html) | 48 BC | Caesar's veterans break Pompey's fortified line — the Republic's fate decided |
 | [Cape Ecnomus](Cape-Ecnomus.html) | 256 BC | First Punic War — Rome's great naval gamble against Carthage |
 | [Roncesvalles](Roncesvalles-778.html) | 778 | Basque ambush destroys Charlemagne's rearguard |
 | [Hastings](Hastings-1066.html) | 1066 | Shield wall vs Norman cavalry on Senlac hill |
@@ -63,4 +64,4 @@ Every battle is a **single self-contained HTML file**: no build step, no depende
 
 ## Status
 
-Twenty-nine battles complete. Candidates for the next additions include Napoleonic follow-ups and naval actions from the Age of Sail.
+Thirty battles complete. Candidates for the next additions include Napoleonic follow-ups and naval actions from the Age of Sail.

@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stoke Field, 1487</title><style>
+  *{box-sizing:border-box}body{margin:0;color:#f0ead6;background:#1a1710;font:14px system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}header,footer{padding:11px 3vw}header,section,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #4a4030}h1,h2,h3{font:normal 24px Georgia;margin:0;color:#ffd98e}h1{letter-spacing:1px}small,.fine{color:#c4b89a;font-size:12px}button,select{color:#f0ead6;background:#3a3220;border:1px solid #6a5c3e;padding:7px 10px;font:inherit;border-radius:5px;cursor:pointer}button:hover,.on,#play{color:#241f12;background:#ffd98e}button:focus-visible,select:focus-visible{outline:2px solid white}#play{min-width:72px}main{position:relative;flex:1;min-height:320px;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#tools{position:absolute;bottom:8px;right:8px}#hint{position:absolute;bottom:8px;left:9px;padding:5px 8px;background:#14110ae8;pointer-events:none}#card{position:absolute;top:38px;right:8px;width:min(340px,90%);background:#221d12f7;padding:14px;border-left:3px solid #e8c877;box-shadow:0 6px 20px #14110a66}#card button,dialog button{float:right}p{line-height:1.42;margin:6px 0 10px}#story{min-height:2.9em}#date{color:#ffe1a0;font-size:13px;font-weight:600}input{flex:1;min-width:55px;width:70px;accent-color:#e8c877}nav{margin:8px 0}#scene{max-width:230px}nav button{flex:1;white-space:nowrap}dialog{background:#241f12;color:#f0ead6;border:1px solid #be9b67;padding:22px;width:min(650px,94vw);max-height:88vh;line-height:1.55}dialog::backdrop{background:#0c0a06bc}a{color:#ffd99e}li{margin:5px 0}#error{margin:8px;color:#ffb9a4}#count{font:14px Georgia;color:wheat}#key{display:flex;gap:10px;font-size:13px}@media(max-width:720px){body{font-size:12px}header,footer{padding:7px 9px}button,select{padding:6px 7px}h1,h2,h3{font-size:19px}}
+</style></head>
+<body><header><div><a href="./index.html" style="display:block;font:11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:inherit;opacity:.6;text-decoration:none;margin-bottom:3px">← Battle Catalogue</a><h1>Stoke Field, 1487</h1><small>NOTTINGHAMSHIRE · 16 JUNE 1487</small></div><div id="count">16 June 1487</div><button id="help">Field notes</button></header><main><canvas id="map"></canvas><div id="tools"><button id="zoomIn">+</button><button id="zoomOut">-</button><button id="reset">Reset</button></div><div id="hint">Drag to pan, scroll to zoom, click a unit.</div><aside id="card" hidden><button id="close">x</button><h3 id="unit"></h3><p id="desc"></p><p id="date"></p></aside></main><footer><div id="story">16 June 1487. On the Nottinghamshire fields near East Stoke, Henry VII — two years on the throne, still untested in battle — faces the last Yorkist rising. Against him stands a motley army: German mercenaries paid by the city of Cologne, Irish kerns, northern retainers, and a boy who claims to be King Edward VI. This will be the last battle of the Wars of the Roses.</div><nav><button id="play">Play</button><input id="speed" type="range" min="0.5" max="3" step="0.25" value="1" aria-label="Speed"><select id="scene" aria-label="Chapter"></select><button id="prev">Prev</button><button id="next">Next</button></nav><div id="key"><span style="color:#ff8a7a">■ Henry VII (Tudor)</span><span style="color:#e8e8e8">■ the Yorkist army</span><span style="color:#ffd98e">■ the false king</span></div></footer><div id="error" hidden></div>
+<dialog id="notes"><h3>Field notes</h3><p><b>Why Stoke mattered.</b> The Battle of Stoke Field, fought on 16 June 1487 near East Stoke in Nottinghamshire, was the last battle of the Wars of the Roses. Two years after Bosworth, the Yorkists made one final attempt to put their dynasty back on the throne. Henry VII won — and with the victory, the Tudor dynasty was secure. After Stoke, the Wars of the Roses were over for good.</p><p><b>The false king.</b> Lambert Simnel was a boy — probably the son of an Oxford craftsman — who was dressed up as the nephew of King Edward IV and paraded around York and then Dublin, first as the Earl of Dublin and then as King Edward VI. His backers included Margaret of York, Richard III's sister, and the wealthy city of Cologne, which paid for a mercenary army. Whether the boy was the real Edward VI or not, he was a useful figurehead: a Yorkist standard around which northern lords could rally.</p><p><b>The battle.</b> Henry VII commanded in person against an army of perhaps 8,000–10,000 men — German Landsknechte, Irish kerns, and English retainers — while his own forces included veterans fresh from the Boulogne garrison. The Earl of Oxford's vanguard opened the battle; the fighting became a brutal, close melee. The Yorkist line held at first, then broke. John de la Pole, Earl of Lincoln — the rising's real commander — was killed, as were many of his followers. Henry's victory was costly but decisive.</p><p><b>The turnspit.</b> Lambert Simnel escaped the field but was captured later. Henry VII, perhaps amused rather than impressed, pardoned him and put him to work in the royal kitchen — first as a turnspit, turning the roasting meat, and later as a falconer. Sir Francis Lovell, Richard III's closest companion from Bosworth, fled abroad and was attainted. With Lincoln dead and Lovell in exile, there was no one left to lead a Yorkist rising.</p><p class="fine">Schematic visualization, not to scale. Sources: the contemporary chronicles (the Great Chronicle of London and the Croyland continuation); Polydore Vergil, Anglica Historia; the city of Cologne's account books; the 1487 attainder records.</p><button id="closeNotes">Close</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('map'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){DPR=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);draw();}
+window.addEventListener('resize',resize);
+const view={x:0,y:0,z:1};
+function fit(){view.z=Math.min(W/1000,H/640);view.x=(W-1000*view.z)/2;view.y=(H-640*view.z)/2;}
+function sx(x){return x*view.z+view.x;}
+function sy(y){return y*view.z+view.y;}
+// ---- terrain (schematic, 1000x640 world) ----
+function drawTerrain(){
+  cx.fillStyle='#2a2418';cx.fillRect(0,0,W,H);
+  // ploughed fields: faint parallel stripes across the plain
+  cx.strokeStyle='rgba(90,76,51,0.35)';cx.lineWidth=1*view.z;
+  for(let i=0;i<14;i++){const fy=30+i*45;cx.beginPath();cx.moveTo(sx(0),sy(fy));cx.lineTo(sx(1000),sy(fy+14));cx.stroke();}
+  // the River Trent: the broad watercourse south of the field
+  cx.strokeStyle='#3a5a6a';cx.lineWidth=4*view.z;
+  cx.beginPath();cx.moveTo(sx(0),sy(590));cx.lineTo(sx(300),sy(578));cx.lineTo(sx(620),sy(596));cx.lineTo(sx(1000),sy(582));cx.stroke();
+  // hedgerow lines marking field boundaries on the Yorkist side
+  cx.strokeStyle='#4a5a30';cx.lineWidth=2*view.z;
+  cx.beginPath();cx.moveTo(sx(120),sy(120));cx.lineTo(sx(320),sy(135));cx.stroke();
+  cx.beginPath();cx.moveTo(sx(640),sy(110));cx.lineTo(sx(860),sy(128));cx.stroke();
+  // East Stoke: church and village at the bottom right
+  cx.fillStyle='#4a3a22';
+  const vx=850,vy=520;
+  for(let i=0;i<7;i++){const rx=vx+((i*37)%55)-25,ry=vy+((i*53)%40)-20;cx.fillRect(sx(rx),sy(ry),14*view.z,10*view.z);}
+  // the church tower
+  cx.fillStyle='#6a5a38';cx.fillRect(sx(872),sy(498),10*view.z,22*view.z);
+  // place names
+  cx.fillStyle='#d8cfae';cx.font=(12*view.z)+'px Georgia';cx.textAlign='center';
+  cx.fillText('Newark',sx(140),sy(60));
+  cx.fillText('the battlefield',sx(480),sy(60));
+  cx.fillText('East Stoke',sx(880),sy(560));
+  cx.fillText('the River Trent',sx(320),sy(615));
+}
+// ---- units ----
+// side: 'T' Henry VII (Tudor), 'Y' the Yorkist army, 'X' terrain.
+const UNITS=[
+ {id:'henry',name:'Henry VII, king',side:'T',x:500,y:470,w:70,h:14,color:'#ff9a8a',desc:'Henry VII, king of England, commanding in person. Two years on the throne, he has never fought a battle. The Yorkist rising at Stoke is the test of his crown — and he means to pass it.',date:'Commands in person.'},
+ {id:'oxford',name:'The Earl of Oxford\'s vanguard',side:'T',x:370,y:430,w:120,h:18,color:'#ff8a7a',desc:'The vanguard of Henry\'s army, commanded by John de Vere, Earl of Oxford — a veteran of the Wars of the Roses who fought at Barnet and Tewkesbury for Warwick. It opens the attack.',date:'Opens the attack.'},
+ {id:'boulogne',name:'The Boulogne veterans',side:'T',x:580,y:440,w:130,h:18,color:'#e87a5a',desc:'Hardened men fresh from the Boulogne garrison, among the best professional soldiers in Europe. They are the hammer Henry holds in reserve until the melee is at its worst.',date:'Held in reserve.'},
+ {id:'standard',name:'The royal standard',side:'T',x:470,y:455,w:60,h:16,color:'#ffb0a0',desc:'Henry\'s standard — the portcullis badge of the house of York taken up by the Tudors, now charged with the red and white roses. Where it stands, the battle is Henry\'s.',date:'The royal standard.'},
+ {id:'simnel',name:'Lambert Simnel, the false king',side:'Y',x:500,y:180,w:70,h:14,color:'#ffd98e',desc:'A boy dressed as King Edward VI, crowned in Dublin and carried north by the Yorkist party. Whether he is the true Edward or an Oxford craftsman\'s son, he is the standard around which the rising rallies.',date:'The false king.'},
+ {id:'lincoln',name:'John de la Pole, Earl of Lincoln',side:'Y',x:570,y:195,w:75,h:14,color:'#e8e8e8',desc:'The real commander of the rising — Richard III\'s former heir presumptive, who led the Yorkist cause after Bosworth. He planned this invasion and will lead it in person. He will not leave the field alive.',date:'Commands the rising.'},
+ {id:'germans',name:'The German mercenaries',side:'Y',x:640,y:240,w:120,h:18,color:'#d8d8d8',desc:'Landsknechte paid by the city of Cologne — pikes and two-handed swords, the most professional fighting men in the Yorkist army. They hold the line when everything else wavers.',date:'Paid by Cologne.'},
+ {id:'irish',name:'The Irish kerns',side:'Y',x:410,y:240,w:110,h:18,color:'#c8c8c8',desc:'Light-armed Irish foot gathered for the rising — javelins and darts, fast and fierce in open fighting but poorly armored. They form the Yorkist left.',date:'The Yorkist left.'},
+ {id:'lovell',name:'Sir Francis Lovell',side:'Y',x:610,y:165,w:70,h:14,color:'#f0f0f0',desc:'Viscount Lovell, Richard III\'s closest companion, who escaped Bosworth and came back for this. He fights at the false king\'s side and escapes the field — but there is nowhere left for the Yorkist cause to go.',date:'Fights, then flees.'},
+ {id:'church',name:'East Stoke church',side:'X',x:872,y:505,w:40,h:40,color:'#c8b878',desc:'The church and village of East Stoke, Nottinghamshire, near the battlefield. The fighting is said to have been so fierce that the dead lay thick across the fields between the village and the Trent.',date:'The ground of the last battle.'}
+];
+// ---- chapters ----
+const CH=[
+ {t:'The false king lands',s:'Spring 1487. Lambert Simnel, dressed as King Edward VI, is crowned in Dublin with the backing of Margaret of York and the money of Cologne. John de la Pole, Earl of Lincoln, leads the expedition to England with a mercenary army. The boy-king marches north, and Henry VII gathers his veterans to meet him.',
+  moves:[{id:'henry',x:500,y:470},{id:'oxford',x:370,y:430},{id:'boulogne',x:580,y:440},{id:'standard',x:470,y:455},{id:'simnel',x:500,y:180},{id:'lincoln',x:570,y:195},{id:'germans',x:640,y:240},{id:'irish',x:410,y:240},{id:'lovell',x:610,y:165},{id:'church',x:872,y:505}]},
+ {t:'The armies face each other',s:'16 June 1487. Henry VII draws up his veterans south of the fields; the Yorkist motley army answers from the north — Germans, Irish, and northern retainers around the false king\'s standard. The Earl of Oxford\'s vanguard steps out ahead of the Tudor line. The two armies close.',
+  moves:[{id:'oxford',x:380,y:380},{id:'henry',x:500,y:460},{id:'standard',x:470,y:445},{id:'boulogne',x:580,y:430},{id:'simnel',x:500,y:210},{id:'lincoln',x:570,y:220},{id:'germans',x:630,y:260},{id:'irish',x:420,y:260},{id:'lovell',x:600,y:200}]},
+ {t:'Oxford\'s attack',s:'The Earl of Oxford\'s vanguard charges into the Yorkist left. The Irish kerns give ground, and for a moment it looks as though the Tudor attack will break the line before it is fully formed. But the German mercenaries wheel up and hold — this battle will not be decided by one charge.',
+  moves:[{id:'oxford',x:420,y:300},{id:'irish',x:430,y:290},{id:'germans',x:560,y:290},{id:'lincoln',x:540,y:250},{id:'simnel',x:500,y:230},{id:'henry',x:500,y:440},{id:'standard',x:470,y:430},{id:'boulogne',x:570,y:420},{id:'lovell',x:580,y:230}]},
+ {t:'The butchery',s:'The battle dissolves into a brutal, close melee — men fighting in ranks a few yards deep, the German pikes and two-handed swords meeting Henry\'s veterans. The Boulogne men are committed. The Yorkist centre holds, but the fighting is costing the rising more than the crown. The Earl of Lincoln\'s horse is killed beneath him.',
+  moves:[{id:'oxford',x:470,y:310},{id:'boulogne',x:540,y:310},{id:'germans',x:560,y:300},{id:'irish',x:440,y:300},{id:'lincoln',x:520,y:280},{id:'simnel',x:500,y:250},{id:'henry',x:500,y:420},{id:'standard',x:480,y:410},{id:'lovell',x:560,y:260}]},
+ {t:'The line breaks',s:'The Yorkist line gives way. John de la Pole, Earl of Lincoln, is killed in the fighting — the rising\'s real commander dead on the field he meant to win. The German mercenaries fight on, then break. Sir Francis Lovell escapes. The false king flees the field. The day is Henry\'s.',
+  moves:[{id:'lincoln',x:520,y:300},{id:'germans',x:640,y:200},{id:'irish',x:380,y:180},{id:'lovell',x:250,y:120},{id:'simnel',x:300,y:150},{id:'oxford',x:500,y:300},{id:'boulogne',x:560,y:300},{id:'henry',x:510,y:380},{id:'standard',x:490,y:370}]},
+ {t:'The turnspit',s:'By evening the field is Henry\'s. Lambert Simnel is captured and, pardoned, set to work in the royal kitchen — a turnspit turning the roasting meat. Lovell is attainted and flees abroad. With Lincoln dead and no Yorkist prince left to rally around, the last battle of the Wars of the Roses is fought — and the Tudor dynasty is secure.',
+  moves:[{id:'simnel',x:820,y:520},{id:'lovell',x:200,y:100},{id:'lincoln',x:520,y:300},{id:'germans',x:660,y:180},{id:'irish',x:360,y:160},{id:'henry',x:510,y:380},{id:'standard',x:490,y:370},{id:'oxford',x:500,y:310},{id:'boulogne',x:560,y:310},{id:'church',x:872,y:505}]}
+];
+// ---- state ----
+let cur=0, playing=false, raf=null, lastT=0;
+const pos={}; // id -> {x,y}
+UNITS.forEach(u=>pos[u.id]={x:u.x,y:u.y});
+let anim=null; // {from:{},to:{},t0,dur}
+
+function applyChapter(i,instant){
+  cur=Math.max(0,Math.min(CH.length-1,i));
+  const ch=CH[cur];
+  $('story').textContent=ch.s;
+  $('scene').value=String(cur);
+  const from={};UNITS.forEach(u=>from[u.id]={x:pos[u.id].x,y:pos[u.id].y});
+  const to={};UNITS.forEach(u=>to[u.id]={x:u.x,y:u.y});
+  ch.moves.forEach(m=>{if(to[m.id]){to[m.id].x=m.x;to[m.id].y=m.y;}});
+  if(instant){UNITS.forEach(u=>{pos[u.id].x=to[u.id].x;pos[u.id].y=to[u.id].y;});anim=null;}
+  else{anim={from,to,t0:performance.now(),dur:1600};}
+  draw();
+}
+
+function step(ts){
+  if(anim){
+    const k=Math.min(1,(ts-anim.t0)/anim.dur);
+    const e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    UNITS.forEach(u=>{pos[u.id].x=anim.from[u.id].x+(anim.to[u.id].x-anim.from[u.id].x)*e;pos[u.id].y=anim.from[u.id].y+(anim.to[u.id].y-anim.from[u.id].y)*e;});
+    if(k>=1)anim=null;
+  }
+  draw();
+  if(playing)raf=requestAnimationFrame(step);
+}
+
+function play(){playing=true;$('play').textContent='Pause';lastT=performance.now();raf=requestAnimationFrame(step);}
+function pause(){playing=false;$('play').textContent='Play';if(raf)cancelAnimationFrame(raf);}
+
+// ---- drawing ----
+function draw(){
+  if(!W||!H)return;
+  drawTerrain();
+  UNITS.forEach(u=>{
+    const p=pos[u.id];
+    const x=sx(p.x),y=sy(p.y),w=u.w*view.z,h=u.h*view.z;
+    cx.fillStyle=u.color;
+    cx.strokeStyle='#14110a';cx.lineWidth=1.5;
+    cx.fillRect(x-w/2,y-h/2,w,h);
+    cx.strokeRect(x-w/2,y-h/2,w,h);
+    if(view.z>0.55){cx.fillStyle='#14110a';cx.font=(9*view.z)+'px system-ui';cx.textAlign='center';cx.fillText(u.name.split('(')[0].trim().slice(0,18),x,y+h/2+11*view.z);}
+  });
+}
+
+// ---- interaction: pan/zoom/click ----
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;view.x=drag.vx+dx;view.y=drag.vy+dy;draw();});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved)pick(e);drag=null;});
+cv.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY<0?1.15:0.87;zoomAt(e.clientX,e.clientY,f);},{passive:false});
+function zoomAt(px,py,f){const nz=Math.max(0.3,Math.min(4,view.z*f));const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;view.z=nz;view.x=px-wx*nz;view.y=py-wy*nz;draw();}
+function pick(e){
+  const r=cv.getBoundingClientRect();const px=e.clientX-r.left,py=e.clientY-r.top;
+  const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;
+  let hit=null;
+  UNITS.forEach(u=>{const p=pos[u.id];if(Math.abs(wx-p.x)<u.w/2+6&&Math.abs(wy-p.y)<u.h/2+6)hit=u;});
+  if(hit){$('unit').textContent=hit.name;$('desc').textContent=hit.desc;$('date').textContent=hit.date;$('card').hidden=false;}
+  else{$('card').hidden=true;}
+}
+
+// ---- controls ----
+function buildScene(){const sel=$('scene');CH.forEach((c,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+c.t;sel.appendChild(o);});}
+$('play').addEventListener('click',()=>{playing?pause():play();});
+$('prev').addEventListener('click',()=>{applyChapter(cur-1);});
+$('next').addEventListener('click',()=>{applyChapter(cur+1);});
+$('scene').addEventListener('change',e=>{applyChapter(parseInt(e.target.value,10));});
+$('zoomIn').addEventListener('click',()=>zoomAt(W/2,H/2,1.25));
+$('zoomOut').addEventListener('click',()=>zoomAt(W/2,H/2,0.8));
+$('reset').addEventListener('click',()=>{fit();applyChapter(cur,true);});
+$('close').addEventListener('click',()=>{$('card').hidden=true;});
+$('help').addEventListener('click',()=>$('notes').showModal());
+$('closeNotes').addEventListener('click',()=>$('notes').close());
+
+// ---- boot ----
+try{
+  buildScene();
+  resize();fit();
+  applyChapter(0,true);
+  window.addEventListener('resize',()=>{resize();fit();draw();});
+}catch(err){$('error').hidden=false;$('error').textContent='Error: '+err.message;}
+</script></body></html>

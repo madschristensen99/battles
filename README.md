@@ -1,12 +1,12 @@
 # The Battle Catalogue
 
-Twenty-three interactive battle atlases — from Thermopylae in 480 BC to Stalingrad in 1943 — spanning five continents and twenty-five centuries of warfare.
+Twenty-four interactive battle atlases — from Thermopylae in 480 BC to Stalingrad in 1943 — spanning five continents and twenty-five centuries of warfare.
 
 Every battle is a **single self-contained HTML file**: no build step, no dependencies, no server required. Open `index.html` in any modern browser and browse.
 
 ## How to use
 
-1. Open `index.html` — the catalogue of all twenty-three battles.
+1. Open `index.html` — the catalogue of all twenty-four battles.
 2. Pick a battle card to open its atlas.
 3. Inside an atlas:
    - **Chapters** — step through the battle phase by phase along the timeline.
@@ -32,6 +32,7 @@ Every battle is a **single self-contained HTML file**: no build step, no depende
 | [Gravelines](Gravelines-1588.html) | 1588 | Fireships scatter the Spanish Armada |
 | [Lützen](Luetzen-1632.html) | 1632 | The King of Sweden falls at the battle he won |
 | [Ninety Six](Star-Fort-1781.html) | 1781 | A star-fort siege in the Carolina backcountry |
+| [The Nile](Nile-1798.html) | 1798 | Nelson's van between the French rear and the shore — the Orient goes up |
 | [Austerlitz](Austerlitz.html) | 1805 | Napoleon's battle of the Three Emperors |
 | [Trafalgar](Trafalgar-1805.html) | 1805 | Nelson's two columns into the combined fleet |
 | [Leipzig](Leipzig-1813.html) | 1813 | The Battle of the Nations — the largest battle Europe had yet seen |
@@ -52,4 +53,4 @@ Every battle is a **single self-contained HTML file**: no build step, no depende
 
 ## Status
 
-Twenty-three battles complete. Candidates for the next additions include Napoleonic follow-ups and naval actions from the Age of Sail.
+Twenty-four battles complete. Candidates for the next additions include Napoleonic follow-ups and naval actions from the Age of Sail.

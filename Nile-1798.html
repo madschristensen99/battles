@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Nile, 1798</title><style>
+*{box-sizing:border-box}body{margin:0;color:#f0ead6;background:#0a1c2b;font:14px system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}header,footer{padding:11px 3vw}header,section,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #2c4356}h1,h2,h3{font:normal 24px Georgia;margin:0;color:#ffd98e}h1{letter-spacing:1px}small,.fine{color:#a9bcc4;font-size:12px}button,select{color:#f0ead6;background:#16374a;border:1px solid #456477;padding:7px 10px;font:inherit;border-radius:5px;cursor:pointer}button:hover,.on,#play{color:#102635;background:#ffda92}button:focus-visible,select:focus-visible{outline:2px solid white}#play{min-width:72px}main{position:relative;flex:1;min-height:320px;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#tools{position:absolute;bottom:8px;right:8px}#hint{position:absolute;bottom:8px;left:9px;padding:5px 8px;background:#081724e8;pointer-events:none}#card{position:absolute;top:38px;right:8px;width:min(340px,90%);background:#0f2433f7;padding:14px;border-left:3px solid #e8c877;box-shadow:0 6px 20px #08172466}#card button,dialog button{float:right}p{line-height:1.42;margin:6px 0 10px}#story{min-height:2.9em}#date{color:#ffe1a0;font-size:13px;font-weight:600}input{flex:1;min-width:55px;width:70px;accent-color:#e8c877}nav{margin:8px 0}#scene{max-width:230px}nav button{flex:1;white-space:nowrap}dialog{background:#102c3b;color:#f0ead6;border:1px solid #be9b67;padding:22px;width:min(650px,94vw);max-height:88vh;line-height:1.55}dialog::backdrop{background:#04101abc}a{color:#ffd99e}li{margin:5px 0}#error{margin:8px;color:#ffb9a4}#count{font:14px Georgia;color:wheat}#key{display:flex;gap:10px;font-size:13px}#key span:first-child{color:#9cc4ff}#key span:last-child{color:#ffac95}@media(max-width:720px){body{font-size:12px}header,footer{padding:7px 9px}button,select{padding:6px 7px}h1,h2,h3{font-size:19px}#card{top:auto;bottom:8px}}
+</style></head><body><header><div><a href="./index.html" style="display:block;font:11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:inherit;opacity:.6;text-decoration:none;margin-bottom:3px">← Battle Catalogue</a><h1>The Nile</h1><small>ABUKIR BAY · EGYPT · 1 AUGUST 1798</small></div><div id="key"><span>◆ Britain</span><span>◆ French</span></div><section><button id="auto" class="on">Follow</button><button id="wide">Overview</button><button id="top">Overhead</button><button id="notes">Field notes</button></section></header><main><canvas aria-label="Animated map of the fleet action in Abukir Bay"></canvas><small id="hint">Drag to pan · Scroll to zoom · Tap a ship for its story</small><section id="tools"><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button></section><div id="card" hidden><button id="close" aria-label="Close detail">×</button><h3></h3><p></p><small></small></div></main><div id="error" hidden></div><footer><div class="row"><span id="date"></span><h2>Preparing the fleets…</h2></div><p id="story"></p><section><button id="play">Pause</button><button id="prev" aria-label="Previous chapter">‹</button><span id="count"></span><input id="input" type="range" min="0" max="600" value="0" aria-label="Battle timeline"><button id="next" aria-label="Next chapter">›</button><select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></section><nav><select id="scene" aria-label="Choose a chapter"></select><button id="van">The van</button><button id="closeaction">Close action</button><button id="blast">The Orient goes up</button></nav><small>Interpretive model · Ships enlarged, tracks simplified, time compressed · Space: play/pause · Arrows: chapters</small></footer>
+<dialog id="book"><button id="back">Close</button><h2>Field notes</h2><ul>
+<li><b>The situation.</b> In 1798 Napoleon Bonaparte sent a French army to Egypt, carried across the Mediterranean by a fleet of thirteen ships of the line under Vice-Admiral Brueys. On 1 August 1798 Admiral Nelson's fleet came out of the west to find them anchored in Abukir Bay, north of Alexandria, in a crescent facing the sea.</li>
+<li><b>The plan.</b> Nelson would not sail along the enemy line. He would run his van in between the French van and the shore, taking the rear ships first before the rest of the anchored line could bear down and help them.</li>
+<li><b>The van action.</b> The British van — Culloden, Bellerophon, Theseus and the others — passed the Guillaume Tell under her guns and closed to grappling range. Nelson was shot through the head by a French sharpshooter and lost his right eye; Villeneuve, in the Guillaume Tell, was mortally wounded. She struck in the afternoon.</li>
+<li><b>The Orient goes up.</b> Near ten in the evening the French flagship Orient — 120 guns, Brueys's flag — took fire from the Bellerophon and Theseus at close range. Her magazine exploded: the greatest explosion any ship of the line had ever witnessed, lit up the bay for miles around. Brueys died with his ship.</li>
+<li><b>The result.</b> Seven French ships of the line were captured, two more destroyed, and the rest burned by their own crews. With the Mediterranean fleet gone, Napoleon's army in Egypt was cut off — and the Royal Navy's command of the sea was never again in doubt.</li>
+</ul></dialog>
+<script>
+'use strict';
+const CH=[
+{t0:0,t1:90,date:'1 August 1798 · dawn',title:'The French anchored in Abukir Bay',text:'Vice-Admiral Brueys has anchored thirteen ships of the line in a crescent off Abukir Bay, north of Alexandria — the fleet that carries Napoleon\u2019s army to Egypt. The crescent faces the open sea; the shore lies behind the rear ships.'},
+{t0:90,t1:180,date:'1 August 1798 · ~07:00',title:'Nelson arrives',text:'Admiral Nelson\u2019s fleet comes out of the west and finds the French anchored. Instead of forming a parallel line, Nelson resolves to run his van in between the French rear and the shore, taking the rear ships first before the rest of the line can bear down.'},
+{t0:180,t1:300,date:'1 August 1798 · ~09:00',title:'Passing the Guillaume Tell',text:'The British van — Culloden, Bellerophon, Theseus and the ships behind — closes on the southern end of the French line. They pass the 80-gun Guillaume Tell under her guns and drop anchor between her and the shore, taking the rear ships in detail.'},
+{t0:300,t1:420,date:'1 August 1798 · midday',title:'The close action',text:'Grappling irons hook; broadsides fire at pistol shot. Nelson is shot through the head by a French sharpshooter and loses his right eye. Villeneuve, in the Guillaume Tell, is mortally wounded. She strikes in the afternoon.'},
+{t0:420,t1:520,date:'1 August 1798 · ~22:00',title:'The Orient goes up',text:'Near ten in the evening the French flagship Orient — 120 guns, Brueys\u2019s flag — takes fire from the Bellerophon and Theseus at close range. Her magazine explodes: the greatest explosion any ship of the line has ever witnessed. Brueys dies with his ship.'},
+{t0:520,t1:600,date:'2–3 August 1798',title:'The result',text:'Seven French ships of the line are captured, two more destroyed, and the rest burned by their own crews. With the Mediterranean fleet gone, Napoleon\u2019s army in Egypt is cut off — and the Royal Navy\u2019s command of the sea is never again in doubt.'}];
+const clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),mix=(a,b,u)=>a+(b-a)*u;
+const F=(a,b)=>clamp((t-a)/(b-a));
+// French line: 13 ships on a west-bulging arc, anchored, van to the north.
+const line=[];for(let i=0;i<13;i++){const s=i/12;line.push([7.6-.4*Math.sin(Math.PI*s),4.6-9.0*s]);}
+const FS=[[7.3,4.4,'Orient','French 120-gun flagship, Brueys\u2019s flag — the largest ship in the Mediterranean. Her magazine explodes near ten at night, lit up the bay for miles around.'],
+[7.2,-4.2,'Guillaume Tell','French 80-gun, Villeneuve\u2019s flag — the rear ship. Engaged by the British van as it passed; Villeneuve mortally wounded; she struck in the afternoon.'],
+[7.4,-3.2,'Téméraire','French 74-gun — the second rear ship, taken to pieces by the British van at close range.'],
+[7.5,-2.2,'Franklin','French 74-gun — captured after the close action.']];
+// British van: [name, x, y, story]
+const BR=[['Culloden',-7,-2,'HMS Culloden, 74 guns — Nelson\u2019s flagship in the van. She led the passage between the French rear and the shore. Nelson was shot through the head and lost his right eye.'],
+['Bellerophon',-7.6,-1.4,'HMS Bellerophon, 74 guns — second ship of the van. She and the Theseus set the Orient on fire.'],
+['Theseus',-8.2,-2.4,'HMS Theseus, 74 guns — third ship of the van. Her guns helped destroy the Orient.'],
+['Minotaur',-8.8,-1.0,'HMS Minotaur, 74 guns.'],
+['Zealous',-9.2,-2.8,'HMS Zealous, 64 guns.'],
+['Tiger',-9.6,-1.8,'HMS Tiger, 64 guns.']];
+// Path: [t,x,y] waypoints for the van.
+const PATHS=[[[180,-7,-2],[240,-4,-2.8],[300,2,-3.4],[360,6.6,-3.6],[420,6.8,-3.6],[520,6.8,-3.6],[600,6.8,-3.6]]];
+function pos(path,m){let p=path[0];for(let q of path.slice(1)){if(m<=q[0]){let f=clamp((m-p[0])/(q[0]-p[0]));return [mix(p[1],q[1],f),mix(p[2],q[2],f)]}p=q}return p.slice(1)}
+const cv=document.querySelector('canvas'),ctx=cv.getContext('2d');
+let W=0,H=0,dpr=1,t=0,run=true,speed=1,mode='auto',zoom=1,cx=-1,cy=-1,sel=null,hits=[],last=0,drag=null;
+function resize(){dpr=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.max(1,W*dpr);cv.height=Math.max(1,H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+const K=()=>Math.min(W/23,H/16.5)*zoom;
+const P=(x,y)=>[W/2+(x-cx)*K(),H/2-(y-cy)*K()*.92];
+function hull(x,y,ang,col,scale){let [u,v]=P(x,y),k=K()*.15*(scale||1);ctx.save();ctx.translate(u,v);ctx.rotate(-ang);ctx.beginPath();ctx.moveTo(k*2.4,0);ctx.lineTo(k*.7,k);ctx.lineTo(-k*1.7,k*.72);ctx.lineTo(-k*1.7,-k*.72);ctx.lineTo(k*.7,-k);ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.restore();return [u,v]}
+function smoke(x,y,j){let [u,v]=P(x,y),k=K()*.016;for(let i=0;i<9;i++){let f=(t*1.7+i/9+j*.37)%1,r=(5+17*f)*k*3.2,X=u+Math.sin(i*31+j)*k*22*f,Y=v-f*k*95;let g=ctx.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,'rgba(238,232,218,'+(.66-.5*f)+')');g.addColorStop(1,'rgba(120,116,108,0)');ctx.fillStyle=g;ctx.fillRect(X-r,Y-r,r*2,r*2)}}
+function ocean(){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d2c42');g.addColorStop(1,'#081d30');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.strokeStyle='#9fd4e822';ctx.lineWidth=1;for(let i=0;i<220;i++){let x=(i*167.3+t*26)%(W+40)-20,y=(i*97.7)%H;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+7,y-2);ctx.stroke()}}
+function fleet(){hits=[];
+line.forEach(([x,y],i)=>{let near=FS.some(f=>Math.hypot(f[0]-x,f[1]-y)<.62);if(near)return;let [u,v]=hull(x,y,Math.PI,'#ff8e72',.8);hits.push([u,v,11,{name:'Ship of the line',story:'One of the thirteen French ships of the line anchored in a crescent in Abukir Bay.'}])});
+FS.forEach(([x,y,name,story],j)=>{let [u,v]=hull(x,y,Math.PI,'#ff8e72',1.15);if(name==='Orient'&&t>420){let f=clamp((t-420)/60);if(f<1){let r=K()*(.4+f*3.4),g=ctx.createRadialGradient(u,v,0,u,v,r);g.addColorStop(0,'rgba(255,240,180,'+(.9*(1-f))+')');g.addColorStop(.5,'rgba(255,150,60,'+(.7*(1-f))+')');g.addColorStop(1,'rgba(200,60,20,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(u,v,r,0,7);ctx.fill()}for(let q=0;q<6;q++)smoke(x+(q%3)*.3-.3,y+(q%2)*.4-.2,j+q)}hits.push([u,v,13,{name,story}]);if(zoom>.8){ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillStyle='#0a1c2bd9';let r=ctx.measureText(name).width/2+4;ctx.fillRect(u-r,v-27,2*r,13);ctx.fillStyle='#ffd9a8';ctx.fillText(name,u,v-17)}});
+BR.forEach(([name,x,y,story],i)=>{let path=PATHS[0],slot=i;let m=clamp(t,180,600)-slot*14;let [px,py]=t<180?[x,y]:pos(path,m);let ang=t<180?0:Math.atan2(pos(path,m+2)[1]-pos(path,Math.max(180,m-2))[1],pos(path,m+2)[0]-pos(path,Math.max(180,m-2))[0]);
+if(t>=180&&t<520){let tr=[];for(let q=Math.max(180,m-40);q<m;q+=4)tr.push(P(...pos(path,q)));ctx.strokeStyle='#9cc4ff66';ctx.lineWidth=2;ctx.beginPath();tr.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke()}
+let big=name==='Culloden';let [u,v]=hull(px,py,t<180?0:ang,big?'#bcd9ff':'#9cc4ff',big?1.25:1);
+if(sel&&sel.name===name){ctx.strokeStyle='#ffe4a2';ctx.lineWidth=2;ctx.beginPath();ctx.arc(u,v,17,0,7);ctx.stroke()}
+hits.push([u,v,13,{name,story}]);if(zoom>.8){ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillStyle='#0a1c2bd9';let r=ctx.measureText(name).width/2+4;ctx.fillRect(u-r,v+14,2*r,13);ctx.fillStyle='#cfe4ff';ctx.fillText(name,u,v+24)}});
+if(t>300)for(let j=0;j<7;j++)smoke(6.9+(j%3)*.4,-4+j*.5,j);
+}
+function land(){let q=[[12,8],[9.8,6],[9,4],[9.4,2],[8.9,0],[9.4,-2],[9.2,-4],[10,-6],[12,-8]].map(p=>P(p[0],p[1]));ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle='#5c6650';ctx.fill();ctx.strokeStyle='#c8c394';ctx.lineWidth=1.4;ctx.stroke();let [u,v]=P(10.3,1.6);ctx.fillStyle='#e8e0c0';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText('Egypt',u,v)}
+function action(){if(t<180)return [0,0];if(t<300)return pos(PATHS[0],t);if(t<420)return [7,-3];if(t<520)return [7.3,4.4];return [0,0]}
+function chapter(){let n=CH.findIndex(c=>t>=c.t0&&t<c.t1);return n<0?CH.length-1:n}
+function ui(){let n=chapter(),c=CH[n];document.getElementById('date').textContent=c.date;document.querySelector('footer h2').textContent=c.title;document.getElementById('story').textContent=c.text;document.getElementById('count').textContent=(n+1)+' / '+CH.length;document.getElementById('input').value=Math.round(t);document.getElementById('scene').value=n}
+function draw(){if(!W||!H)return;let [ax,ay]=action();if(mode==='auto'){cx+=(ax-cx)*.06;cy+=(ay-cy)*.06;zoom+=(1.55-zoom)*.08}else{zoom+=((mode==='wide'?.72:1)-zoom)*.08;if(mode==='top'){cx+=(0-cx)*.06;cy+=(0-cy)*.06}}
+ocean();land();fleet();
+if(t>=420&&t<480){ctx.font='bold 13px Georgia';ctx.textAlign='center';ctx.fillStyle='#ffe1a0';ctx.fillText('The Orient goes up',W/2,26)}}
+function frame(ts){if(!last)last=ts;let dt=(ts-last)/1000;last=ts;if(run){t+=dt*speed*6;if(t>=600){t=600;run=false;document.getElementById('play').textContent='Play'}}ui();draw();requestAnimationFrame(frame)}
+const sceneSel=document.getElementById('scene');CH.forEach((c,i)=>{let o=document.createElement('option');o.value=i;o.textContent=(i+1)+'. '+c.title;sceneSel.appendChild(o)});
+function go(n){t=CH[clamp(n,0,CH.length-1)].t0+.01;run=true;document.getElementById('play').textContent='Pause'}
+sceneSel.onchange=()=>go(+sceneSel.value);
+document.getElementById('play').onclick=()=>{if(t>=600)t=0;run=!run;document.getElementById('play').textContent=run?'Pause':'Play'};
+document.getElementById('prev').onclick=()=>go(chapter()-1);
+document.getElementById('next').onclick=()=>go(chapter()+1);
+document.getElementById('input').oninput=e=>{t=+e.target.value};
+document.getElementById('speed').onchange=e=>{speed=+e.target.value};
+['auto','wide','top'].forEach(id=>{document.getElementById(id).onclick=()=>{mode=id;['auto','wide','top'].forEach(j=>document.getElementById(j).classList.toggle('on',j===id))}});
+document.getElementById('van').onclick=()=>go(2);
+document.getElementById('closeaction').onclick=()=>go(3);
+document.getElementById('blast').onclick=()=>go(4);
+document.getElementById('notes').onclick=()=>document.getElementById('book').showModal();
+document.getElementById('back').onclick=()=>document.getElementById('book').close();
+document.getElementById('close').onclick=()=>{sel=null;document.getElementById('card').hidden=true};
+document.getElementById('more').onclick=()=>{zoom=clamp(zoom*1.3,.4,4)};
+document.getElementById('less').onclick=()=>{zoom=clamp(zoom/1.3,.4,4)};
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,cx,cy];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;cx=drag[2]-(e.clientX-drag[0])/K();cy=drag[3]+(e.clientY-drag[1])/K();mode='auto'});
+cv.addEventListener('pointerup',e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6){let r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let hit=hits.find(h=>Math.hypot(h[0]-x,h[1]-y)<h[2]);if(hit){sel=hit[3];let card=document.getElementById('card');card.hidden=false;card.querySelector('h3').textContent=hit[3].name;card.querySelector('p').textContent=hit[3].story;card.querySelector('small').textContent='The Nile, 1 August 1798'}}drag=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*(e.deltaY<0?1.12:.9),.4,4)},{passive:false});
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();document.getElementById('play').click()}if(e.key==='ArrowRight')go(chapter()+1);if(e.key==='ArrowLeft')go(chapter()-1)});
+addEventListener('error',e=>{let el=document.getElementById('error');el.hidden=false;el.textContent='Error: '+(e.message||'see console')});
+resize();requestAnimationFrame(frame);
+</script></body></html>

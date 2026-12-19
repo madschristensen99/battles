@@ -1,12 +1,12 @@
 # The Battle Catalogue
 
-Twenty-two interactive battle atlases — from Thermopylae in 480 BC to Stalingrad in 1943 — spanning five continents and twenty-five centuries of warfare.
+Twenty-three interactive battle atlases — from Thermopylae in 480 BC to Stalingrad in 1943 — spanning five continents and twenty-five centuries of warfare.
 
 Every battle is a **single self-contained HTML file**: no build step, no dependencies, no server required. Open `index.html` in any modern browser and browse.
 
 ## How to use
 
-1. Open `index.html` — the catalogue of all twenty-two battles.
+1. Open `index.html` — the catalogue of all twenty-three battles.
 2. Pick a battle card to open its atlas.
 3. Inside an atlas:
    - **Chapters** — step through the battle phase by phase along the timeline.
@@ -35,6 +35,7 @@ Every battle is a **single self-contained HTML file**: no build step, no depende
 | [Austerlitz](Austerlitz.html) | 1805 | Napoleon's battle of the Three Emperors |
 | [Trafalgar](Trafalgar-1805.html) | 1805 | Nelson's two columns into the combined fleet |
 | [Leipzig](Leipzig-1813.html) | 1813 | The Battle of the Nations — the largest battle Europe had yet seen |
+| [Quatre Bras](Quatre-Bras-1815.html) | 1815 | Ney attacks the crossroads but stops — the battle he lost by not winning it |
 | [Ligny](Ligny-1815.html) | 1815 | Napoleon beats Blucher but does not destroy him — the hinge of Waterloo |
 | [Waterloo](Waterloo-1815.html) | 1815 | Hougoumont, the Imperial guard, and the final counterattack |
 | [New Orleans](New-Orleans-1815.html) | 1815 | Jackson's line against Pakenham's assault |
@@ -51,4 +52,4 @@ Every battle is a **single self-contained HTML file**: no build step, no depende
 
 ## Status
 
-Twenty-two battles complete. Candidates for the next additions include Napoleonic follow-ups and naval actions from the Age of Sail.
+Twenty-three battles complete. Candidates for the next additions include Napoleonic follow-ups and naval actions from the Age of Sail.

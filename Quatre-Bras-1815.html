@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quatre Bras, 1815</title><style>
+  *{box-sizing:border-box}body{margin:0;color:#f0ead6;background:#1a1710;font:14px system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}header,footer{padding:11px 3vw}header,section,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #4a4030}h1,h2,h3{font:normal 24px Georgia;margin:0;color:#ffd98e}h1{letter-spacing:1px}small,.fine{color:#c4b89a;font-size:12px}button,select{color:#f0ead6;background:#3a3220;border:1px solid #6a5c3e;padding:7px 10px;font:inherit;border-radius:5px;cursor:pointer}button:hover,.on,#play{color:#241f12;background:#ffd98e}button:focus-visible,select:focus-visible{outline:2px solid white}#play{min-width:72px}main{position:relative;flex:1;min-height:320px;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#tools{position:absolute;bottom:8px;right:8px}#hint{position:absolute;bottom:8px;left:9px;padding:5px 8px;background:#14110ae8;pointer-events:none}#card{position:absolute;top:38px;right:8px;width:min(340px,90%);background:#221d12f7;padding:14px;border-left:3px solid #e8c877;box-shadow:0 6px 20px #14110a66}#card button,dialog button{float:right}p{line-height:1.42;margin:6px 0 10px}#story{min-height:2.9em}#date{color:#ffe1a0;font-size:13px;font-weight:600}input{flex:1;min-width:55px;width:70px;accent-color:#e8c877}nav{margin:8px 0}#scene{max-width:230px}nav button{flex:1;white-space:nowrap}dialog{background:#241f12;color:#f0ead6;border:1px solid #be9b67;padding:22px;width:min(650px,94vw);max-height:88vh;line-height:1.55}dialog::backdrop{background:#0c0a06bc}a{color:#ffd99e}li{margin:5px 0}#error{margin:8px;color:#ffb9a4}#count{font:14px Georgia;color:wheat}#key{display:flex;gap:10px;font-size:13px}@media(max-width:720px){body{font-size:12px}header,footer{padding:7px 9px}button,select{padding:6px 7px}h1,h2,h3{font-size:19px}}
+</style></head>
+<body><header><div><a href="./index.html" style="display:block;font:11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:inherit;opacity:.6;text-decoration:none;margin-bottom:3px">← Battle Catalogue</a><h1>Quatre Bras, 1815</h1><small>BELGIUM · 16 JUNE 1815</small></div><div id="count">16 June 1815</div><button id="help">Field notes</button></header><main><canvas id="map"></canvas><div id="tools"><button id="zoomIn">+</button><button id="zoomOut">-</button><button id="reset">Reset</button></div><div id="hint">Drag to pan, scroll to zoom, click a unit.</div><aside id="card" hidden><button id="close">x</button><h3 id="unit"></h3><p id="desc"></p><p id="date"></p></aside></main><footer><div id="story">16 June 1815. Marshal Ney's I Corps marches from Ligny toward the crossroads of Quatre Bras, where the Duke of Wellington waits with his Anglo-allies. Whoever holds the crossroads holds the road to Brussels — and the fate of the whole Waterloo campaign turns on this one junction.</div><nav><button id="play">Play</button><input id="speed" type="range" min="0.5" max="3" step="0.25" value="1" aria-label="Speed"><select id="scene" aria-label="Chapter"></select><button id="prev">Prev</button><button id="next">Next</button></nav><div id="key"><span style="color:#ff8a7a">■ Ney (France)</span><span style="color:#d8c890">■ Wellington (Anglo-allies)</span><span style="color:#8a9a6a">■ the ground</span></div></footer><div id="error" hidden></div>
+<dialog id="notes"><h3>Field notes</h3><p><b>Why Quatre Bras mattered.</b> The Battle of Quatre Bras, fought on 16 June 1815 at the crossroads of the Brussels–Charleroi and Nivelles roads, was the other half of the same day as Ligny. Napoleon's plan was to drive a wedge between Wellington and Blucher and crush each in detail. At Quatre Bras, Marshal Ney's I Corps fought Wellington's Anglo-allies to a standstill — and then, believing the Prussians were already beaten at Ligny, stopped. Wellington held the crossroads, withdrew in good order that night, and two days later stood on the ridge at Waterloo. Quatre Bras is the battle Ney lost by not winning it.</p><p><b>The armies.</b> Wellington's Anglo-allied army numbered some 45,000 men, though only about 16,000 came into action at Quatre Bras. Ney's I Corps fielded roughly 16,000, with Prince Jerome's IV Cavalry Corps nearby but arriving late. The ground was a crossroads of roads and farms in open country — the prize was the junction itself, because it commanded the roads to Brussels and to the allied retreat.</p><p><b>The battle.</b> General Lobau's 6th Division attacked the allied right at the crossroads in the afternoon. General Chassé's Dutch-Belgian division held the farms and the forest edge; General Kempt's 5th Division supported the centre. Sir Thomas Picton's 6th Division — including the 95th Rifles — counter-attacked the French columns. The fighting was fierce and close, and it cost Picton his life.</p><p><b>Picton's death.</b> Sir Thomas Picton, the veteran "butcher" of the Peninsula wars, led his division in person against the French cavalry and infantry. He was shot through the heart and killed — one of the most beloved commanders of the age, and the highest-ranking British officer killed in the campaign. His death was the bitterest note of an otherwise stubborn allied defence.</p><p><b>The cuirassiers — and the battle Ney lost.</b> General Milhaud's cuirassiers charged the allied squares and the 95th Rifles, but without support the heavy cavalry could not break the positions. Meanwhile Ney, waiting for news from Ligny and believing Blucher was defeated, refused to commit Jerome's corps or press the attack home. Wellington, seeing the French hesitate, withdrew his army under cover of darkness to the ridge at Mont-Saint-Jean. He later said the retreat gave him "a fine opportunity of showing how badly a beaten army can fight." Napoleon won Ligny; Wellington held Quatre Bras; and on 18 June the two armies met again at Waterloo.</p><p class="fine">Schematic visualization, not to scale. Sources: the standard accounts of the Waterloo campaign (Chandler, <i>The Campaigns of Napoleon</i>; the Prussian staff histories of 1815).</p><button id="closeNotes">Close</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('map'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){DPR=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);draw();}
+window.addEventListener('resize',resize);
+const view={x:0,y:0,z:1};
+function fit(){view.z=Math.min(W/1000,H/640);view.x=(W-1000*view.z)/2;view.y=(H-640*view.z)/2;}
+function sx(x){return x*view.z+view.x;}
+function sy(y){return y*view.z+view.y;}
+// ---- terrain (schematic, 1000x640 world) ----
+function drawTerrain(){
+  cx.fillStyle='#2a2418';cx.fillRect(0,0,W,H);
+  // ploughed fields: faint parallel stripes across the open country
+  cx.strokeStyle='rgba(90,76,51,0.35)';cx.lineWidth=1*view.z;
+  for(let i=0;i<14;i++){const fy=30+i*45;cx.beginPath();cx.moveTo(sx(0),sy(fy));cx.lineTo(sx(1000),sy(fy+14));cx.stroke();}
+  // the forest of Soignes: green mass on the eastern flank
+  cx.fillStyle='rgba(58,74,40,0.55)';
+  cx.beginPath();cx.ellipse(sx(930),sy(300),90*view.z,150*view.z,0,0,Math.PI*2);cx.fill();
+  // the Brussels-Charleroi road: north-south through the crossroads
+  cx.strokeStyle='#6a5c3e';cx.lineWidth=5*view.z;
+  cx.beginPath();cx.moveTo(sx(500),sy(0));cx.lineTo(sx(500),sy(640));cx.stroke();
+  // the Nivelles road: east-west through the crossroads
+  cx.beginPath();cx.moveTo(sx(0),sy(320));cx.lineTo(sx(1000),sy(320));cx.stroke();
+  // the Genappe road: diagonal to the south-west
+  cx.lineWidth=3*view.z;
+  cx.beginPath();cx.moveTo(sx(500),sy(320));cx.lineTo(sx(120),sy(600));cx.stroke();
+  // the ridge of Mont-Saint-Jean: the allied retreat to the north
+  cx.strokeStyle='#4a5a30';cx.lineWidth=2*view.z;
+  cx.beginPath();cx.moveTo(sx(200),sy(120));cx.lineTo(sx(480),sy(105));cx.lineTo(sx(760),sy(118));cx.stroke();
+  // farms: small clusters of buildings near the junction
+  cx.fillStyle='#4a3a22';
+  const vil=[[620,300],[380,420],[660,430]];
+  vil.forEach(v=>{for(let i=0;i<6;i++){const rx=v[0]+((i*37)%45)-20,ry=v[1]+((i*53)%32)-16;cx.fillRect(sx(rx),sy(ry),11*view.z,8*view.z);}});
+  // the crossroads marker at the centre
+  cx.strokeStyle='#c8b878';cx.lineWidth=2*view.z;
+  cx.beginPath();cx.moveTo(sx(470),sy(320));cx.lineTo(sx(530),sy(320));cx.moveTo(sx(500),sy(295));cx.lineTo(sx(500),sy(345));cx.stroke();
+  // place names
+  cx.fillStyle='#d8cfae';cx.font=(12*view.z)+'px Georgia';cx.textAlign='center';
+  cx.fillText('Quatre Bras',sx(500),sy(368));
+  cx.fillText('Mont-Saint-Jean',sx(480),sy(92));
+  cx.fillText('Genappe',sx(120),sy(622));
+  cx.fillText('Nivelles',sx(880),sy(352));
+  cx.fillText('forest of Soignes',sx(930),sy(480));
+}
+// ---- units ----
+// side: 'F' Ney (France), 'A' Wellington (Anglo-allies), 'X' terrain.
+const UNITS=[
+ {id:'wellington',name:'Wellington',side:'A',x:620,y:380,w:70,h:14,color:'#e8d8a0',desc:'The Duke of Wellington commands the Anglo-allied army in person. His line runs along the south side of the crossroads, and his object is to hold Quatre Bras until the Prussians can come up from Ligny — or, failing that, to withdraw in good order to the ridge at Mont-Saint-Jean.',date:'Commands in person.'},
+ {id:'picton',name:'General Picton',side:'A',x:560,y:460,w:100,h:16,color:'#d8c890',desc:'Lieutenant General Sir Thomas Picton commands the 6th Division. The veteran of the Peninsula wars, he leads his division in person against the French columns — and is shot through the heart and killed, the highest-ranking British officer to fall in the campaign.',date:'Leads the 6th Division.'},
+ {id:'rifles',name:'The 95th Rifles',side:'A',x:520,y:480,w:90,h:14,color:'#c8b878',desc:'The light brigade of the 6th Division, including the famous 95th Rifles in green uniforms. They fire at close range into the advancing French cavalry and infantry, and hold their ground when the line wavers.',date:'Fires at close range.'},
+ {id:'chasse',name:'General Chasse',side:'A',x:700,y:300,w:100,h:16,color:'#b8a870',desc:'Lieutenant General David Chasse commands the 2nd Dutch-Belgian division on the allied right. His men hold the farms and the edge of the forest of Soignes against Lobau\'s attack, and the right flank does not break.',date:'Holds the right flank.'},
+ {id:'kempt',name:'General Kempt',side:'A',x:640,y:420,w:100,h:16,color:'#a89860',desc:'General Sir William Kempt commands the 5th Division in the centre. His brigades support the counter-attack and cover the withdrawal when the French press the allied right.',date:'Supports the centre.'},
+ {id:'ney',name:'Ney',side:'F',x:280,y:340,w:70,h:14,color:'#ff9a8a',desc:'Marshal Michel Ney, "the Bravest of the Brave", commands the I Corps. He attacks the allied right at the crossroads with energy — but when he believes the Prussians are beaten at Ligny, he stops, refuses to commit Jerome\'s corps, and lets the attack die away.',date:'Commands the I Corps.'},
+ {id:'lobau',name:'General Lobau',side:'F',x:380,y:380,w:100,h:16,color:'#e87a5a',desc:'General Exupere Lobau commands the 6th Division, the infantry spearhead of Ney\'s attack on the crossroads. His men take the farms but are thrown back from the allied squares and rifle pits with heavy loss.',date:'Attacks the crossroads.'},
+ {id:'milhaud',name:'The cuirassiers',side:'F',x:340,y:420,w:90,h:16,color:'#ffb0a0',desc:'General Milhaud leads the cuirassiers of the Guard cavalry against the allied squares and the 95th Rifles. The heavy horse charges fearlessly but cannot break the positions without infantry support, and is bloodied and repulsed.',date:'Charges the squares.'},
+ {id:'jerome',name:'Prince Jerome',side:'F',x:180,y:300,w:110,h:18,color:'#ff8a7a',desc:'Prince Jerome Bonaparte commands the IV Cavalry Corps, ordered up from Ligny. It arrives late and is never committed: Ney, believing Blucher is defeated, keeps it in hand. The one great reserve of the French attack never fires a shot.',date:'Arrives late, never committed.'},
+ {id:'ridge',name:'Mont-Saint-Jean — the ridge',side:'X',x:500,y:120,w:40,h:40,color:'#8a9a6a',desc:'The ridge of Mont-Saint-Jean, a few kilometres north of the crossroads. It is where Wellington falls back to under cover of darkness — and where, two days later, he makes his last stand before the Battle of Waterloo.',date:'The allied retreat.'}
+];
+// ---- chapters ----
+const CH=[
+ {t:'The crossroads',s:'16 June 1815. Marshal Ney\'s I Corps marches east from Ligny toward the crossroads of Quatre Bras, where the Brussels–Charleroi road meets the Nivelles road. The Duke of Wellington waits with his Anglo-allies on the far side of the junction. Whoever holds the crossroads holds the road to Brussels — and the fate of the Waterloo campaign turns on this one junction.',
+  moves:[{id:'wellington',x:620,y:380},{id:'picton',x:560,y:460},{id:'rifles',x:520,y:480},{id:'chasse',x:700,y:300},{id:'kempt',x:640,y:420},{id:'ney',x:280,y:340},{id:'lobau',x:380,y:380},{id:'milhaud',x:340,y:420},{id:'jerome',x:180,y:300},{id:'ridge',x:500,y:120}]},
+ {t:'The fight for the junction',s:'General Lobau\'s 6th Division attacks the allied right at the crossroads in the afternoon. General Chasse\'s Dutch-Belgian division holds the farms and the forest edge; General Kempt\'s 5th Division supports the centre. The French take the farms — but the allied line does not break, and the junction changes hands in the smoke and the dust.',
+  moves:[{id:'ney',x:320,y:340},{id:'lobau',x:460,y:340},{id:'milhaud',x:420,y:380},{id:'jerome',x:200,y:310},{id:'wellington',x:620,y:380},{id:'picton',x:560,y:450},{id:'rifles',x:520,y:470},{id:'chasse',x:680,y:310},{id:'kempt',x:640,y:410},{id:'ridge',x:500,y:120}]},
+ {t:'Picton\'s charge',s:'Sir Thomas Picton leads his 6th Division in person against the French columns. The 95th Rifles fire at close range into the advancing cavalry and infantry. The counter-attack drives the French back — but as Picton rides forward at the head of his men, a musket ball takes him through the heart. The veteran of a hundred duels falls, and the allied line mourns its commander.',
+  moves:[{id:'picton',x:480,y:400},{id:'rifles',x:460,y:420},{id:'lobau',x:440,y:360},{id:'ney',x:340,y:330},{id:'wellington',x:600,y:390},{id:'kempt',x:620,y:400},{id:'chasse',x:680,y:320},{id:'milhaud',x:400,y:390},{id:'jerome',x:200,y:310},{id:'ridge',x:500,y:120}]},
+ {t:'The cuirassiers',s:'General Milhaud leads the cuirassiers of the Guard cavalry against the allied squares and the 95th Rifles. The heavy horse charges fearlessly, but without infantry support it cannot break the positions — the squares hold, the riflemen fire at point-blank range, and the cuirassiers are bloodied and repulsed. The allied centre and right stand firm.',
+  moves:[{id:'milhaud',x:440,y:380},{id:'rifles',x:470,y:430},{id:'picton',x:490,y:410},{id:'lobau',x:450,y:370},{id:'ney',x:350,y:340},{id:'wellington',x:600,y:390},{id:'kempt',x:620,y:400},{id:'chasse',x:670,y:320},{id:'jerome',x:200,y:310},{id:'ridge',x:500,y:120}]},
+ {t:'Ney holds back',s:'Prince Jerome\'s IV Cavalry Corps arrives from Ligny — and Ney keeps it in hand. Believing Blucher is already beaten at Ligny, the marshal refuses to commit his reserve or press the attack home. The French advance stalls at the edge of the allied positions. Wellington, watching the French hesitate, sees his chance: the crossroads can be held, and the army can withdraw.',
+  moves:[{id:'jerome',x:190,y:300},{id:'ney',x:310,y:340},{id:'lobau',x:420,y:370},{id:'milhaud',x:400,y:400},{id:'wellington',x:610,y:390},{id:'picton',x:560,y:440},{id:'rifles',x:530,y:460},{id:'chasse',x:690,y:310},{id:'kempt',x:630,y:410},{id:'ridge',x:500,y:120}]},
+ {t:'The night retreat',s:'Under cover of darkness Wellington withdraws his army from the crossroads to the ridge at Mont-Saint-Jean, a few kilometres to the north. The retreat is orderly — "a fine opportunity of showing how badly a beaten army can fight", he later said of it. The French hold the empty crossroads. Two days later the two armies meet again at Waterloo, and Napoleon\'s wedge is finally broken.',
+  moves:[{id:'wellington',x:520,y:200},{id:'picton',x:480,y:180},{id:'rifles',x:500,y:160},{id:'chasse',x:560,y:180},{id:'kempt',x:540,y:220},{id:'ridge',x:500,y:120},{id:'ney',x:320,y:340},{id:'lobau',x:440,y:360},{id:'milhaud',x:420,y:390},{id:'jerome',x:200,y:310}]}
+];
+// ---- state ----
+let cur=0, playing=false, raf=null, lastT=0;
+const pos={}; // id -> {x,y}
+UNITS.forEach(u=>pos[u.id]={x:u.x,y:u.y});
+let anim=null; // {from:{},to:{},t0,dur}
+
+function applyChapter(i,instant){
+  cur=Math.max(0,Math.min(CH.length-1,i));
+  const ch=CH[cur];
+  $('story').textContent=ch.s;
+  $('scene').value=String(cur);
+  const from={};UNITS.forEach(u=>from[u.id]={x:pos[u.id].x,y:pos[u.id].y});
+  const to={};UNITS.forEach(u=>to[u.id]={x:u.x,y:u.y});
+  ch.moves.forEach(m=>{if(to[m.id]){to[m.id].x=m.x;to[m.id].y=m.y;}});
+  if(instant){UNITS.forEach(u=>{pos[u.id].x=to[u.id].x;pos[u.id].y=to[u.id].y;});anim=null;}
+  else{anim={from,to,t0:performance.now(),dur:1600};}
+  draw();
+}
+
+function step(ts){
+  if(anim){
+    const k=Math.min(1,(ts-anim.t0)/anim.dur);
+    const e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    UNITS.forEach(u=>{pos[u.id].x=anim.from[u.id].x+(anim.to[u.id].x-anim.from[u.id].x)*e;pos[u.id].y=anim.from[u.id].y+(anim.to[u.id].y-anim.from[u.id].y)*e;});
+    if(k>=1)anim=null;
+  }
+  draw();
+  if(playing)raf=requestAnimationFrame(step);
+}
+
+function play(){playing=true;$('play').textContent='Pause';lastT=performance.now();raf=requestAnimationFrame(step);}
+function pause(){playing=false;$('play').textContent='Play';if(raf)cancelAnimationFrame(raf);}
+
+// ---- drawing ----
+function draw(){
+  if(!W||!H)return;
+  drawTerrain();
+  UNITS.forEach(u=>{
+    const p=pos[u.id];
+    const x=sx(p.x),y=sy(p.y),w=u.w*view.z,h=u.h*view.z;
+    cx.fillStyle=u.color;
+    cx.strokeStyle='#14110a';cx.lineWidth=1.5;
+    cx.fillRect(x-w/2,y-h/2,w,h);
+    cx.strokeRect(x-w/2,y-h/2,w,h);
+    if(view.z>0.55){cx.fillStyle='#14110a';cx.font=(9*view.z)+'px system-ui';cx.textAlign='center';cx.fillText(u.name.split('(')[0].trim().slice(0,18),x,y+h/2+11*view.z);}
+  });
+}
+
+// ---- interaction: pan/zoom/click ----
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;view.x=drag.vx+dx;view.y=drag.vy+dy;draw();});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved)pick(e);drag=null;});
+cv.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY<0?1.15:0.87;zoomAt(e.clientX,e.clientY,f);},{passive:false});
+function zoomAt(px,py,f){const nz=Math.max(0.3,Math.min(4,view.z*f));const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;view.z=nz;view.x=px-wx*nz;view.y=py-wy*nz;draw();}
+function pick(e){
+  const r=cv.getBoundingClientRect();const px=e.clientX-r.left,py=e.clientY-r.top;
+  const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;
+  let hit=null;
+  UNITS.forEach(u=>{const p=pos[u.id];if(Math.abs(wx-p.x)<u.w/2+6&&Math.abs(wy-p.y)<u.h/2+6)hit=u;});
+  if(hit){$('unit').textContent=hit.name;$('desc').textContent=hit.desc;$('date').textContent=hit.date;$('card').hidden=false;}
+  else{$('card').hidden=true;}
+}
+
+// ---- controls ----
+function buildScene(){const sel=$('scene');CH.forEach((c,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+c.t;sel.appendChild(o);});}
+$('play').addEventListener('click',()=>{playing?pause():play();});
+$('prev').addEventListener('click',()=>{applyChapter(cur-1);});
+$('next').addEventListener('click',()=>{applyChapter(cur+1);});
+$('scene').addEventListener('change',e=>{applyChapter(parseInt(e.target.value,10));});
+$('zoomIn').addEventListener('click',()=>zoomAt(W/2,H/2,1.25));
+$('zoomOut').addEventListener('click',()=>zoomAt(W/2,H/2,0.8));
+$('reset').addEventListener('click',()=>{fit();applyChapter(cur,true);});
+$('close').addEventListener('click',()=>{$('card').hidden=true;});
+$('help').addEventListener('click',()=>$('notes').showModal());
+$('closeNotes').addEventListener('click',()=>$('notes').close());
+
+// ---- boot ----
+try{
+  buildScene();
+  resize();fit();
+  applyChapter(0,true);
+  window.addEventListener('resize',()=>{resize();fit();draw();});
+}catch(err){$('error').hidden=false;$('error').textContent='Error: '+err.message;}
+</script></body></html>

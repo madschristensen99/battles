@@ -1,0 +1,162 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wagram, 1809</title><style>
+  *{box-sizing:border-box}body{margin:0;color:#f0ead6;background:#1a1710;font:14px system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}header,footer{padding:11px 3vw}header,section,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #4a4030}h1,h2,h3{font:normal 24px Georgia;margin:0;color:#ffd98e}h1{letter-spacing:1px}small,.fine{color:#c4b89a;font-size:12px}button,select{color:#f0ead6;background:#3a3220;border:1px solid #6a5c3e;padding:7px 10px;font:inherit;border-radius:5px;cursor:pointer}button:hover,.on,#play{color:#241f12;background:#ffd98e}button:focus-visible,select:focus-visible{outline:2px solid white}#play{min-width:72px}main{position:relative;flex:1;min-height:320px;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#tools{position:absolute;bottom:8px;right:8px}#hint{position:absolute;bottom:8px;left:9px;padding:5px 8px;background:#14110ae8;pointer-events:none}#card{position:absolute;top:38px;right:8px;width:min(340px,90%);background:#221d12f7;padding:14px;border-left:3px solid #e8c877;box-shadow:0 6px 20px #14110a66}#card button,dialog button{float:right}p{line-height:1.42;margin:6px 0 10px}#story{min-height:2.9em}#date{color:#ffe1a0;font-size:13px;font-weight:600}input{flex:1;min-width:55px;width:70px;accent-color:#e8c877}nav{margin:8px 0}#scene{max-width:230px}nav button{flex:1;white-space:nowrap}dialog{background:#241f12;color:#f0ead6;border:1px solid #be9b67;padding:22px;width:min(650px,94vw);max-height:88vh;line-height:1.55}dialog::backdrop{background:#0c0a06bc}a{color:#ffd99e}li{margin:5px 0}#error{margin:8px;color:#ffb9a4}#count{font:14px Georgia;color:wheat}#key{display:flex;gap:10px;font-size:13px}@media(max-width:720px){body{font-size:12px}header,footer{padding:7px 9px}button,select{padding:6px 7px}h1,h2,h3{font-size:19px}}
+</style></head>
+<body><header><div><a href="./index.html" style="display:block;font:11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:inherit;opacity:.6;text-decoration:none;margin-bottom:3px">← Battle Catalogue</a><h1>Wagram, 1809</h1><small>AUSTRIA · 5–6 JULY 1809</small></div><div id="count">5 July 1809</div><button id="help">Field notes</button></header><main><canvas id="map"></canvas><div id="tools"><button id="zoomIn">+</button><button id="zoomOut">-</button><button id="reset">Reset</button></div><div id="hint">Drag to pan, scroll to zoom, click a unit.</div><aside id="card" hidden><button id="close">x</button><h3 id="unit"></h3><p id="desc"></p><p id="date"></p></aside></main><footer><div id="story">5 July 1809. On the heights south of the Danube, Archduke Charles's Austrians face Napoleon's Grande Armée — the largest battle the emperor will ever command in person. The French have just crossed the river on bridges built overnight. The Battle of Wagram is about to begin.</div><nav><button id="play">Play</button><input id="speed" type="range" min="0.5" max="3" step="0.25" value="1" aria-label="Speed"><select id="scene" aria-label="Chapter"></select><button id="prev">Prev</button><button id="next">Next</button></nav><div id="key"><span style="color:#ff8a7a">■ Napoleon (France)</span><span style="color:#8ab4d8">■ the Austrians</span><span style="color:#c8b878">■ the ground</span></div></footer><div id="error" hidden></div>
+<dialog id="notes"><h3>Field notes</h3><p><b>Why Wagram mattered.</b> The Battle of Wagram, fought on 5–6 July 1809 on the Danube plain north of Vienna, was the largest battle Napoleon ever commanded in person — some 300,000 men over two days. It closed the War of the Fifth Coalition, in which Austria tried to recover from 1805. Napoleon won, but at terrible cost, and the victory led not to peace but to the Peace of Schönbrunn — and, two years later, to Russia.</p><p><b>The armies.</b> Napoleon fielded roughly 130,000 men for the opening attack, growing as the battle went on. Archduke Charles commanded about 110,000 Austrians, drawn from the Army of Germany and the Archduke's own reserves. The Danube was the key: Napoleon's army was split between the north and south banks, and the emperor gambled everything on forcing the river under the guns of the enemy.</p><p><b>The crossing.</b> From 1 to 2 July, under fire from the Austrian left, Napoleon's engineers threw bridges across the Danube at Lobau and across the side-arm to the island of Donaufeld. It was the largest river-crossing Napoleon had attempted — pontoon bridges, a floating bridge of boats, and a permanent bridge at Ebersdorf — and it worked. By the morning of 2 July the army was across, and Charles did not press his advantage before the bridgehead was secure.</p><p><b>The battle.</b> On 5 July the French attacked in three places. Massena's V Corps pressed the Austrian right; Oudinot's II Corps struck the Austrian centre at the Markgrafreith farm; Davout's III Corps held the French right. The Austrian centre held at first — but then Oudinot's attack broke through, the Markgrafreith farm changed hands, and the French centre was in danger of collapsing. Napoleon committed the Young Guard, and the farm was retaken.</p><p><b>The turning point.</b> The Young Guard's counterattack at the Markgrafreith farm was the decisive moment. The farm was the hinge of the Austrian centre; once it was lost, Charles's line was in danger of being rolled up. The Austrians withdrew that night, and with them the campaign. Napoleon's casualties were near 36,000; Austria's near 45,000. The victory was real, but it was also the most expensive Napoleon had yet paid — and it taught Austria's new army, trained after the disaster of 1805, how to fight.</p><p class="fine">Schematic visualization, not to scale. Sources: the standard accounts of the 1809 campaign (Chandler, <i>The Campaigns of Napoleon</i>; the Austrian staff histories of the war).</p><button id="closeNotes">Close</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('map'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){DPR=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);draw();}
+window.addEventListener('resize',resize);
+const view={x:0,y:0,z:1};
+function fit(){view.z=Math.min(W/1000,H/640);view.x=(W-1000*view.z)/2;view.y=(H-640*view.z)/2;}
+function sx(x){return x*view.z+view.x;}
+function sy(y){return y*view.z+view.y;}
+// ---- terrain (schematic, 1000x640 world) ----
+function drawTerrain(){
+  cx.fillStyle='#2a2418';cx.fillRect(0,0,W,H);
+  // ploughed fields: faint parallel stripes across the plain
+  cx.strokeStyle='rgba(90,76,51,0.35)';cx.lineWidth=1*view.z;
+  for(let i=0;i<12;i++){const fy=140+i*40;cx.beginPath();cx.moveTo(sx(0),sy(fy));cx.lineTo(sx(1000),sy(fy+12));cx.stroke();}
+  // the Danube: the great river along the French rear
+  cx.strokeStyle='#3a5a6a';cx.lineWidth=10*view.z;
+  cx.beginPath();cx.moveTo(sx(0),sy(95));cx.lineTo(sx(280),sy(85));cx.lineTo(sx(560),sy(100));cx.lineTo(sx(1000),sy(88));cx.stroke();
+  // the island of Donaufeld in the river
+  cx.fillStyle='#3a4a28';
+  cx.beginPath();cx.ellipse(sx(560),sy(92),60*view.z,14*view.z,0,0,Math.PI*2);cx.fill();
+  // the heights: the ridge the Austrian line holds
+  cx.strokeStyle='#4a5a30';cx.lineWidth=2*view.z;
+  cx.beginPath();cx.moveTo(sx(60),sy(300));cx.lineTo(sx(300),sy(288));cx.lineTo(sx(560),sy(296));cx.lineTo(sx(940),sy(284));cx.stroke();
+  // villages and farms: small clusters of buildings
+  cx.fillStyle='#4a3a22';
+  const vil=[[500,280],[500,322],[400,50],[150,45]];
+  vil.forEach(v=>{for(let i=0;i<6;i++){const rx=v[0]+((i*37)%45)-20,ry=v[1]+((i*53)%32)-16;cx.fillRect(sx(rx),sy(ry),11*view.z,8*view.z);}});
+  // the Lobau bridgehead: the crossing marker
+  cx.strokeStyle='#c8b878';cx.lineWidth=2*view.z;
+  cx.beginPath();cx.moveTo(sx(370),sy(70));cx.lineTo(sx(430),sy(70));cx.moveTo(sx(400),sy(55));cx.lineTo(sx(400),sy(90));cx.stroke();
+  // place names
+  cx.fillStyle='#d8cfae';cx.font=(12*view.z)+'px Georgia';cx.textAlign='center';
+  cx.fillText('Wagram',sx(500),sy(258));
+  cx.fillText('Markgrafreith',sx(500),sy(352));
+  cx.fillText('Lobau',sx(400),sy(28));
+  cx.fillText('Essling',sx(150),sy(23));
+  cx.fillText('the Danube',sx(300),sy(122));
+  cx.fillText('Donaufeld',sx(560),sy(118));
+  cx.fillText('Vienna',sx(880),sy(58));
+}
+// ---- units ----
+// side: 'F' Napoleon (France), 'A' the Austrians, 'X' terrain.
+const UNITS=[
+ {id:'napoleon',name:'Napoleon, emperor',side:'F',x:500,y:540,w:70,h:14,color:'#ff9a8a',desc:'Napoleon I, commanding in person for the first and largest time. The Grande Armée stands on the south bank of the Danube, and the emperor means to break Archduke Charles\'s line before the Austrians can concentrate against his divided army.',date:'Commands in person.'},
+ {id:'davout',name:'Marshal Davout',side:'F',x:250,y:450,w:110,h:18,color:'#e87a5a',desc:'Marshal Davout commands the III Corps on the French right — the corps that won at Auerstedt and held at Essling. His men drive on the Austrian right wing and keep the pressure on once the centre is committed.',date:'French right wing.'},
+ {id:'oudinot',name:'Marshal Oudinot',side:'F',x:500,y:450,w:110,h:18,color:'#ff8a7a',desc:'Marshal Oudinot commands the II Corps in the French centre. His attack on the Markgrafreith farm is the hinge of the battle — he breaks through, is counter-attacked, and his corps is nearly destroyed before the Guard comes up.',date:'Strikes the centre.'},
+ {id:'massena',name:'Marshal Massena',side:'F',x:750,y:450,w:110,h:18,color:'#ff9a8a',desc:'Marshal Massena commands the V Corps on the French left. His attack pins the Austrian left wing and prevents Charles from shifting reserves against the French centre at the decisive moment.',date:'French left wing.'},
+ {id:'youngguard',name:'The Young Guard',side:'F',x:500,y:585,w:90,h:16,color:'#ffb0a0',desc:'The Young Guard — Napoleon\'s reserve, the sons of the 1805 veterans. When the French centre breaks at the Markgrafreith farm, the emperor commits them, and their counterattack is the decisive blow of the battle.',date:'The Imperial reserve.'},
+ {id:'charles',name:'Archduke Charles',side:'A',x:500,y:230,w:90,h:16,color:'#8ab4d8',desc:'Archduke Charles of Austria commands the Austrian Army of Germany. Trained after the disaster of 1805, his army fights a defensive battle on the heights — and withdraws in good order even in defeat.',date:'Austrian Army of Germany.'},
+ {id:'hillmer',name:'General Hillmer',side:'A',x:250,y:305,w:100,h:16,color:'#7aa8cc',desc:'General von Hillmer commands a division on the Austrian right wing. His men hold against Davout\'s III Corps while the battle rages in the centre.',date:'Austrian right wing.'},
+ {id:'roth',name:'General Roth',side:'A',x:500,y:322,w:100,h:16,color:'#6a98bc',desc:'General von Roth commands the division holding the Markgrafreith farm — the hinge of the Austrian centre. The farm changes hands again and again, and its loss opens the road to Wagram.',date:'Holds Markgrafreith.'},
+ {id:'kolowrat',name:'General Kolowrat',side:'A',x:750,y:305,w:100,h:16,color:'#5a88ac',desc:'General Kolowrat commands on the Austrian left wing. His men are pinned by Massena\'s V Corps and cannot come to the support of the centre when it matters most.',date:'Austrian left wing.'},
+ {id:'lobau',name:'The Lobau bridgehead',side:'X',x:400,y:55,w:40,h:40,color:'#c8b878',desc:'The bridgehead at Lobau, where Napoleon\'s engineers threw bridges across the Danube on the night of 1–2 July. It was the largest river-crossing the emperor had attempted — and the gamble that made the battle of Wagram possible.',date:'The crossing of the Danube.'}
+];
+// ---- chapters ----
+const CH=[
+ {t:'The crossing at Lobau',s:'1–2 July 1809. Under fire from the Austrian left, Napoleon\'s engineers throw bridges across the Danube at Lobau and across the side-arm to the island of Donaufeld. It is the largest river-crossing the emperor has attempted — pontoon bridges, a floating bridge of boats, and a permanent bridge at Ebersdorf. By the morning of 2 July the army is across, and Archduke Charles does not press his advantage before the bridgehead is secure.',
+  moves:[{id:'napoleon',x:500,y:540},{id:'davout',x:250,y:450},{id:'oudinot',x:500,y:450},{id:'massena',x:750,y:450},{id:'youngguard',x:500,y:585},{id:'charles',x:500,y:230},{id:'hillmer',x:250,y:305},{id:'roth',x:500,y:322},{id:'kolowrat',x:750,y:305},{id:'lobau',x:400,y:55}]},
+ {t:'The armies deploy',s:'5 July. The French deploy for battle on the plain south of the Danube: Davout\'s III Corps on the right, Oudinot\'s II Corps in the centre, Massena\'s V Corps on the left. On the heights, Archduke Charles man his line from the right wing through the Markgrafreith farm to the left. The largest battle of the Napoleonic era is about to begin.',
+  moves:[{id:'davout',x:250,y:420},{id:'oudinot',x:500,y:420},{id:'massena',x:750,y:420},{id:'napoleon',x:500,y:520},{id:'youngguard',x:500,y:570},{id:'charles',x:500,y:240},{id:'hillmer',x:250,y:300},{id:'roth',x:500,y:315},{id:'kolowrat',x:750,y:300}]},
+ {t:'The Grand Battery opens fire',s:'The morning of 5 July. Napoleon massed some hundred and twenty guns — the Grand Battery — and opened fire on the Austrian centre. The bombardment does little against the Austrian squares drawn up on the heights, but it fixes Charles\'s attention while Oudinot\'s II Corps prepares its attack on the Markgrafreith farm.',
+  moves:[{id:'oudinot',x:500,y:390},{id:'napoleon',x:500,y:500},{id:'roth',x:500,y:310},{id:'charles',x:500,y:245},{id:'davout',x:250,y:410},{id:'massena',x:750,y:410}]},
+ {t:'The centre breaks',s:'Oudinot\'s attack breaks through the Austrian centre. The Markgrafreith farm changes hands, and the Austrians counter-attack in column after column. The French centre wavers — for a moment the battle hangs on a farm. Napoleon looks to his guard and commits it.',
+  moves:[{id:'oudinot',x:500,y:340},{id:'roth',x:500,y:330},{id:'charles',x:500,y:250},{id:'hillmer',x:260,y:310},{id:'kolowrat',x:740,y:310},{id:'davout',x:260,y:400},{id:'massena',x:740,y:400},{id:'napoleon',x:500,y:480}]},
+ {t:'The Young Guard retakes the farm',s:'The Young Guard counter-attacks and retakes the Markgrafreith farm. The farm is the hinge of the Austrian centre; once it is lost, Charles\'s line is in danger of being rolled up from the centre. The Austrians fall back, and the French press on both wings.',
+  moves:[{id:'youngguard',x:500,y:360},{id:'oudinot',x:500,y:350},{id:'roth',x:500,y:300},{id:'napoleon',x:500,y:470},{id:'charles',x:500,y:240},{id:'davout',x:270,y:380},{id:'massena',x:730,y:380},{id:'hillmer',x:270,y:300},{id:'kolowrat',x:730,y:300}]},
+ {t:'The Austrian retreat',s:'Night falls on 6 July. Archduke Charles withdraws his army in good order behind the March field, and with it the campaign. Napoleon\'s casualties are near thirty-six thousand; Austria\'s near forty-five. The victory is real — but it is the most expensive Napoleon has yet paid, and it leads to the Peace of Schönbrunn, and two years later to Russia.',
+  moves:[{id:'charles',x:500,y:200},{id:'hillmer',x:300,y:240},{id:'roth',x:500,y:240},{id:'kolowrat',x:700,y:240},{id:'napoleon',x:500,y:400},{id:'oudinot',x:500,y:330},{id:'youngguard',x:500,y:340},{id:'davout',x:300,y:380},{id:'massena',x:700,y:380},{id:'lobau',x:400,y:55}]}
+];
+// ---- state ----
+let cur=0, playing=false, raf=null, lastT=0;
+const pos={}; // id -> {x,y}
+UNITS.forEach(u=>pos[u.id]={x:u.x,y:u.y});
+let anim=null; // {from:{},to:{},t0,dur}
+
+function applyChapter(i,instant){
+  cur=Math.max(0,Math.min(CH.length-1,i));
+  const ch=CH[cur];
+  $('story').textContent=ch.s;
+  $('scene').value=String(cur);
+  const from={};UNITS.forEach(u=>from[u.id]={x:pos[u.id].x,y:pos[u.id].y});
+  const to={};UNITS.forEach(u=>to[u.id]={x:u.x,y:u.y});
+  ch.moves.forEach(m=>{if(to[m.id]){to[m.id].x=m.x;to[m.id].y=m.y;}});
+  if(instant){UNITS.forEach(u=>{pos[u.id].x=to[u.id].x;pos[u.id].y=to[u.id].y;});anim=null;}
+  else{anim={from,to,t0:performance.now(),dur:1600};}
+  draw();
+}
+
+function step(ts){
+  if(anim){
+    const k=Math.min(1,(ts-anim.t0)/anim.dur);
+    const e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    UNITS.forEach(u=>{pos[u.id].x=anim.from[u.id].x+(anim.to[u.id].x-anim.from[u.id].x)*e;pos[u.id].y=anim.from[u.id].y+(anim.to[u.id].y-anim.from[u.id].y)*e;});
+    if(k>=1)anim=null;
+  }
+  draw();
+  if(playing)raf=requestAnimationFrame(step);
+}
+
+function play(){playing=true;$('play').textContent='Pause';lastT=performance.now();raf=requestAnimationFrame(step);}
+function pause(){playing=false;$('play').textContent='Play';if(raf)cancelAnimationFrame(raf);}
+
+// ---- drawing ----
+function draw(){
+  if(!W||!H)return;
+  drawTerrain();
+  UNITS.forEach(u=>{
+    const p=pos[u.id];
+    const x=sx(p.x),y=sy(p.y),w=u.w*view.z,h=u.h*view.z;
+    cx.fillStyle=u.color;
+    cx.strokeStyle='#14110a';cx.lineWidth=1.5;
+    cx.fillRect(x-w/2,y-h/2,w,h);
+    cx.strokeRect(x-w/2,y-h/2,w,h);
+    if(view.z>0.55){cx.fillStyle='#14110a';cx.font=(9*view.z)+'px system-ui';cx.textAlign='center';cx.fillText(u.name.split('(')[0].trim().slice(0,18),x,y+h/2+11*view.z);}
+  });
+}
+
+// ---- interaction: pan/zoom/click ----
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;view.x=drag.vx+dx;view.y=drag.vy+dy;draw();});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved)pick(e);drag=null;});
+cv.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY<0?1.15:0.87;zoomAt(e.clientX,e.clientY,f);},{passive:false});
+function zoomAt(px,py,f){const nz=Math.max(0.3,Math.min(4,view.z*f));const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;view.z=nz;view.x=px-wx*nz;view.y=py-wy*nz;draw();}
+function pick(e){
+  const r=cv.getBoundingClientRect();const px=e.clientX-r.left,py=e.clientY-r.top;
+  const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;
+  let hit=null;
+  UNITS.forEach(u=>{const p=pos[u.id];if(Math.abs(wx-p.x)<u.w/2+6&&Math.abs(wy-p.y)<u.h/2+6)hit=u;});
+  if(hit){$('unit').textContent=hit.name;$('desc').textContent=hit.desc;$('date').textContent=hit.date;$('card').hidden=false;}
+  else{$('card').hidden=true;}
+}
+
+// ---- controls ----
+function buildScene(){const sel=$('scene');CH.forEach((c,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+c.t;sel.appendChild(o);});}
+$('play').addEventListener('click',()=>{playing?pause():play();});
+$('prev').addEventListener('click',()=>{applyChapter(cur-1);});
+$('next').addEventListener('click',()=>{applyChapter(cur+1);});
+$('scene').addEventListener('change',e=>{applyChapter(parseInt(e.target.value,10));});
+$('zoomIn').addEventListener('click',()=>zoomAt(W/2,H/2,1.25));
+$('zoomOut').addEventListener('click',()=>zoomAt(W/2,H/2,0.8));
+$('reset').addEventListener('click',()=>{fit();applyChapter(cur,true);});
+$('close').addEventListener('click',()=>{$('card').hidden=true;});
+$('help').addEventListener('click',()=>$('notes').showModal());
+$('closeNotes').addEventListener('click',()=>$('notes').close());
+
+// ---- boot ----
+try{
+  buildScene();
+  resize();fit();
+  applyChapter(0,true);
+  window.addEventListener('resize',()=>{resize();fit();draw();});
+}catch(err){$('error').hidden=false;$('error').textContent='Error: '+err.message;}
+</script></body></html>

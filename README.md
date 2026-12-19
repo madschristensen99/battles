@@ -56,6 +56,7 @@ Every battle is a **single self-contained HTML file**: no build step, no depende
 - `timeline.html` is the catalogue's chronological view: every battle in fighting order, grouped by era with era filters. It is validated by `tools/validate_battles.py` (checks T1–T3).
 - `campaigns.html` is the catalogue's causal view: battles grouped by campaign (the Waterloo campaign of 1815, the Danube campaign of 1809, Nelson's fleet actions of 1798–1801), each with a lede, battle links, and a verdict on why the battles belong together. It is validated by `tools/validate_battles.py` (checks C1–C3).
 - Shared visual conventions: dark theme, serif typography, gold accent; faction colors are defined per page.
+- Every battle page carries a collapsible "Sources and further reading" block in its footer — primary sources, modern scholarship, and a note on what historians still debate — so each page's reconstruction is transparent and checkable.
 - `og-image.png` powers social preview cards. Before deploying, replace the `OG_DOMAIN` placeholder in `index.html`'s Open Graph tags with your real domain.
 - To add a battle: create the page following an existing atlas's structure, add a card to `index.html`, and re-audit the footer metadata (battle count, date span, continents, centuries).
 

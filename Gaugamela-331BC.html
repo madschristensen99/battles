@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gaugamela, 331 BC</title><style>
+  *{box-sizing:border-box}body{margin:0;color:#f0ead6;background:#1a1710;font:14px system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}header,footer{padding:11px 3vw}header,section,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #4a4030}h1,h2,h3{font:normal 24px Georgia;margin:0;color:#ffd98e}h1{letter-spacing:1px}small,.fine{color:#c4b89a;font-size:12px}button,select{color:#f0ead6;background:#3a3220;border:1px solid #6a5c3e;padding:7px 10px;font:inherit;border-radius:5px;cursor:pointer}button:hover,.on,#play{color:#241f12;background:#ffd98e}button:focus-visible,select:focus-visible{outline:2px solid white}#play{min-width:72px}main{position:relative;flex:1;min-height:320px;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#tools{position:absolute;bottom:8px;right:8px}#hint{position:absolute;bottom:8px;left:9px;padding:5px 8px;background:#14110ae8;pointer-events:none}#card{position:absolute;top:38px;right:8px;width:min(340px,90%);background:#221d12f7;padding:14px;border-left:3px solid #e8c877;box-shadow:0 6px 20px #14110a66}#card button,dialog button{float:right}p{line-height:1.42;margin:6px 0 10px}#story{min-height:2.9em}#date{color:#ffe1a0;font-size:13px;font-weight:600}input{flex:1;min-width:55px;width:70px;accent-color:#e8c877}nav{margin:8px 0}#scene{max-width:230px}nav button{flex:1;white-space:nowrap}dialog{background:#241f12;color:#f0ead6;border:1px solid #be9b67;padding:22px;width:min(650px,94vw);max-height:88vh;line-height:1.55}dialog::backdrop{background:#0c0a06bc}a{color:#ffd99e}li{margin:5px 0}#error{margin:8px;color:#ffb9a4}#count{font:14px Georgia;color:wheat}#key{display:flex;gap:10px;font-size:13px}@media(max-width:720px){body{font-size:12px}header,footer{padding:7px 9px}button,select{padding:6px 7px}h1,h2,h3{font-size:19px}}
+</style></head>
+<body><header><div><a href="./index.html" style="display:block;font:11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:inherit;opacity:.6;text-decoration:none;margin-bottom:3px">← Battle Catalogue</a><h1>Gaugamela, 331 BC</h1><small>NORTHERN MESOPOTAMIA · 1 OCTOBER 331 BC</small></div><div id="count">1 October 331 BC</div><button id="help">Field notes</button></header><main><canvas id="map"></canvas><div id="tools"><button id="zoomIn">+</button><button id="zoomOut">-</button><button id="reset">Reset</button></div><div id="hint">Drag to pan, scroll to zoom, click a unit.</div><aside id="card" hidden><button id="close">x</button><h3 id="unit"></h3><p id="desc"></p><p id="date"></p></aside></main><footer><div id="story">The plain of Gaugamela. Darius has leveled the ground for his scythed chariots. Alexander forms his wedge and looks across at the Persian millions.</div><nav><button id="play">Play</button><input id="speed" type="range" min="0.5" max="3" step="0.25" value="1" aria-label="Speed"><select id="scene" aria-label="Chapter"></select><button id="prev">Prev</button><button id="next">Next</button></nav><div id="key"><span style="color:#ffd98e">■ Macedonian</span><span style="color:#ff8a7a">■ Persian</span></div></footer><div id="error" hidden></div>
+<dialog id="notes"><h3>Field notes</h3><p><b>Why Gaugamela mattered.</b> On the plain of Gaugamela near Arbela, Alexander the Great defeated Darius III and ended the Achaemenid Empire. Within a year he held Persepolis, and the map of the ancient world had a new king.</p><p><b>The leveled plain.</b> Darius cleared the battlefield of obstacles and massed scythed chariots and Indian elephants, expecting to break the Macedonian phalanx with a single terrifying charge. Alexander's answer was not to refuse the ground but to open lanes in his own line.</p><p><b>The wedge.</b> Alexander commanded the Companion cavalry in a deep wedge formation. His plan was to drive a hole through the Persian cavalry left and strike directly at Darius himself, betting that the empire would fall with its king.</p><p><b>The phalanx holds.</b> The sarissa phalanx ground against the Persian center for hours, with the hypaspists guarding the seams. When the chariots charged, pikemen opened gaps and cut down the charioteers from the flanks.</p><p><b>The flight.</b> When Darius turned his chariot and fled, the Persian center lost its reason to fight. The army dissolved into pursuit, and Alexander became the new King of Asia.</p><p class="fine">Schematic visualization, not to scale. Sources: Arrian, Anabasis III; standard accounts of the Alexander campaign.</p><button id="closeNotes">Close</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('map'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){DPR=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);draw();}
+window.addEventListener('resize',resize);
+const view={x:0,y:0,z:1};
+function fit(){view.z=Math.min(W/1000,H/640);view.x=(W-1000*view.z)/2;view.y=(H-640*view.z)/2;}
+function sx(x){return x*view.z+view.x;}
+function sy(y){return y*view.z+view.y;}
+// ---- terrain (schematic, 1000x640 world) ----
+function drawTerrain(){
+  cx.fillStyle='#262115';cx.fillRect(0,0,W,H);
+  // leveled plain: faint furrow lines
+  cx.strokeStyle='#2e2818';cx.lineWidth=2*view.z;
+  for(let i=0;i<9;i++){cx.beginPath();cx.moveTo(sx(0),sy(60+i*64));cx.lineTo(sx(1000),sy(52+i*64));cx.stroke();}
+  // Zabul riverbed (behind Persian camp, east)
+  cx.strokeStyle='#3a4a52';cx.lineWidth=8*view.z;
+  cx.beginPath();cx.moveTo(sx(960),sy(0));cx.quadraticCurveTo(sx(930),sy(320),sx(960),sy(640));cx.stroke();
+  // road to Arbela (from Persian camp, SE)
+  cx.strokeStyle='#5a4c33';cx.lineWidth=5*view.z;
+  cx.beginPath();cx.moveTo(sx(900),sy(430));cx.lineTo(sx(1000),sy(560));cx.stroke();
+  // road to Gaugamela (west, behind Macedonians)
+  cx.beginPath();cx.moveTo(sx(0),sy(330));cx.lineTo(sx(120),sy(330));cx.stroke();
+  // camps
+  camp(880,470,'Royal camp');
+  camp(90,470,'Macedonian camp');
+  // place names
+  cx.fillStyle='#d8cfae';cx.font=(12*view.z)+'px Georgia';cx.textAlign='center';
+  cx.fillText('Gaugamela plain',sx(500),sy(30));
+  cx.fillText('to Arbela',sx(950),sy(590));
+}
+function camp(x,y,name){
+  const s=view.z;
+  cx.fillStyle='#4a3b28';
+  cx.beginPath();cx.moveTo(sx(x-30),sy(y+14));cx.lineTo(sx(x),sy(y-16));cx.lineTo(sx(x+30),sy(y+14));cx.closePath();cx.fill();
+  cx.fillStyle='#d8cfae';cx.font=(11*s)+'px Georgia';cx.textAlign='center';
+  cx.fillText(name,sx(x),sy(y+30));
+}
+// ---- units ----
+// side: 'A' Macedonian, 'F' Persian. Each unit: id,name,side,x,y,w,h,color,desc,date
+const UNITS=[
+ {id:'phalanx',name:'Macedonian phalanx',side:'A',x:300,y:330,w:220,h:18,color:'#ffd98e',desc:'Sixteen ranks deep, the sarissa phalanx was a hedge of spear points two metres long. It held the Macedonian centre for the whole battle, grinding against overwhelming numbers.',date:'All day - the hedge holds.'},
+ {id:'hypaspists',name:'Hypaspists',side:'A',x:440,y:296,w:80,h:12,color:'#ffe9b0',desc:'Alexander\'s elite foot guards held the seam between the phalanx and the cavalry. When the Persian centre pressed, they were the anvil the wedge struck against.',date:'Guarding the seam all day.'},
+ {id:'companions',name:'Companion cavalry wedge (Alexander)',side:'A',x:480,y:240,w:70,h:20,color:'#fff2c8',desc:'Alexander led the hetairoi in a deep wedge - the formation that would decide the battle. His target was not the army but the king at its centre.',date:'The wedge forms, then drives.'},
+ {id:'pikemen',name:'Sarissa-bearing defenders',side:'A',x:420,y:392,w:60,h:12,color:'#e8d9a0',desc:'When the scythed chariots charged, companies opened lanes in the line and stood aside. From the flanks the sarissas cut down charioteers and horses as the machines passed through.',date:'The lanes open at the charge.'},
+ {id:'perscav',name:'Persian cavalry left (Mazaeus)',side:'F',x:640,y:240,w:140,h:16,color:'#ff8a7a',desc:'Darius\'s cavalry left, under Mazaeus, attacked Alexander\'s right wing to screen the chariot charge. It was the hook Alexander intended to break.',date:'Attacking the Macedonian right.'},
+ {id:'chariots',name:'Scythed chariots',side:'F',x:560,y:330,w:120,h:14,color:'#e87a5a',desc:'Hundreds of scythed chariots were meant to mow down the phalanx on its first charge. The ground was leveled for them - and the Macedonians simply opened lanes and cut the horses down.',date:'The great charge fails.'},
+ {id:'elephants',name:'War elephants',side:'F',x:560,y:404,w:90,h:16,color:'#c86a4a',desc:'Indian elephants taken from Darius\'s provinces led the assault. Most were untrained for the noise and the smell of Macedonian iron; many broke and turned back through the Persian lines.',date:'The beasts break.'},
+ {id:'immortals',name:'Immortals and Persian centre',side:'F',x:760,y:330,w:160,h:18,color:'#ff9f8a',desc:'The Persian centre - Immortals, Bactrians, Sacae and the men of the subject nations - pressed the phalanx for hours. It never broke, and it never gained a decisive advantage.',date:'The endless grind.'},
+ {id:'greeks',name:'Greek mercenaries',side:'F',x:760,y:240,w:100,h:14,color:'#ffb87a',desc:'Ten thousand Greeks in Persian pay fought on the left. Veteran hoplites, they were the most dangerous Persians on the field - and the first to waver when the wedge appeared.',date:'Holding the Persian left.'},
+ {id:'darius',name:'Darius and the Bodyguards',side:'F',x:880,y:330,w:60,h:18,color:'#d98ae8',desc:'Darius III kept the Persian centre and his Bodyguards - the ten thousand Spearmen of the Body - around himself as the battle closed in. When he fled, the empire fled with him.',date:'The king\'s last line.'}
+];
+// ---- chapters: each moves units over time ----
+// move: {id, dx, dy, t0, t1} offsets applied between t0..t1 (fraction of chapter)
+const CH=[
+ {t:'1. Two armies on the plain',story:'Darius levels the plain and massed his scythed chariots and elephants. Alexander answers not by refusing the ground but by forming the wedge and opening lanes in his own line.',dur:14,units:{phalanx:{o:[0,0]},hypaspists:{o:[0,0]},companions:{o:[0,0]},pikemen:{o:[0,0]},perscav:{o:[0,0]},chariots:{o:[0,0]},elephants:{o:[0,0]},immortals:{o:[0,0]},greeks:{o:[0,0]},darius:{o:[0,0]}},moves:[{id:'chariots',dx:-40,dy:0,t0:0.4,t1:1}],events:[{t:0.8,text:'Both armies deploy. Darius has the ground cleared for his chariots; Alexander forms his wedge.'}]},
+ {t:'2. The chariot charge',story:'The scythed chariots and elephants charge the Macedonian centre. The phalanx opens lanes, stands aside, and cuts the machines to pieces as they pass through.',dur:16,units:{chariots:{o:[0,0]},elephants:{o:[0,0]},pikemen:{o:[0,0]},phalanx:{o:[0,0]}},moves:[{id:'chariots',dx:-130,dy:0,t0:0.1,t1:0.7},{id:'elephants',dx:-120,dy:0,t0:0.1,t1:0.7},{id:'pikemen',dx:30,dy:0,t0:0.2,t1:0.6}],events:[{t:0.6,text:'The chariots pass through the opened lanes and are cut down. The elephants break and stampede back through the Persian lines.'}]},
+ {t:'3. The Persian cavalry left',story:'Mazaeus\'s cavalry attacks Alexander\'s right wing to screen the chariot charge. The Companion wedge holds, then bites - exactly as Alexander intended.',dur:16,units:{perscav:{o:[0,0]},companions:{o:[0,0]},greeks:{o:[0,0]},chariots:{o:[-130,0]},elephants:{o:[-120,0]},pikemen:{o:[30,0]}},moves:[{id:'perscav',dx:-130,dy:0,t0:0.1,t1:0.7},{id:'companions',dx:-30,dy:0,t0:0.2,t1:0.6}],events:[{t:0.6,text:'The wedge absorbs the Persian cavalry attack and begins to drive back into it.'}]},
+ {t:'4. Alexander\'s wedge',story:'Alexander leads the Companion wedge through the broken Persian cavalry, straight at Darius. The king\'s Bodyguards close around him as the gap opens.',dur:16,units:{companions:{o:[-30,0]},perscav:{o:[-130,0]},darius:{o:[0,0]},greeks:{o:[0,0]},immortals:{o:[0,0]}},moves:[{id:'companions',dx:280,dy:70,t0:0.1,t1:0.8},{id:'greeks',dx:-40,dy:20,t0:0.4,t1:0.9}],events:[{t:0.7,text:'The wedge splits the Persian line. Alexander is now riding at Darius himself.'}]},
+ {t:'5. The phalanx grind',story:'The Persian centre - Immortals and the nations of the empire - presses the Macedonian phalanx for hours. The hedge of sarissas does not break.',dur:14,units:{immortals:{o:[0,0]},phalanx:{o:[0,0]},hypaspists:{o:[0,0]},companions:{o:[250,70]}},moves:[{id:'immortals',dx:-150,dy:0,t0:0.1,t1:0.8},{id:'phalanx',dx:40,dy:0,t0:0.2,t1:0.8}],events:[{t:0.7,text:'The Immortals spend themselves against the phalanx. Neither side can turn the other\'s flank.'}]},
+ {t:'6. Darius flees',story:'Seeing his wedge broken and the king in danger, Darius turns his chariot and flees toward Arbela. The Persian centre loses its reason to fight, and the empire dissolves into pursuit.',dur:16,units:{darius:{o:[0,0]},immortals:{o:[-150,0]},perscav:{o:[-130,0]},companions:{o:[250,70]},phalanx:{o:[40,0]}},moves:[{id:'darius',dx:110,dy:130,t0:0.1,t1:0.6},{id:'immortals',dx:60,dy:0,t0:0.3,t1:0.9},{id:'perscav',dx:80,dy:0,t0:0.3,t1:0.9}],events:[{t:0.6,text:'Darius flees. The Persian army collapses; Alexander becomes the new King of Asia.'}]}
+];
+// ---- playback state ----
+let ci=0,ct=0,playing=false,last=0;
+const sel=$('scene');
+CH.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c.t;sel.appendChild(o);});
+sel.value=0;
+function unitPos(u,t){
+  let x=u.x,y=u.y;
+  const ch=CH[ci];
+  const base=ch.units[u.id];
+  if(base){x+=base.o[0];y+=base.o[1];}
+  for(const m of ch.moves){
+    if(m.id!==u.id)continue;
+    let p=(t-m.t0)/(m.t1-m.t0);p=Math.max(0,Math.min(1,p));
+    x+=m.dx*p;y+=m.dy*p;
+  }
+  return [x,y];
+}
+function drawUnits(){
+  const t=ct/CH[ci].dur;
+  for(const u of UNITS){
+    const [x,y]=unitPos(u,t);
+    const s=view.z;
+    cx.fillStyle=u.color;
+    cx.fillRect(sx(x-u.w/2),sy(y-u.h/2),u.w*s,u.h*s);
+    cx.strokeStyle='#14110a';cx.lineWidth=1;
+    cx.strokeRect(sx(x-u.w/2),sy(y-u.h/2),u.w*s,u.h*s);
+    if(u.w*s>40){cx.fillStyle='#14110a';cx.font=(9*s)+'px system-ui';cx.textAlign='center';cx.fillText(u.name.split(' ')[0],sx(x),sy(y+3));}
+  }
+}
+function draw(){
+  if(!W)return;
+  drawTerrain();drawUnits();
+  const ch=CH[ci];
+  for(const e of ch.events){if(ct/ch.dur>=e.t){$('story').textContent=e.text;}}
+}
+function tick(ts){
+  if(!playing)return;
+  const dt=Math.min(0.1,(ts-last)/1000);last=ts;
+  ct+=dt*parseFloat($('speed').value);
+  if(ct>=CH[ci].dur){ct=CH[ci].dur;playing=false;$('play').textContent='Play';}
+  draw();
+  if(playing)requestAnimationFrame(tick);
+}
+function play(){
+  if(playing){playing=false;$('play').textContent='Play';return;}
+  if(ct>=CH[ci].dur){ct=0;}
+  playing=true;last=performance.now();$('play').textContent='Pause';requestAnimationFrame(tick);
+}
+function go(i){
+  ci=Math.max(0,Math.min(CH.length-1,i));ct=0;sel.value=ci;
+  $('story').textContent=CH[ci].story;playing=false;$('play').textContent='Play';draw();
+}
+$('play').onclick=play;
+$('prev').onclick=()=>go(ci-1);
+$('next').onclick=()=>go(ci+1);
+sel.onchange=()=>go(parseInt(sel.value,10));
+$('zoomIn').onclick=()=>{view.z*=1.25;draw();};
+$('zoomOut').onclick=()=>{view.z/=1.25;draw();};
+$('reset').onclick=()=>{fit();draw();};
+$('help').onclick=()=>$('notes').showModal();
+$('closeNotes').onclick=()=>$('notes').close();
+$('close').onclick=()=>{$('card').hidden=true;};
+// ---- pan / zoom / click ----
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;view.x=drag.vx+dx;view.y=drag.vy+dy;draw();});
+cv.addEventListener('pointerup',e=>{
+  if(drag&&!drag.moved){
+    const wx=(e.clientX-cv.getBoundingClientRect().left-view.x)/view.z;
+    const wy=(e.clientY-cv.getBoundingClientRect().top-view.y)/view.z;
+    let hit=null;
+    for(const u of UNITS){const [x,y]=unitPos(u,ct/CH[ci].dur);if(Math.abs(wx-x)<u.w/2+6&&Math.abs(wy-y)<u.h/2+6)hit=u;}
+    if(hit){$('unit').textContent=hit.name;$('desc').textContent=hit.desc;$('date').textContent=hit.date;$('card').hidden=false;}
+    else $('card').hidden=true;
+  }
+  drag=null;
+});
+cv.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY<0?1.15:1/1.15;const r=cv.getBoundingClientRect();const mx=e.clientX-r.left,my=e.clientY-r.top;view.x=mx-(mx-view.x)*f;view.y=my-(my-view.y)*f;view.z*=f;draw();},{passive:false});
+// ---- boot ----
+try{resize();fit();go(0);}catch(err){$('error').hidden=false;$('error').textContent=String(err);}
+</script></body></html>

@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bosworth, 1485</title><style>
+  *{box-sizing:border-box}body{margin:0;color:#f0ead6;background:#1a1710;font:14px system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}header,footer{padding:11px 3vw}header,section,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #4a4030}h1,h2,h3{font:normal 24px Georgia;margin:0;color:#ffd98e}h1{letter-spacing:1px}small,.fine{color:#c4b89a;font-size:12px}button,select{color:#f0ead6;background:#3a3220;border:1px solid #6a5c3e;padding:7px 10px;font:inherit;border-radius:5px;cursor:pointer}button:hover,.on,#play{color:#241f12;background:#ffd98e}button:focus-visible,select:focus-visible{outline:2px solid white}#play{min-width:72px}main{position:relative;flex:1;min-height:320px;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#tools{position:absolute;bottom:8px;right:8px}#hint{position:absolute;bottom:8px;left:9px;padding:5px 8px;background:#14110ae8;pointer-events:none}#card{position:absolute;top:38px;right:8px;width:min(340px,90%);background:#221d12f7;padding:14px;border-left:3px solid #e8c877;box-shadow:0 6px 20px #14110a66}#card button,dialog button{float:right}p{line-height:1.42;margin:6px 0 10px}#story{min-height:2.9em}#date{color:#ffe1a0;font-size:13px;font-weight:600}input{flex:1;min-width:55px;width:70px;accent-color:#e8c877}nav{margin:8px 0}#scene{max-width:230px}nav button{flex:1;white-space:nowrap}dialog{background:#241f12;color:#f0ead6;border:1px solid #be9b67;padding:22px;width:min(650px,94vw);max-height:88vh;line-height:1.55}dialog::backdrop{background:#0c0a06bc}a{color:#ffd99e}li{margin:5px 0}#error{margin:8px;color:#ffb9a4}#count{font:14px Georgia;color:wheat}#key{display:flex;gap:10px;font-size:13px}@media(max-width:720px){body{font-size:12px}header,footer{padding:7px 9px}button,select{padding:6px 7px}h1,h2,h3{font-size:19px}}
+</style></head>
+<body><header><div><a href="./index.html" style="display:block;font:11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:inherit;opacity:.6;text-decoration:none;margin-bottom:3px">← Battle Catalogue</a><h1>Bosworth, 1485</h1><small>LEICESTERSHIRE · 22 AUGUST 1485</small></div><div id="count">22 August 1485</div><button id="help">Field notes</button></header><main><canvas id="map"></canvas><div id="tools"><button id="zoomIn">+</button><button id="zoomOut">-</button><button id="reset">Reset</button></div><div id="hint">Drag to pan, scroll to zoom, click a unit.</div><aside id="card" hidden><button id="close">x</button><h3 id="unit"></h3><p id="desc"></p><p id="date"></p></aside></main><footer><div id="story">22 August 1485. A grey morning in Leicestershire. Richard III, king of England, draws up his army on the high ground north of Ambion; Henry Tudor, Earl of Richmond, answers with a small, inexperienced force locked into a defensive square of archers and men-at-arms. The Stanleys hold their retinues back and watch. One of these two men will leave the field dead.</div><nav><button id="play">Play</button><input id="speed" type="range" min="0.5" max="3" step="0.25" value="1" aria-label="Speed"><select id="scene" aria-label="Chapter"></select><button id="prev">Prev</button><button id="next">Next</button></nav><div id="key"><span style="color:#e8e8e8">■ Richard III (York)</span><span style="color:#ff8a7a">■ Henry Tudor (Lancaster)</span><span style="color:#ffd98e">■ the Stanleys</span></div></footer><div id="error" hidden></div>
+<dialog id="notes"><h3>Field notes</h3><p><b>Why Bosworth mattered.</b> The Battle of Bosworth Field ended the dynastic war that had torn England for three decades — the Wars of the Roses — and made Richard III the last English king to die on the field of battle. Henry Tudor, the victor, was crowned Henry VII and founded the Tudor dynasty; his marriage to Elizabeth of York in 1486 bound the two houses together. The battles that came after — Stoke in 1487 — settled the Yorkist cause, but the dynasty was secure.</p><p><b>The charge.</b> Richard saw Henry's small standard in the centre of the formation and did what he had always done: he charged with his household knights and the white boar standard. The royal horse broke through the first line, but the ground around the Folly — a sandstone ridge and earthwork, probably the pale of a medieval deer park — was broken and marshy. The king's horse went down, and Richard fought on foot. He was killed in the fighting near the ridge.</p><p><b>The Stanleys.</b> Edward Stanley and his brother William Stanley commanded the most powerful fighting men in the region, and neither king trusted them. Tradition holds that William Stanley's retinues arrived on the field at the critical moment and secured the victory; historians have argued about how much they actually did. What is certain is that the Stanleys decided not to fight for Richard — and that decision decided the battle.</p><p><b>The king's grave.</b> Richard's body was stripped of its armour, carried to Leicester, and buried among the Greyfriars — a king's funeral denied, a monk's grave granted. In 2012 a skeleton found beneath a Leicester car park was identified through DNA analysis and skeletal evidence as Richard III, and reinterred in the cathedral with full honours in 2015.</p><p class="fine">Schematic visualization, not to scale. Sources: the Crowland Chronicle continuation; Polydore Vergil, Anglica Historia; the Leicester Greyfriars record; the 2012 identification of the remains.</p><button id="closeNotes">Close</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('map'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){DPR=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);draw();}
+window.addEventListener('resize',resize);
+const view={x:0,y:0,z:1};
+function fit(){view.z=Math.min(W/1000,H/640);view.x=(W-1000*view.z)/2;view.y=(H-640*view.z)/2;}
+function sx(x){return x*view.z+view.x;}
+function sy(y){return y*view.z+view.y;}
+// ---- terrain (schematic, 1000x640 world) ----
+function drawTerrain(){
+  cx.fillStyle='#2a2418';cx.fillRect(0,0,W,H);
+  // ploughed fields: faint parallel stripes across the plain
+  cx.strokeStyle='rgba(90,76,51,0.35)';cx.lineWidth=1*view.z;
+  for(let i=0;i<14;i++){const fy=30+i*45;cx.beginPath();cx.moveTo(sx(0),sy(fy));cx.lineTo(sx(1000),sy(fy+14));cx.stroke();}
+  // Ambion brook: the stream south of the battlefield
+  cx.strokeStyle='#3a5a6a';cx.lineWidth=3*view.z;
+  cx.beginPath();cx.moveTo(sx(0),sy(575));cx.lineTo(sx(280),sy(560));cx.lineTo(sx(600),sy(585));cx.lineTo(sx(1000),sy(570));cx.stroke();
+  // the Folly: a north-south sandstone ridge / earthwork on the east
+  cx.strokeStyle='#6a5a38';cx.lineWidth=6*view.z;
+  cx.beginPath();cx.moveTo(sx(790),sy(120));cx.lineTo(sx(780),sy(300));cx.lineTo(sx(795),sy(470));cx.stroke();
+  cx.strokeStyle='#8a7a50';cx.lineWidth=2*view.z;
+  cx.beginPath();cx.moveTo(sx(790),sy(120));cx.lineTo(sx(780),sy(300));cx.lineTo(sx(795),sy(470));cx.stroke();
+  // the marshy hollow near the ridge where the king falls
+  cx.fillStyle='rgba(58,90,106,0.35)';
+  cx.beginPath();cx.ellipse(sx(700),sy(395),55*view.z,26*view.z,0,0,Math.PI*2);cx.fill();
+  // Market Bosworth: cluster of roofs at the bottom right
+  cx.fillStyle='#4a3a22';
+  const vx=880,vy=540;
+  for(let i=0;i<7;i++){const rx=vx+((i*37)%55)-25,ry=vy+((i*53)%40)-20;cx.fillRect(sx(rx),sy(ry),14*view.z,10*view.z);}
+  // place names
+  cx.fillStyle='#d8cfae';cx.font=(12*view.z)+'px Georgia';cx.textAlign='center';
+  cx.fillText('Atherstone',sx(150),sy(60));
+  cx.fillText('the battlefield',sx(450),sy(60));
+  cx.fillText('the Folly',sx(830),sy(200));
+  cx.fillText('the marshy hollow',sx(690),sy(440));
+// ---- units ----
+// side: 'R' Richard III (York), 'H' Henry Tudor (Lancaster), 'S' the Stanleys, 'T' terrain.
+const UNITS=[
+ {id:'richardline',name:'Richard\'s battle line',side:'R',x:500,y:190,w:170,h:22,color:'#e8e8e8',desc:'The royal army — northern retainers, household men, and foreign mercenaries, drawn up on the high ground north of Ambion. Numerically stronger than Henry\'s force, but its loyalty is untested: many fight for pay, not for the king.',date:'Drawn up on the high ground.'},
+ {id:'richard',name:'Richard III, king',side:'R',x:520,y:155,w:70,h:14,color:'#ffffff',desc:'Richard III, king of England, commanding in person. He has fought for the crown at Barnet and Tewkesbury; now the crown itself is at stake. He will lead the charge that decides the day — and die in it.',date:'Commands in person.'},
+ {id:'boar',name:'The white boar standard',side:'R',x:450,y:165,w:60,h:16,color:'#f5f5f5',desc:'The white boar badge of Richard, Duke of Gloucester, carried as the royal standard. Where the banner stands, the battle is Richard\'s; when it falls, the army knows it.',date:'The royal standard.'},
+ {id:'lovell',name:'Sir Francis Lovell',side:'R',x:565,y:160,w:70,h:14,color:'#d8d8d8',desc:'Viscount Lovell, the king\'s closest companion and chamberlain. He fights at Richard\'s side through the battle and escapes to France, where he will fight again for the Yorkist cause — at Stoke, in 1487.',date:'Fights to the end, then flees.'},
+ {id:'henry',name:'Henry Tudor, Earl of Richmond',side:'H',x:480,y:470,w:70,h:14,color:'#ff9a8a',desc:'Henry Tudor, Earl of Richmond, claimant to the throne by Lancaster. He landed at Milford Haven with a small exile army and has marched east ever since, gathering men. He commands from the centre and will not break.',date:'Commands from the centre.'},
+ {id:'henrycenter',name:'Henry\'s centre',side:'H',x:480,y:435,w:150,h:20,color:'#ff8a7a',desc:'The heart of Henry\'s army — men-at-arms and spearmen, mostly inexperienced, holding a defensive formation. It absorbs Richard\'s charge and does not break.',date:'Holds the formation.'},
+ {id:'archers',name:'Henry\'s archers',side:'H',x:480,y:505,w:130,h:14,color:'#e87a5a',desc:'Henry\'s archers, the only substantial ranged force on either side. They loose into Richard\'s charging horse; their shots thin the charge but cannot stop it alone.',date:'Loose into the charge.'},
+ {id:'brandon',name:'Sir William Brandon, standard-bearer',side:'H',x:425,y:455,w:75,h:14,color:'#ffb0a0',desc:'Henry\'s standard-bearer, killed defending the banner. Henry\'s own standard falls in the thick of the fight; Brandon dies with it. The king\'s safety is never far from the question of who holds the standard.',date:'Dies with the standard.'},
+ {id:'stanleys',name:'The Stanleys\' retinues',side:'S',x:810,y:300,w:110,h:18,color:'#ffd98e',desc:'The retinues of Edward Stanley and William Stanley, the most powerful fighting men in the region — held back, watching. Neither side trusts them. When Richard\'s charge stalls, their timed intervention decides the battle.',date:'Watch, then decide.'},
+ {id:'folly',name:'The Folly embankment',side:'T',x:780,y:330,w:40,h:120,color:'#c8b878',desc:'A sandstone ridge and earthwork — probably the pale of a medieval deer park — running north to south across the field. The ground around it is broken and marshy. Richard will die near it, in the hollow below.',date:'The ground where the king falls.'}
+];
+  cx.fillText('Market Bosworth',sx(880),sy(590));
+  cx.fillText('Ambion brook',sx(300),sy(605));
+}
+// ---- chapters ----
+const CH=[
+ {t:'The armies face each other',s:'22 August 1485. Richard III draws up his army on the high ground north of Ambion; Henry Tudor answers with a defensive formation of archers and men-at-arms south of the village. The Stanleys position their retinues on the flank and watch. The two kings stare at each other across the fields.',
+  moves:[{id:'richardline',x:500,y:190},{id:'richard',x:520,y:155},{id:'boar',x:450,y:165},{id:'lovell',x:565,y:160},{id:'henry',x:480,y:470},{id:'henrycenter',x:480,y:435},{id:'archers',x:480,y:505},{id:'brandon',x:425,y:455},{id:'stanleys',x:810,y:300},{id:'folly',x:780,y:330}]},
+ {t:'The charge at the standard',s:'Richard sees Henry\'s small standard in the centre of the formation and does what he always does: he charges. The king, Lovell, and the white boar lead the royal horse down the slope into the archers\' fire. Henry\'s centre braces to absorb the blow.',
+  moves:[{id:'richard',x:500,y:300},{id:'boar',x:470,y:310},{id:'lovell',x:540,y:305},{id:'richardline',x:500,y:330},{id:'henrycenter',x:480,y:420},{id:'archers',x:480,y:490},{id:'henry',x:480,y:460}]},
+ {t:'The Stanleys hold back',s:'Richard\'s horse breaks through the first line, but the ground is broken and the marshy hollow near the Folly slows the pursuit. Henry\'s men fight on foot around their standard. The Stanleys\' retinues do not move. Everyone is waiting for someone else to commit.',
+  moves:[{id:'richard',x:620,y:370},{id:'boar',x:600,y:375},{id:'lovell',x:650,y:370},{id:'richardline',x:560,y:360},{id:'henrycenter',x:490,y:410},{id:'brandon',x:440,y:430},{id:'stanleys',x:810,y:310},{id:'archers',x:490,y:480}]},
+ {t:'The king is unhorsed',s:'Richard breaks into the centre with his household knights, but his horse goes down in the marshy ground near the Folly. The king fights on foot, surrounded. Henry\'s men close in. The white boar standard goes to the ground.',
+  moves:[{id:'richard',x:700,y:390},{id:'boar',x:705,y:395},{id:'lovell',x:690,y:360},{id:'richardline',x:540,y:350},{id:'henrycenter',x:560,y:400},{id:'archers',x:520,y:470},{id:'stanleys',x:790,y:330},{id:'henry',x:540,y:440}]},
+ {t:'The boar falls',s:'Richard is killed in the fighting near the Folly — the last English king to die on the field of battle. His standard is captured. The Stanleys\' retinues finally move, and the remnants of the royal army flee north. The field is Henry\'s.',
+  moves:[{id:'richard',x:700,y:400},{id:'boar',x:620,y:430},{id:'lovell',x:300,y:120},{id:'richardline',x:450,y:140},{id:'stanleys',x:650,y:360},{id:'henrycenter',x:560,y:390},{id:'henry',x:540,y:430},{id:'brandon',x:440,y:430}]},
+ {t:'The crown on the field',s:'By evening the battle is over. Richard\'s body is stripped of its armour and carried to Leicester, to be buried among the Greyfriars — a king\'s funeral denied, a monk\'s grave granted. Henry Tudor marches to London; on 30 October he is crowned Henry VII. The Wars of the Roses are over; the Tudor dynasty begins.',
+  moves:[{id:'richard',x:700,y:400},{id:'boar',x:560,y:450},{id:'henry',x:540,y:440},{id:'henrycenter',x:540,y:400},{id:'archers',x:520,y:460},{id:'brandon',x:440,y:430},{id:'stanleys',x:620,y:380},{id:'lovell',x:250,y:100},{id:'richardline',x:420,y:130},{id:'folly',x:780,y:330}]}
+];
+// ---- state ----
+let cur=0, playing=false, raf=null, lastT=0;
+const pos={}; // id -> {x,y}
+UNITS.forEach(u=>pos[u.id]={x:u.x,y:u.y});
+let anim=null; // {from:{},to:{},t0,dur}
+
+function applyChapter(i,instant){
+  cur=Math.max(0,Math.min(CH.length-1,i));
+  const ch=CH[cur];
+  $('story').textContent=ch.s;
+  $('scene').value=String(cur);
+  const from={};UNITS.forEach(u=>from[u.id]={x:pos[u.id].x,y:pos[u.id].y});
+  const to={};UNITS.forEach(u=>to[u.id]={x:u.x,y:u.y});
+  ch.moves.forEach(m=>{if(to[m.id]){to[m.id].x=m.x;to[m.id].y=m.y;}});
+  if(instant){UNITS.forEach(u=>{pos[u.id].x=to[u.id].x;pos[u.id].y=to[u.id].y;});anim=null;}
+  else{anim={from,to,t0:performance.now(),dur:1600};}
+  draw();
+}
+
+function step(ts){
+  if(anim){
+    const k=Math.min(1,(ts-anim.t0)/anim.dur);
+    const e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    UNITS.forEach(u=>{pos[u.id].x=anim.from[u.id].x+(anim.to[u.id].x-anim.from[u.id].x)*e;pos[u.id].y=anim.from[u.id].y+(anim.to[u.id].y-anim.from[u.id].y)*e;});
+    if(k>=1)anim=null;
+  }
+  draw();
+  if(playing)raf=requestAnimationFrame(step);
+}
+
+function play(){playing=true;$('play').textContent='Pause';lastT=performance.now();raf=requestAnimationFrame(step);}
+function pause(){playing=false;$('play').textContent='Play';if(raf)cancelAnimationFrame(raf);}
+
+// ---- drawing ----
+function draw(){
+  if(!W||!H)return;
+  drawTerrain();
+  UNITS.forEach(u=>{
+    const p=pos[u.id];
+    const x=sx(p.x),y=sy(p.y),w=u.w*view.z,h=u.h*view.z;
+    cx.fillStyle=u.color;
+    cx.strokeStyle='#14110a';cx.lineWidth=1.5;
+    cx.fillRect(x-w/2,y-h/2,w,h);
+    cx.strokeRect(x-w/2,y-h/2,w,h);
+    if(view.z>0.55){cx.fillStyle='#14110a';cx.font=(9*view.z)+'px system-ui';cx.textAlign='center';cx.fillText(u.name.split('(')[0].trim().slice(0,18),x,y+h/2+11*view.z);}
+  });
+}
+
+// ---- interaction: pan/zoom/click ----
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;view.x=drag.vx+dx;view.y=drag.vy+dy;draw();});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved)pick(e);drag=null;});
+cv.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY<0?1.15:0.87;zoomAt(e.clientX,e.clientY,f);},{passive:false});
+function zoomAt(px,py,f){const nz=Math.max(0.3,Math.min(4,view.z*f));const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;view.z=nz;view.x=px-wx*nz;view.y=py-wy*nz;draw();}
+function pick(e){
+  const r=cv.getBoundingClientRect();const px=e.clientX-r.left,py=e.clientY-r.top;
+  const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;
+  let hit=null;
+  UNITS.forEach(u=>{const p=pos[u.id];if(Math.abs(wx-p.x)<u.w/2+6&&Math.abs(wy-p.y)<u.h/2+6)hit=u;});
+  if(hit){$('unit').textContent=hit.name;$('desc').textContent=hit.desc;$('date').textContent=hit.date;$('card').hidden=false;}
+  else{$('card').hidden=true;}
+}
+
+// ---- controls ----
+function buildScene(){const sel=$('scene');CH.forEach((c,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+c.t;sel.appendChild(o);});}
+$('play').addEventListener('click',()=>{playing?pause():play();});
+$('prev').addEventListener('click',()=>{applyChapter(cur-1);});
+$('next').addEventListener('click',()=>{applyChapter(cur+1);});
+$('scene').addEventListener('change',e=>{applyChapter(parseInt(e.target.value,10));});
+$('zoomIn').addEventListener('click',()=>zoomAt(W/2,H/2,1.25));
+$('zoomOut').addEventListener('click',()=>zoomAt(W/2,H/2,0.8));
+$('reset').addEventListener('click',()=>{fit();applyChapter(cur,true);});
+$('close').addEventListener('click',()=>{$('card').hidden=true;});
+$('help').addEventListener('click',()=>$('notes').showModal());
+$('closeNotes').addEventListener('click',()=>$('notes').close());
+
+// ---- boot ----
+try{
+  buildScene();
+  resize();fit();
+  applyChapter(0,true);
+  window.addEventListener('resize',()=>{resize();fit();draw();});
+}catch(err){$('error').hidden=false;$('error').textContent='Error: '+err.message;}
+</script></body></html>

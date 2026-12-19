@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trafalgar, 1805</title><style>
+*{box-sizing:border-box}body{margin:0;color:#f0ead6;background:#0a1c2b;font:14px system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}header,footer{padding:11px 3vw}header,section,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #2c4356}h1,h2,h3{font:normal 24px Georgia;margin:0;color:#ffd98e}h1{letter-spacing:1px}small,.fine{color:#a9bcc4;font-size:12px}button,select{color:#f0ead6;background:#16374a;border:1px solid #456477;padding:7px 10px;font:inherit;border-radius:5px;cursor:pointer}button:hover,.on,#play{color:#102635;background:#ffda92}button:focus-visible,select:focus-visible{outline:2px solid white}#play{min-width:72px}main{position:relative;flex:1;min-height:320px;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#tools{position:absolute;bottom:8px;right:8px}#hint{position:absolute;bottom:8px;left:9px;padding:5px 8px;background:#081724e8;pointer-events:none}#card{position:absolute;top:38px;right:8px;width:min(340px,90%);background:#0f2433f7;padding:14px;border-left:3px solid #e8c877;box-shadow:0 6px 20px #08172466}#card button,dialog button{float:right}p{line-height:1.42;margin:6px 0 10px}#story{min-height:2.9em}#date{color:#ffe1a0;font-size:13px;font-weight:600}input{flex:1;min-width:55px;width:70px;accent-color:#e8c877}nav{margin:8px 0}#scene{max-width:230px}nav button{flex:1;white-space:nowrap}dialog{background:#102c3b;color:#f0ead6;border:1px solid #be9b67;padding:22px;width:min(650px,94vw);max-height:88vh;line-height:1.55}dialog::backdrop{background:#04101abc}a{color:#ffd99e}li{margin:5px 0}#error{margin:8px;color:#ffb9a4}#count{font:14px Georgia;color:wheat}#key{display:flex;gap:10px;font-size:13px}#key span:first-child{color:#9cc4ff}#key span:last-child{color:#ffac95}@media(max-width:720px){body{font-size:12px}header,footer{padding:7px 9px}button,select{padding:6px 7px}h1,h2,h3{font-size:18px}}
+</style></head><body><header><div><a href="./index.html" style="display:block;font:11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:inherit;opacity:.6;text-decoration:none;margin-bottom:3px">← Battle Catalogue</a><h1>Trafalgar</h1><small>OFF CAPE TRAFALGAR · SPAIN · 21 OCTOBER 1805</small></div><div id="key"><span>◆ Britain</span><span>◆ Franco-Spanish</span></div><section><button id="auto" class="on">Follow</button><button id="wide">Overview</button><button id="top">Overhead</button><button id="notes">Field notes</button></section></header><main><canvas aria-label="Animated map of the fleet actions off Cape Trafalgar"></canvas><small id="hint">Drag to pan · Scroll to zoom · Tap a ship for its story</small><section id="tools"><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button></section><div id="card" hidden><button id="close" aria-label="Close detail">×</button><h3></h3><p></p><small></small></div></main><div id="error" hidden></div><footer><div class="row"><span id="date"></span><h2>Preparing the fleets…</h2></div><p id="story"></p><section><button id="play">Pause</button><button id="prev" aria-label="Previous chapter">‹</button><span id="count"></span><input id="input" type="range" min="0" max="600" value="0" aria-label="Battle timeline"><button id="next" aria-label="Next chapter">›</button><select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></section><nav><select id="scene" aria-label="Choose a chapter"></select><button id="signal">The signal</button><button id="column">Nelson's column</button><button id="break">Breaking the line</button></nav><small>Interpretive model · Ships enlarged, tracks simplified, time compressed · Space: play/pause · Arrows: chapters</small></footer>
+<dialog id="book"><button id="back">Close</button><h2>Field notes</h2><ul>
+<li><b>The situation.</b> On 21 October 1805, the combined Franco-Spanish fleet of 33 ships of the line lay anchored off Cape Trafalgar under Vice-Admiral Villeneuve, waiting to cover Napoleon's invasion preparations. Admiral Nelson's Home Fleet — 40 ships — came out of port to find it.</li>
+<li><b>The plan.</b> Nelson would attack in two columns, sailing perpendicular across the enemy line rather than forming a parallel line of battle. Each column would break through in detail, grappling and raking ships as it passed. The signal was hoisted at the Victory: <i>"England expects that every man will do his duty."</i></li>
+<li><b>The columns.</b> Nelson led the windward column in the Victory, with the Redoutable second. Collingwood's Royal Sovereign led the lee column, which passed through the enemy line from the rear — the hardest passage of the day.</li>
+<li><b>The close action.</b> From early afternoon the battle became a melee of grappling irons and broadsides at pistol shot. Nelson was shot by a musket from the French Redoutable and died shortly after, hearing that the day was won.</li>
+<li><b>The result.</b> Twenty-one ships were captured or destroyed; no ship of the line was lost to the enemy. But a gale in the following days wrecked most of the prizes on the Spanish coast — Nelson's victory sealed the sea for Britain, and the Royal Navy would remain unchallenged for a century.</li>
+</ul></dialog>
+<script>
+'use strict';
+const CH=[
+{t0:0,t1:90,date:'21 October 1805 · morning',title:'Two fleets off Cape Trafalgar',text:'Thirty-three Franco-Spanish ships of the line lie anchored in a crescent off the Cape, waiting to cover an invasion that may never come. Forty British ships are coming out of port to find them.'},
+{t0:90,t1:180,date:'21 October 1805 · ~10:00',title:'"England expects that every man will do his duty"',text:'Nelson hoists his signal from the Victory and orders the two columns to form. Instead of a parallel line of battle, each column will sail straight across the enemy line and break it in detail.'},
+{t0:180,t1:300,date:'21 October 1805 · ~11:30',title:'Nelson\u2019s column',text:'The windward column — the Victory, Monarch, Colossus and the ships behind — begins its perpendicular approach toward the centre of the enemy line. Collingwood\u2019s lee column follows to the south.'},
+{t0:300,t1:420,date:'21 October 1805 · ~13:00',title:'Breaking the line',text:'The Victory and the Redoutable engage the Bucentaure amidships. Collingwood in the Royal Sovereign passes through the line from the rear, raking the ships behind her. The battle dissolves into a melee.'},
+{t0:420,t1:520,date:'21 October 1805 · ~13:15',title:'The close action',text:'Grappling irons hook; broadsides fire at pistol shot. Nelson is shot by a musket from the French Redoutable and dies shortly after, hearing the day is won. The Santísima Trinidad is surrounded; colours begin to strike.'},
+{t0:520,t1:600,date:'22–24 October 1805',title:'The storm',text:'Twenty-one ships captured or destroyed, and not one British ship of the line lost. But a gale in the following days drives most of the prizes onto the Spanish coast. The sea belongs to Britain for a generation.'}];
+const clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),mix=(a,b,u)=>a+(b-a)*u;
+const F=(a,b)=>clamp((t-a)/(b-a));
+// Franco-Spanish line: 33 ships on a west-bulging arc, anchored.
+const line=[];for(let i=0;i<33;i++){const s=i/32;line.push([7.9-.5*Math.sin(Math.PI*s),4.8-9.2*s]);}
+const FS=[[7.4,.2,'Bucentaure','French 80-gun, Villeneuve\u2019s flag — engaged by the Victory and Redoutable amidships; struck her colours.'],
+[7.45,1.1,'Santísima Trinidad','Spanish 136-gun flagship, the largest warship afloat — surrounded by superior numbers and captured.'],
+[7.3,-.6,'Redoutable','French 74-gun — the ship that killed Nelson with a musket shot; captured after a desperate fight.'],
+[7.5,-1.5,'Intrepide','French 74-gun — surrendered after the close action.'],
+[7.6,2.0,'Neptuno','Spanish 80-gun — captured.'],
+[7.55,-2.4,'Argonauta','British 74-gun — captured the Spanish Neptuno and Argonauta in the melee.'],
+[7.7,-3.3,'Rayo','Spanish 74-gun — captured.'],
+[7.85,3.0,'Fierabrás','Spanish 74-gun — captured.']];
+// British ships: [column, name, x, y, story]
+const BR=[[0,'Victory',-7,-2,'HMS Victory, 104 guns — Nelson\u2019s flagship. She led the windward column straight into the centre of the enemy line.'],
+[1,'Royal Sovereign',-8,-5.6,'HMS Royal Sovereign, 90 guns — Collingwood\u2019s flagship. Her column passed through the line from the rear, the hardest passage of the day.'],
+[0,'Monarch',-7.6,-1.2,'HMS Monarch, 74 guns — second ship of Nelson\u2019s column.'],
+[0,'Colossus',-8.2,-.6,'HMS Colossus, 74 guns.'],
+[0,'Norfolk',-8.8,-1.6,'HMS Norfolk, 64 guns.'],
+[0,'Dreadnought',-9.4,-1.0,'HMS Dreadnought, 64 guns.'],
+[1,'Rebuffé',-8.6,-4.8,'HMS Rebuffé, 74 guns — second ship of the lee column.'],
+[1,'Belleisle',-9.2,-5.2,'HMS Belleisle, 74 guns.'],
+[1,'Devonshire',-9.8,-4.6,'HMS Devonshire, 74 guns.'],
+[1,'Ardent',-10.2,-5.8,'HMS Ardent, 64 guns.']];
+// Paths: [t,x,y] waypoints per column index.
+const PATHS=[[[180,-7,-2],[240,-4,-1],[300,-.5,.2],[360,6.4,.4],[420,6.5,.3],[520,6.5,.3],[600,6.5,.3]],
+[[180,-8,-5.6],[240,-5,-4.4],[300,-1,-2.6],[360,5.6,-1.8],[420,6.2,-1.6],[520,6.2,-1.6],[600,6.2,-1.6]]];
+function pos(path,m){let p=path[0];for(let q of path.slice(1)){if(m<=q[0]){let f=clamp((m-p[0])/(q[0]-p[0]));return [mix(p[1],q[1],f),mix(p[2],q[2],f)]}p=q}return p.slice(1)}
+const cv=document.querySelector('canvas'),ctx=cv.getContext('2d');
+let W=0,H=0,dpr=1,t=0,run=true,speed=1,mode='auto',zoom=1,cx=-1,cy=-1,sel=null,hits=[],last=0,drag=null;
+function resize(){dpr=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.max(1,W*dpr);cv.height=Math.max(1,H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+const K=()=>Math.min(W/23,H/16.5)*zoom;
+const P=(x,y)=>[W/2+(x-cx)*K(),H/2-(y-cy)*K()*.92];
+function hull(x,y,ang,col,scale){let [u,v]=P(x,y),k=K()*.15*(scale||1);ctx.save();ctx.translate(u,v);ctx.rotate(-ang);ctx.beginPath();ctx.moveTo(k*2.4,0);ctx.lineTo(k*.7,k);ctx.lineTo(-k*1.7,k*.72);ctx.lineTo(-k*1.7,-k*.72);ctx.lineTo(k*.7,-k);ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.restore();return [u,v]}
+function smoke(x,y,j){let [u,v]=P(x,y),k=K()*.016;for(let i=0;i<9;i++){let f=(t*1.7+i/9+j*.37)%1,r=(5+17*f)*k*3.2,X=u+Math.sin(i*31+j)*k*22*f,Y=v-f*k*95;let g=ctx.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,'rgba(238,232,218,'+(.66-.5*f)+')');g.addColorStop(1,'rgba(120,116,108,0)');ctx.fillStyle=g;ctx.fillRect(X-r,Y-r,r*2,r*2)}}
+function ocean(){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0d2c42');g.addColorStop(1,'#081d30');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.strokeStyle='#9fd4e822';ctx.lineWidth=1;for(let i=0;i<220;i++){let x=(i*167.3+t*26)%(W+40)-20,y=(i*97.7)%H;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+7,y-2);ctx.stroke()}}
+function fleet(){hits=[];
+let drift=F(520,600);
+line.forEach(([x,y],i)=>{let near=FS.some(f=>Math.hypot(f[0]-x,f[1]-y)<.62);if(near)return;let dx=-drift*2.4*(1+(i%5)*.13),dy=-drift*1.5*(1+(i%3)*.2);let [u,v]=hull(x+dx,y+dy,Math.PI,'#ff8e72',.8);hits.push([u,v,11,{name:'Ship of the line',story:'One of the thirty-three Franco-Spanish ships of the line anchored off Cape Trafalgar.'}])});
+FS.forEach(([x,y,name,story],j)=>{let dx=-drift*2.6*(1+(j%4)*.11),dy=-drift*1.6*(1+(j%3)*.18);let [u,v]=hull(x+dx,y+dy,Math.PI,'#ff8e72',1.15);if(t>420){ctx.fillStyle='#fff';ctx.fillRect(u-1,v-15,7,5)}hits.push([u,v,13,{name,story}]);if(zoom>.8){ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillStyle='#0a1c2bd9';let r=ctx.measureText(name).width/2+4;ctx.fillRect(u-r,v-27,2*r,13);ctx.fillStyle='#ffd9a8';ctx.fillText(name,u,v-17)}});
+BR.forEach(([c,name,x,y,story],i)=>{let path=PATHS[c],slot=BR.slice(0,i).filter(b=>b[0]===c).length;let m=clamp(t,180,600)-slot*14;let [px,py]=t<180?[x,y]:pos(path,m);let ang=t<180?0:Math.atan2(pos(path,m+2)[1]-pos(path,Math.max(180,m-2))[1],pos(path,m+2)[0]-pos(path,Math.max(180,m-2))[0]);
+if(t>=180&&t<520){let tr=[];for(let q=Math.max(180,m-40);q<m;q+=4)tr.push(P(...pos(path,q)));ctx.strokeStyle='#9cc4ff66';ctx.lineWidth=2;ctx.beginPath();tr.forEach((p,k)=>k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke()}
+let big=name==='Victory'||name==='Royal Sovereign';let [u,v]=hull(px,py,t<180?0:ang,big?'#bcd9ff':'#9cc4ff',big?1.25:1);
+if(sel&&sel.name===name){ctx.strokeStyle='#ffe4a2';ctx.lineWidth=2;ctx.beginPath();ctx.arc(u,v,17,0,7);ctx.stroke()}
+hits.push([u,v,13,{name,story}]);if(zoom>.8){ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillStyle='#0a1c2bd9';let r=ctx.measureText(name).width/2+4;ctx.fillRect(u-r,v+14,2*r,13);ctx.fillStyle='#cfe4ff';ctx.fillText(name,u,v+24)}});
+if(t>300)for(let j=0;j<7;j++)smoke(6.9+(j%3)*.5,-.4+j*.55,j);
+if(t>420)for(let j=0;j<5;j++)smoke(7.3+(j%2)*.4,1.4+j*.5,j+9);
+}
+function land(){let q=[[12,8],[9.6,6.4],[8.9,4.6],[9.3,2.8],[8.8,1.2],[9.6,-.8],[9.2,-3],[10,-5.4],[12,-8]].map(p=>P(p[0],p[1]));ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle='#5c6650';ctx.fill();ctx.strokeStyle='#c8c394';ctx.lineWidth=1.4;ctx.stroke();let [u,v]=P(9.9,1.6);ctx.fillStyle='#e8e0c0';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText('Cape Trafalgar',u,v)}
+function action(){if(t<180)return [0,-.5];if(t<300)return pos(PATHS[0],t);if(t<520)return [7,.2];return [5.5,-1.5]}
+function chapter(){let n=CH.findIndex(c=>t>=c.t0&&t<c.t1);return n<0?CH.length-1:n}
+function ui(){let n=chapter(),c=CH[n];document.getElementById('date').textContent=c.date;document.querySelector('footer h2').textContent=c.title;document.getElementById('story').textContent=c.text;document.getElementById('count').textContent=(n+1)+' / '+CH.length;document.getElementById('input').value=Math.round(t);document.getElementById('scene').value=n}
+function draw(){if(!W||!H)return;let [ax,ay]=action();if(mode==='auto'){cx+=(ax-cx)*.06;cy+=(ay-cy)*.06;zoom+=(1.55-zoom)*.08}else{zoom+=((mode==='wide'?.72:1)-zoom)*.08;if(mode==='top'){cx+=(-1-cx)*.06;cy+=(0-cy)*.06}}
+ocean();land();fleet();
+if(t>=90&&t<180){ctx.font='bold 12px Georgia';ctx.textAlign='center';ctx.fillStyle='#ffe1a0';ctx.fillText('“England expects that every man will do his duty”',W/2,26)}}
+function frame(ts){if(!last)last=ts;let dt=(ts-last)/1000;last=ts;if(run){t+=dt*speed*6;if(t>=600){t=600;run=false;document.getElementById('play').textContent='Play'}}ui();draw();requestAnimationFrame(frame)}
+const sceneSel=document.getElementById('scene');CH.forEach((c,i)=>{let o=document.createElement('option');o.value=i;o.textContent=(i+1)+'. '+c.title;sceneSel.appendChild(o)});
+function go(n){t=CH[clamp(n,0,CH.length-1)].t0+.01;run=true;document.getElementById('play').textContent='Pause'}
+sceneSel.onchange=()=>go(+sceneSel.value);
+document.getElementById('play').onclick=()=>{if(t>=600)t=0;run=!run;document.getElementById('play').textContent=run?'Pause':'Play'};
+document.getElementById('prev').onclick=()=>go(chapter()-1);
+document.getElementById('next').onclick=()=>go(chapter()+1);
+document.getElementById('input').oninput=e=>{t=+e.target.value};
+document.getElementById('speed').onchange=e=>{speed=+e.target.value};
+['auto','wide','top'].forEach(id=>{document.getElementById(id).onclick=()=>{mode=id;['auto','wide','top'].forEach(j=>document.getElementById(j).classList.toggle('on',j===id))}});
+document.getElementById('signal').onclick=()=>go(1);
+document.getElementById('column').onclick=()=>go(2);
+document.getElementById('break').onclick=()=>go(3);
+document.getElementById('notes').onclick=()=>document.getElementById('book').showModal();
+document.getElementById('back').onclick=()=>document.getElementById('book').close();
+document.getElementById('close').onclick=()=>{sel=null;document.getElementById('card').hidden=true};
+document.getElementById('more').onclick=()=>{zoom=clamp(zoom*1.3,.4,4)};
+document.getElementById('less').onclick=()=>{zoom=clamp(zoom/1.3,.4,4)};
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,cx,cy];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;cx=drag[2]-(e.clientX-drag[0])/K();cy=drag[3]+(e.clientY-drag[1])/K();mode='auto'});
+cv.addEventListener('pointerup',e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6){let r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let hit=hits.find(h=>Math.hypot(h[0]-x,h[1]-y)<h[2]);if(hit){sel=hit[3];let card=document.getElementById('card');card.hidden=false;card.querySelector('h3').textContent=hit[3].name;card.querySelector('p').textContent=hit[3].story;card.querySelector('small').textContent='Trafalgar, 21 October 1805'}}drag=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*(e.deltaY<0?1.12:.9),.4,4)},{passive:false});
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();document.getElementById('play').click()}if(e.key==='ArrowRight')go(chapter()+1);if(e.key==='ArrowLeft')go(chapter()-1)});
+addEventListener('error',e=>{let el=document.getElementById('error');el.hidden=false;el.textContent='Error: '+(e.message||'see console')});
+resize();requestAnimationFrame(frame);
+</script></body></html>

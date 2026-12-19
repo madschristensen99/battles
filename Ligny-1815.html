@@ -1,0 +1,158 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ligny, 1815</title><style>
+  *{box-sizing:border-box}body{margin:0;color:#f0ead6;background:#1a1710;font:14px system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}header,footer{padding:11px 3vw}header,section,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #4a4030}h1,h2,h3{font:normal 24px Georgia;margin:0;color:#ffd98e}h1{letter-spacing:1px}small,.fine{color:#c4b89a;font-size:12px}button,select{color:#f0ead6;background:#3a3220;border:1px solid #6a5c3e;padding:7px 10px;font:inherit;border-radius:5px;cursor:pointer}button:hover,.on,#play{color:#241f12;background:#ffd98e}button:focus-visible,select:focus-visible{outline:2px solid white}#play{min-width:72px}main{position:relative;flex:1;min-height:320px;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#tools{position:absolute;bottom:8px;right:8px}#hint{position:absolute;bottom:8px;left:9px;padding:5px 8px;background:#14110ae8;pointer-events:none}#card{position:absolute;top:38px;right:8px;width:min(340px,90%);background:#221d12f7;padding:14px;border-left:3px solid #e8c877;box-shadow:0 6px 20px #14110a66}#card button,dialog button{float:right}p{line-height:1.42;margin:6px 0 10px}#story{min-height:2.9em}#date{color:#ffe1a0;font-size:13px;font-weight:600}input{flex:1;min-width:55px;width:70px;accent-color:#e8c877}nav{margin:8px 0}#scene{max-width:230px}nav button{flex:1;white-space:nowrap}dialog{background:#241f12;color:#f0ead6;border:1px solid #be9b67;padding:22px;width:min(650px,94vw);max-height:88vh;line-height:1.55}dialog::backdrop{background:#0c0a06bc}a{color:#ffd99e}li{margin:5px 0}#error{margin:8px;color:#ffb9a4}#count{font:14px Georgia;color:wheat}#key{display:flex;gap:10px;font-size:13px}@media(max-width:720px){body{font-size:12px}header,footer{padding:7px 9px}button,select{padding:6px 7px}h1,h2,h3{font-size:19px}}
+</style></head>
+<body><header><div><a href="./index.html" style="display:block;font:11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:inherit;opacity:.6;text-decoration:none;margin-bottom:3px">← Battle Catalogue</a><h1>Ligny, 1815</h1><small>BELGIUM · 16 JUNE 1815</small></div><div id="count">16 June 1815</div><button id="help">Field notes</button></header><main><canvas id="map"></canvas><div id="tools"><button id="zoomIn">+</button><button id="zoomOut">-</button><button id="reset">Reset</button></div><div id="hint">Drag to pan, scroll to zoom, click a unit.</div><aside id="card" hidden><button id="close">x</button><h3 id="unit"></h3><p id="desc"></p><p id="date"></p></aside></main><footer><div id="story">16 June 1815. Napoleon's Army of the North stands between Blucher's Prussians and Wellington's Anglo-allies, eight kilometres apart. The emperor means to drive his wedge between them and crush each before the other can come. The Battle of Ligny is about to begin.</div><nav><button id="play">Play</button><input id="speed" type="range" min="0.5" max="3" step="0.25" value="1" aria-label="Speed"><select id="scene" aria-label="Chapter"></select><button id="prev">Prev</button><button id="next">Next</button></nav><div id="key"><span style="color:#ff8a7a">■ Napoleon (France)</span><span style="color:#8ab4d8">■ the Prussians</span><span style="color:#c8b878">■ the ground</span></div></footer><div id="error" hidden></div>
+<dialog id="notes"><h3>Field notes</h3><p><b>Why Ligny mattered.</b> The Battle of Ligny, fought on 16 June 1815 near the village of Ligny in Belgium, was the hinge of the Waterloo campaign. Napoleon beat Blucher's Prussians here — but he did not destroy them, and he did not pursue hard. Two days later the defeated Prussians marched onto Wellington's right flank at Waterloo, and the emperor who had won the battle lost the campaign. Ligny is the battle that shows how a victory can be a defeat.</p><p><b>The armies.</b> Napoleon's Army of the North numbered some 75,000 veterans — the core of the army he had built for the 1815 campaign. Blucher's Prussian First Army fielded roughly 50,000, though only about 46,000 came into action. Eight kilometres away, Wellington's Anglo-allies waited at the crossroads of Quatre Bras. Napoleon's plan was the old one: drive a wedge between the two allied armies and defeat them in detail, Prussians first.</p><p><b>The battle.</b> The French attacked in three places at once. Prince Jerome's cavalry corps pressed the Prussian left at Ligny; General Foy's division fought for the centre at Fouilloy; Marshal Ney's I Corps struck the Prussian right at Saint-Amand. The Prussians formed squares and held — but the French pressure was relentless, and by evening the Prussian centre and right were breaking.</p><p><b>The cuirassiers' charge.</b> The most famous episode of the battle was General Milhaud's charge with some four thousand cuirassiers against the Prussian infantry squares near Saint-Amand. The squares held; the cavalry was mown down by artillery and counter-attacked. But the charge pinned Zieten's corps in place, and Saint-Amand fell. It was a costly, half-finished victory — cavalry against squares is a bad trade, but it broke the Prussian right.</p><p><b>The retreat — and Waterloo.</b> Blucher was unhorsed by a cannonball and nearly captured, but he was rescued and rode on. Pirch's I Corps came up from Wagnelée to cover the retreat, and the Prussians withdrew in good order through the night — beaten, but not destroyed. Napoleon, satisfied, turned his attention to Wellington at Quatre Bras instead of crushing the Prussians. On 18 June the Prussians appeared at Waterloo. Napoleon won the battle of Ligny; the Prussians won the campaign.</p><p class="fine">Schematic visualization, not to scale. Sources: the standard accounts of the Waterloo campaign (Chandler, <i>The Campaigns of Napoleon</i>; the Prussian staff histories of 1815).</p><button id="closeNotes">Close</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('map'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){DPR=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);draw();}
+window.addEventListener('resize',resize);
+const view={x:0,y:0,z:1};
+function fit(){view.z=Math.min(W/1000,H/640);view.x=(W-1000*view.z)/2;view.y=(H-640*view.z)/2;}
+function sx(x){return x*view.z+view.x;}
+function sy(y){return y*view.z+view.y;}
+// ---- terrain (schematic, 1000x640 world) ----
+function drawTerrain(){
+  cx.fillStyle='#2a2418';cx.fillRect(0,0,W,H);
+  // ploughed fields: faint parallel stripes across the plateau
+  cx.strokeStyle='rgba(90,76,51,0.35)';cx.lineWidth=1*view.z;
+  for(let i=0;i<14;i++){const fy=30+i*45;cx.beginPath();cx.moveTo(sx(0),sy(fy));cx.lineTo(sx(1000),sy(fy+14));cx.stroke();}
+  // the Dyle: the watercourse along the French rear
+  cx.strokeStyle='#3a5a6a';cx.lineWidth=4*view.z;
+  cx.beginPath();cx.moveTo(sx(0),sy(585));cx.lineTo(sx(300),sy(572));cx.lineTo(sx(620),sy(592));cx.lineTo(sx(1000),sy(578));cx.stroke();
+  // the plateau edge: the ridge the Prussian line holds
+  cx.strokeStyle='#4a5a30';cx.lineWidth=2*view.z;
+  cx.beginPath();cx.moveTo(sx(60),sy(300));cx.lineTo(sx(300),sy(285));cx.lineTo(sx(560),sy(295));cx.lineTo(sx(820),sy(280));cx.stroke();
+  // villages: small clusters of buildings
+  cx.fillStyle='#4a3a22';
+  const vil=[[230,240],[720,240],[500,260],[780,100]];
+  vil.forEach(v=>{for(let i=0;i<6;i++){const rx=v[0]+((i*37)%45)-20,ry=v[1]+((i*53)%32)-16;cx.fillRect(sx(rx),sy(ry),11*view.z,8*view.z);}});
+  // Quatre Bras: the crossroads marker at the south-east corner
+  cx.strokeStyle='#c8b878';cx.lineWidth=2*view.z;
+  cx.beginPath();cx.moveTo(sx(850),sy(540));cx.lineTo(sx(910),sy(540));cx.moveTo(sx(880),sy(515));cx.lineTo(sx(880),sy(565));cx.stroke();
+  // place names
+  cx.fillStyle='#d8cfae';cx.font=(12*view.z)+'px Georgia';cx.textAlign='center';
+  cx.fillText('Ligny',sx(230),sy(205));
+  cx.fillText('Saint-Amand',sx(720),sy(205));
+  cx.fillText('Fouilloy',sx(500),sy(228));
+  cx.fillText('Wagnelee',sx(780),sy(72));
+  cx.fillText('the Dyle',sx(320),sy(612));
+  cx.fillText('Quatre Bras',sx(880),sy(585));
+}
+// ---- units ----
+// side: 'F' Napoleon (France), 'P' the Prussians, 'X' terrain.
+const UNITS=[
+ {id:'napoleon',name:'Napoleon, emperor',side:'F',x:500,y:480,w:70,h:14,color:'#ff9a8a',desc:'Napoleon I, commanding in person for the last time. His Army of the North stands between Blucher and Wellington, and his plan is the old one — drive a wedge between the two allied armies and crush them in detail before they can join.',date:'Commands in person.'},
+ {id:'jerome',name:'Prince Jerome',side:'F',x:300,y:400,w:110,h:18,color:'#e87a5a',desc:'Prince Jerome Bonaparte commands the IV Cavalry Corps on the French right. His horsemen press the Prussian left at Ligny, pinning Bulow\'s corps against the village while the centre and left strike deeper.',date:'French right wing.'},
+ {id:'foy',name:'General Foy',side:'F',x:500,y:420,w:100,h:16,color:'#ff8a7a',desc:'General Maximilien Foy commands a division in the centre, fighting for Fouilloy and Fouilley. His men take the village street by street in the hardest fighting of the day.',date:'Fights for the centre.'},
+ {id:'ney',name:'Marshal Ney',side:'F',x:680,y:400,w:110,h:18,color:'#ff9a8a',desc:'Marshal Michel Ney, "the Bravest of the Brave", commands the I Corps on the French left. His attack on the Prussian right at Saint-Amand is the heaviest blow of the day — and the closest Napoleon came to destroying Blucher\'s army.',date:'Attacks Saint-Amand.'},
+ {id:'milhaud',name:'The cuirassiers',side:'F',x:720,y:440,w:90,h:16,color:'#ffb0a0',desc:'General Milhaud\'s cuirassiers — some four thousand heavy horsemen. They charge the Prussian infantry squares near Saint-Amand. The squares hold, the cavalry is cut to pieces, but the charge pins Zieten\'s corps and Saint-Amand falls.',date:'Charges the squares.'},
+ {id:'blucher',name:'Blucher',side:'P',x:500,y:180,w:90,h:16,color:'#8ab4d8',desc:'Field Marshal Gebhard von Blucher commands the Prussian First Army of the Silesian army. He has been waiting for this battle since the Hundred Days, and he means to hold his line until Wellington can come up from Quatre Bras.',date:'Prussian First Army.'},
+ {id:'buelow',name:'General Bulow',side:'P',x:250,y:230,w:100,h:16,color:'#7aa8cc',desc:'General Count von Bulow commands the II Corps on the Prussian left. His men defend Ligny village house by house, and the fighting in the village is among the fiercest of the day.',date:'Defends Ligny.'},
+ {id:'zieten',name:'General Zieten',side:'P',x:700,y:230,w:110,h:16,color:'#6a98bc',desc:'General von Zieten commands the IV Corps on the Prussian right at Saint-Amand. His infantry forms squares against the French cavalry and holds — but the pressure from Ney\'s corps and the cuirassiers is relentless.',date:'Prussian right.'},
+ {id:'pirch',name:'General Pirch',side:'P',x:780,y:110,w:100,h:16,color:'#5a88ac',desc:'General von Pirch commands the I Corps in reserve at Wagnelee. When the Prussian centre breaks, his men come up to cover the retreat — and the army withdraws in good order, beaten but not destroyed.',date:'Reserve at Wagnelee.'},
+ {id:'quatrebras',name:'Quatre Bras — Wellington',side:'X',x:880,y:540,w:40,h:40,color:'#c8b878',desc:'The crossroads of Quatre Bras, eight kilometres away, where Wellington waits with his Anglo-allies. Napoleon\'s whole plan is to crush Blucher before Wellington can come — and the battle will turn on whether he succeeds.',date:'Eight kilometres away.'}
+];
+// ---- chapters ----
+const CH=[
+ {t:'Two armies, one crossroads',s:'16 June 1815. Napoleon\'s Army of the North — 75,000 veterans — stands between Blucher\'s Prussians and Wellington\'s Anglo-allies, eight kilometres apart. The emperor\'s plan is the old one: drive a wedge between the two allied armies and crush them in detail, Prussians first. The Battle of Ligny is about to begin.',
+  moves:[{id:'napoleon',x:500,y:480},{id:'jerome',x:300,y:400},{id:'foy',x:500,y:420},{id:'ney',x:680,y:400},{id:'milhaud',x:720,y:440},{id:'blucher',x:500,y:180},{id:'buelow',x:250,y:230},{id:'zieten',x:700,y:230},{id:'pirch',x:780,y:110},{id:'quatrebras',x:880,y:540}]},
+ {t:'The wedge',s:'The French attack in three places at once. Prince Jerome\'s cavalry corps presses the Prussian left at Ligny; General Foy\'s division fights for the centre at Fouilloy; Marshal Ney\'s I Corps strikes the Prussian right at Saint-Amand. The Prussians form squares and hold — but the pressure is relentless, and the French wedge is driving deep.',
+  moves:[{id:'jerome',x:280,y:340},{id:'foy',x:500,y:360},{id:'ney',x:660,y:340},{id:'milhaud',x:700,y:380},{id:'napoleon',x:500,y:440},{id:'buelow',x:250,y:240},{id:'zieten',x:700,y:240},{id:'blucher',x:500,y:190},{id:'pirch',x:780,y:120}]},
+ {t:'The charge of the cuirassiers',s:'General Milhaud leads some four thousand cuirassiers against the Prussian infantry squares near Saint-Amand. The squares hold; the cavalry is mown down by artillery and counter-attacked. But the charge pins Zieten\'s corps in place, and Saint-Amand falls. It is a costly, half-finished victory — but it breaks the Prussian right.',
+  moves:[{id:'milhaud',x:680,y:280},{id:'zieten',x:700,y:260},{id:'ney',x:660,y:300},{id:'napoleon',x:520,y:420},{id:'jerome',x:290,y:320},{id:'foy',x:500,y:340},{id:'blucher',x:500,y:200},{id:'pirch',x:770,y:130}]},
+ {t:'Ligny burns',s:'In Ligny village, Bulow\'s men fight house by house. The village changes hands again and again, and the fighting is among the fiercest of the day. By evening the Prussian left is overwhelmed, and the whole Prussian line is in danger of being rolled up from both ends.',
+  moves:[{id:'jerome',x:260,y:280},{id:'buelow',x:240,y:250},{id:'foy',x:500,y:320},{id:'ney',x:650,y:290},{id:'milhaud',x:690,y:270},{id:'zieten',x:700,y:270},{id:'napoleon',x:510,y:400},{id:'blucher',x:490,y:210},{id:'pirch',x:760,y:140}]},
+ {t:'Blucher unhorsed',s:'The Prussian centre breaks. Blucher is unhorsed by a cannonball and nearly captured, but he is rescued and rides on. Pirch\'s I Corps comes up from Wagnelee to cover the retreat. The Prussians withdraw in good order through the night — beaten, but not destroyed.',
+  moves:[{id:'blucher',x:520,y:150},{id:'buelow',x:280,y:200},{id:'zieten',x:720,y:210},{id:'pirch',x:760,y:150},{id:'foy',x:500,y:300},{id:'ney',x:660,y:280},{id:'milhaud',x:700,y:260},{id:'jerome',x:270,y:260},{id:'napoleon',x:510,y:380}]},
+ {t:'The battle won, the campaign lost',s:'Night falls on the battlefield. Napoleon, satisfied with his victory, turns his attention to Wellington at Quatre Bras instead of crushing the Prussians. Two days later the defeated Prussians appear on Wellington\'s right flank at Waterloo. Napoleon won the battle of Ligny; the Prussians won the campaign.',
+  moves:[{id:'blucher',x:600,y:120},{id:'buelow',x:400,y:140},{id:'zieten',x:700,y:150},{id:'pirch',x:780,y:110},{id:'napoleon',x:520,y:340},{id:'ney',x:660,y:260},{id:'milhaud',x:690,y:250},{id:'foy',x:500,y:290},{id:'jerome',x:280,y:240},{id:'quatrebras',x:880,y:540}]}
+];
+// ---- state ----
+let cur=0, playing=false, raf=null, lastT=0;
+const pos={}; // id -> {x,y}
+UNITS.forEach(u=>pos[u.id]={x:u.x,y:u.y});
+let anim=null; // {from:{},to:{},t0,dur}
+
+function applyChapter(i,instant){
+  cur=Math.max(0,Math.min(CH.length-1,i));
+  const ch=CH[cur];
+  $('story').textContent=ch.s;
+  $('scene').value=String(cur);
+  const from={};UNITS.forEach(u=>from[u.id]={x:pos[u.id].x,y:pos[u.id].y});
+  const to={};UNITS.forEach(u=>to[u.id]={x:u.x,y:u.y});
+  ch.moves.forEach(m=>{if(to[m.id]){to[m.id].x=m.x;to[m.id].y=m.y;}});
+  if(instant){UNITS.forEach(u=>{pos[u.id].x=to[u.id].x;pos[u.id].y=to[u.id].y;});anim=null;}
+  else{anim={from,to,t0:performance.now(),dur:1600};}
+  draw();
+}
+
+function step(ts){
+  if(anim){
+    const k=Math.min(1,(ts-anim.t0)/anim.dur);
+    const e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    UNITS.forEach(u=>{pos[u.id].x=anim.from[u.id].x+(anim.to[u.id].x-anim.from[u.id].x)*e;pos[u.id].y=anim.from[u.id].y+(anim.to[u.id].y-anim.from[u.id].y)*e;});
+    if(k>=1)anim=null;
+  }
+  draw();
+  if(playing)raf=requestAnimationFrame(step);
+}
+
+function play(){playing=true;$('play').textContent='Pause';lastT=performance.now();raf=requestAnimationFrame(step);}
+function pause(){playing=false;$('play').textContent='Play';if(raf)cancelAnimationFrame(raf);}
+
+// ---- drawing ----
+function draw(){
+  if(!W||!H)return;
+  drawTerrain();
+  UNITS.forEach(u=>{
+    const p=pos[u.id];
+    const x=sx(p.x),y=sy(p.y),w=u.w*view.z,h=u.h*view.z;
+    cx.fillStyle=u.color;
+    cx.strokeStyle='#14110a';cx.lineWidth=1.5;
+    cx.fillRect(x-w/2,y-h/2,w,h);
+    cx.strokeRect(x-w/2,y-h/2,w,h);
+    if(view.z>0.55){cx.fillStyle='#14110a';cx.font=(9*view.z)+'px system-ui';cx.textAlign='center';cx.fillText(u.name.split('(')[0].trim().slice(0,18),x,y+h/2+11*view.z);}
+  });
+}
+
+// ---- interaction: pan/zoom/click ----
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;view.x=drag.vx+dx;view.y=drag.vy+dy;draw();});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved)pick(e);drag=null;});
+cv.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY<0?1.15:0.87;zoomAt(e.clientX,e.clientY,f);},{passive:false});
+function zoomAt(px,py,f){const nz=Math.max(0.3,Math.min(4,view.z*f));const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;view.z=nz;view.x=px-wx*nz;view.y=py-wy*nz;draw();}
+function pick(e){
+  const r=cv.getBoundingClientRect();const px=e.clientX-r.left,py=e.clientY-r.top;
+  const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;
+  let hit=null;
+  UNITS.forEach(u=>{const p=pos[u.id];if(Math.abs(wx-p.x)<u.w/2+6&&Math.abs(wy-p.y)<u.h/2+6)hit=u;});
+  if(hit){$('unit').textContent=hit.name;$('desc').textContent=hit.desc;$('date').textContent=hit.date;$('card').hidden=false;}
+  else{$('card').hidden=true;}
+}
+
+// ---- controls ----
+function buildScene(){const sel=$('scene');CH.forEach((c,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+c.t;sel.appendChild(o);});}
+$('play').addEventListener('click',()=>{playing?pause():play();});
+$('prev').addEventListener('click',()=>{applyChapter(cur-1);});
+$('next').addEventListener('click',()=>{applyChapter(cur+1);});
+$('scene').addEventListener('change',e=>{applyChapter(parseInt(e.target.value,10));});
+$('zoomIn').addEventListener('click',()=>zoomAt(W/2,H/2,1.25));
+$('zoomOut').addEventListener('click',()=>zoomAt(W/2,H/2,0.8));
+$('reset').addEventListener('click',()=>{fit();applyChapter(cur,true);});
+$('close').addEventListener('click',()=>{$('card').hidden=true;});
+$('help').addEventListener('click',()=>$('notes').showModal());
+$('closeNotes').addEventListener('click',()=>$('notes').close());
+
+// ---- boot ----
+try{
+  buildScene();
+  resize();fit();
+  applyChapter(0,true);
+  window.addEventListener('resize',()=>{resize();fit();draw();});
+}catch(err){$('error').hidden=false;$('error').textContent='Error: '+err.message;}
+</script></body></html>

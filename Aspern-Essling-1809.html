@@ -1,0 +1,162 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aspern-Essling, 1809</title><style>
+  *{box-sizing:border-box}body{margin:0;color:#f0ead6;background:#1a1710;font:14px system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}header,footer{padding:11px 3vw}header,section,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #4a4030}h1,h2,h3{font:normal 24px Georgia;margin:0;color:#ffd98e}h1{letter-spacing:1px}small,.fine{color:#c4b89a;font-size:12px}button,select{color:#f0ead6;background:#3a3220;border:1px solid #6a5c3e;padding:7px 10px;font:inherit;border-radius:5px;cursor:pointer}button:hover,.on,#play{color:#241f12;background:#ffd98e}button:focus-visible,select:focus-visible{outline:2px solid white}#play{min-width:72px}main{position:relative;flex:1;min-height:320px;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#tools{position:absolute;bottom:8px;right:8px}#hint{position:absolute;bottom:8px;left:9px;padding:5px 8px;background:#14110ae8;pointer-events:none}#card{position:absolute;top:38px;right:8px;width:min(340px,90%);background:#221d12f7;padding:14px;border-left:3px solid #e8c877;box-shadow:0 6px 20px #14110a66}#card button,dialog button{float:right}p{line-height:1.42;margin:6px 0 10px}#story{min-height:2.9em}#date{color:#ffe1a0;font-size:13px;font-weight:600}input{flex:1;min-width:55px;width:70px;accent-color:#e8c877}nav{margin:8px 0}#scene{max-width:230px}nav button{flex:1;white-space:nowrap}dialog{background:#241f12;color:#f0ead6;border:1px solid #be9b67;padding:22px;width:min(650px,94vw);max-height:88vh;line-height:1.55}dialog::backdrop{background:#0c0a06bc}a{color:#ffd99e}li{margin:5px 0}#error{margin:8px;color:#ffb9a4}#count{font:14px Georgia;color:wheat}#key{display:flex;gap:10px;font-size:13px}@media(max-width:720px){body{font-size:12px}header,footer{padding:7px 9px}button,select{padding:6px 7px}h1,h2,h3{font-size:19px}}
+</style></head>
+<body><header><div><a href="./index.html" style="display:block;font:11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:inherit;opacity:.6;text-decoration:none;margin-bottom:3px">← Battle Catalogue</a><h1>Aspern-Essling, 1809</h1><small>AUSTRIA · 21–22 MAY 1809</small></div><div id="count">21 May 1809</div><button id="help">Field notes</button></header><main><canvas id="map"></canvas><div id="tools"><button id="zoomIn">+</button><button id="zoomOut">-</button><button id="reset">Reset</button></div><div id="hint">Drag to pan, scroll to zoom, click a unit.</div><aside id="card" hidden><button id="close">x</button><h3 id="unit"></h3><p id="desc"></p><p id="date"></p></aside></main><footer><div id="story">21 May 1809. Napoleon's Grande Armée is across the Danube at Lobau — the first time the emperor has ever been forced to fight from a bridgehead. Archduke Charles holds the north bank, and the French have just seized the villages of Aspern and Essling. The Battle of Aspern-Essling is about to begin.</div><nav><button id="play">Play</button><input id="speed" type="range" min="0.5" max="3" step="0.25" value="1" aria-label="Speed"><select id="scene" aria-label="Chapter"></select><button id="prev">Prev</button><button id="next">Next</button></nav><div id="key"><span style="color:#ff8a7a">■ Napoleon (France)</span><span style="color:#8ab4d8">■ the Austrians</span><span style="color:#c8b878">■ the ground</span></div></footer><div id="error" hidden></div>
+<dialog id="notes"><h3>Field notes</h3><p><b>Why Aspern-Essling mattered.</b> The Battle of Aspern-Essling, fought on 21–22 May 1809 on the Danube east of Vienna, was the first defeat Napoleon ever suffered in person. For twenty years he had been unbeatable; on the banks of this river he was beaten. The battle proved that the Grande Armée could be beaten, that a bridgehead could be a trap, and that Archduke Charles's new Austrian army could fight — lessons that shaped the rest of the campaign and, two months later, the battle of Wagram.</p><p><b>The armies.</b> Napoleon had roughly 120,000 men in the theatre, but the Danube split them: only fragments could be brought across the river at a time. Archduke Charles commanded about 110,000 Austrians, drawn from the Army of Germany and the Archduke's own reserves. The river was the key — and for once it favoured the defender. Napoleon was fighting from a bridgehead, and his army was divided.</p><p><b>The crossing.</b> On the night of 20–21 May, Oudinot's II Corps crossed the Danube at Essling and seized the village on the south bank, while the French pressed the villages of Aspern and Essling on the north. It was the first time Napoleon had ever been forced to fight from a bridgehead — and he gambled everything on holding it before Charles could concentrate against the fragments he could bring across.</p><p><b>The battle.</b> The fighting for the villages was desperate and indecisive. Essling changed hands again and again as Bellegarde's corps counter-attacked; Aspern was stormed and recaptured. The French were driven back into the bridgehead, and for a moment the emperor's position looked untenable. The bloodiest fighting of the battle was the struggle for the villages and the island of Lobau between them.</p><p><b>The turning point.</b> On 22 May the battle turned to the great island of Lobau. Massena's IV Corps was driven back onto the island, and the French right was in danger of being cut off. Napoleon committed the Young Guard and the guard dragoons, and his Grand Battery poured fire across the river. The Austrians were held, but the bridgehead was burning and the bridges were failing.</p><p><b>The retreat.</b> That night the French withdrew across the Danube. Marshal Lannes, leading the rearguard, was struck by a cannonball and his leg was shattered — he would never walk again without a cane. Napoleon's casualties were near 36,000; Austria's near 24,000. The emperor had been beaten for the first time — but he held the bridgehead, and he would return at Wagram.</p><p class="fine">Schematic visualization, not to scale. Sources: the standard accounts of the 1809 campaign (Chandler, <i>The Campaigns of Napoleon</i>; the Austrian staff histories of the war).</p><button id="closeNotes">Close</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('map'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){DPR=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);draw();}
+window.addEventListener('resize',resize);
+const view={x:0,y:0,z:1};
+function fit(){view.z=Math.min(W/1000,H/640);view.x=(W-1000*view.z)/2;view.y=(H-640*view.z)/2;}
+function sx(x){return x*view.z+view.x;}
+function sy(y){return y*view.z+view.y;}
+// ---- terrain (schematic, 1000x640 world) ----
+function drawTerrain(){
+  cx.fillStyle='#2a2418';cx.fillRect(0,0,W,H);
+  // ploughed fields: faint parallel stripes across the plain
+  cx.strokeStyle='rgba(90,76,51,0.35)';cx.lineWidth=1*view.z;
+  for(let i=0;i<12;i++){const fy=140+i*40;cx.beginPath();cx.moveTo(sx(0),sy(fy));cx.lineTo(sx(1000),sy(fy+12));cx.stroke();}
+  // the Danube: the great river that splits the battlefield
+  cx.strokeStyle='#3a5a6a';cx.lineWidth=12*view.z;
+  cx.beginPath();cx.moveTo(sx(0),sy(330));cx.lineTo(sx(280),sy(322));cx.lineTo(sx(560),sy(336));cx.lineTo(sx(1000),sy(326));cx.stroke();
+  // the island of Lobau in the river
+  cx.fillStyle='#3a4a28';
+  cx.beginPath();cx.ellipse(sx(450),sy(330),70*view.z,16*view.z,0,0,Math.PI*2);cx.fill();
+  // the north bank: the ridge the Austrian line holds
+  cx.strokeStyle='#4a5a30';cx.lineWidth=2*view.z;
+  cx.beginPath();cx.moveTo(sx(60),sy(250));cx.lineTo(sx(300),sy(240));cx.lineTo(sx(560),sy(248));cx.lineTo(sx(940),sy(238));cx.stroke();
+  // villages: small clusters of buildings
+  cx.fillStyle='#4a3a22';
+  const vil=[[450,230],[450,440],[660,260],[230,330]];
+  vil.forEach(v=>{for(let i=0;i<6;i++){const rx=v[0]+((i*37)%45)-20,ry=v[1]+((i*53)%32)-16;cx.fillRect(sx(rx),sy(ry),11*view.z,8*view.z);}});
+  // the Ebelsberg bridge: the crossing marker
+  cx.strokeStyle='#c8b878';cx.lineWidth=2*view.z;
+  cx.beginPath();cx.moveTo(sx(210),sy(310));cx.lineTo(sx(250),sy(310));cx.moveTo(sx(230),sy(295));cx.lineTo(sx(230),sy(345));cx.stroke();
+  // place names
+  cx.fillStyle='#d8cfae';cx.font=(12*view.z)+'px Georgia';cx.textAlign='center';
+  cx.fillText('Aspern',sx(450),sy(208));
+  cx.fillText('Essling',sx(450),sy(470));
+  cx.fillText('Lobau',sx(450),sy(352));
+  cx.fillText('Ebelsberg',sx(230),sy(368));
+  cx.fillText('Aderklaa',sx(660),sy(238));
+  cx.fillText('the Danube',sx(300),sy(300));
+  cx.fillText('Wagram',sx(520),sy(88));
+  cx.fillText('Vienna',sx(860),sy(138));
+}
+// ---- units ----
+// side: 'F' Napoleon (France), 'A' the Austrians, 'X' terrain.
+const UNITS=[
+ {id:'napoleon',name:'Napoleon, emperor',side:'F',x:450,y:560,w:70,h:14,color:'#ff9a8a',desc:'Napoleon I, commanding in person. This is the first battle of the emperor\'s career in which he is forced to fight from a bridgehead — his army is split by the Danube, and he must win before Archduke Charles can concentrate against the fragments he can bring across.',date:'Commands in person.'},
+ {id:'oudinot',name:'Marshal Oudinot',side:'F',x:350,y:500,w:110,h:18,color:'#ff8a7a',desc:'Marshal Oudinot commands the II Corps. His men cross the Danube at Essling on the night of 20–21 May and seize the village — the first French step across the river. They are then thrown back by Bellegarde\'s counter-attack.',date:'Crosses at Essling.'},
+ {id:'massena',name:'Marshal Massena',side:'F',x:550,y:500,w:110,h:18,color:'#ff9a8a',desc:'Marshal Massena commands the IV Corps on the French right. He supports the attack on Aspern and is later driven back onto the island of Lobau, where his corps is nearly destroyed in the fighting for the great island.',date:'French right wing.'},
+ {id:'youngguard',name:'The Young Guard',side:'F',x:450,y:600,w:90,h:16,color:'#ffb0a0',desc:'The Young Guard — Napoleon\'s reserve. When the French right collapses on the island of Lobau, the emperor commits them, and their counter-attack steadies the bridgehead.',date:'The Imperial reserve.'},
+ {id:'charles',name:'Archduke Charles',side:'A',x:500,y:150,w:90,h:16,color:'#8ab4d8',desc:'Archduke Charles of Austria commands the Austrian army. Trained after the disaster of 1805, he fights a defensive battle on the north bank of the Danube — and beats Napoleon for the first time.',date:'Austrian Army of Germany.'},
+ {id:'bellegarde',name:'General Bellegarde',side:'A',x:650,y:200,w:100,h:16,color:'#7aa8cc',desc:'General Bellegarde commands the IV Corps. His desperate counter-attack retakes Essling from Oudinot\'s division and changes hands again and again — the bloodiest fighting of the battle.',date:'Retakes Essling.'},
+ {id:'kienmayer',name:'General Kienmayer',side:'A',x:350,y:180,w:100,h:16,color:'#6a98bc',desc:'General Kienmayer commands a corps on the Austrian left. His men attack the French bridgehead at Aspern and press the retreat into the river.',date:'Austrian left wing.'},
+ {id:'bianchi',name:'General Bianchi',side:'A',x:550,y:250,w:100,h:16,color:'#5a88ac',desc:'General Bianchi commands a division holding the line at Aspern. The village changes hands several times as the Austrians throw it back across the river.',date:'Holds Aspern.'},
+ {id:'wimpffen',name:'General Wimpffen',side:'A',x:700,y:280,w:100,h:16,color:'#4a789c',desc:'General Wimpffen commands a brigade on the Austrian right. His men support the attack on the French right and help drive Massena back onto the island.',date:'Austrian right wing.'},
+ {id:'lobau',name:'The Lobau bridgehead',side:'X',x:450,y:330,w:40,h:40,color:'#c8b878',desc:'The bridgehead at Lobau, where Napoleon\'s engineers threw bridges across the Danube. It is the first bridgehead the emperor has ever held — and when the bridges burn, it becomes a trap.',date:'The crossing of the Danube.'}
+];
+const CH=[
+ {t:'The crossing at Lobau',s:'The night of 20–21 May 1809. Oudinot\'s division crosses the Danube at Essling and seizes the village on the south bank. Archduke Charles holds the north bank, and for the first time in his career Napoleon is fighting from a bridgehead — his army split by the river he must hold.',
+  moves:[{id:'oudinot',x:450,y:440},{id:'napoleon',x:450,y:520}]},
+ {t:'The armies deploy',s:'21 May. The French press the villages of Aspern and Essling while Archduke Charles man his line on the north bank — Kienmayer on the left, Bianchi at Aspern, Bellegarde and Wimpffen on the right. The largest battle of the campaign is about to begin.',
+  moves:[{id:'oudinot',x:430,y:420},{id:'massena',x:560,y:420},{id:'napoleon',x:450,y:540},{id:'youngguard',x:450,y:585},{id:'charles',x:500,y:215},{id:'bellegarde',x:620,y:255},{id:'kienmayer',x:360,y:235},{id:'bianchi',x:520,y:255},{id:'wimpffen',x:680,y:275}]},
+ {t:'The storming of Aspern',s:'The French storm the village of Aspern across the side-arm; the village changes hands in desperate street fighting. Bellegarde\'s counter-attack retakes Essling from Oudinot\'s division, and the bloodiest fighting of the battle rages around the two villages.',
+  moves:[{id:'oudinot',x:440,y:290},{id:'massena',x:520,y:280},{id:'bianchi',x:500,y:185},{id:'napoleon',x:470,y:470},{id:'charles',x:500,y:225},{id:'bellegarde',x:600,y:260},{id:'kienmayer',x:370,y:240},{id:'wimpffen',x:660,y:280},{id:'youngguard',x:450,y:570}]},
+ {t:'The turning point — the island of Lobau',s:'22 May. Massena\'s IV Corps is driven back onto the island of Lobau; the French right is in danger of being cut off from the bridgehead. For a moment the emperor\'s position looks untenable: the bridges are under fire, and the army is divided.',
+  moves:[{id:'massena',x:500,y:350},{id:'bellegarde',x:560,y:310},{id:'wimpffen',x:620,y:300},{id:'oudinot',x:430,y:300},{id:'napoleon',x:460,y:480},{id:'youngguard',x:470,y:520},{id:'charles',x:510,y:230},{id:'bianchi',x:510,y:200},{id:'kienmayer',x:380,y:240}]},
+ {t:'The Young Guard steadies the bridgehead',s:'Napoleon commits his reserve; the Young Guard\'s counter-attack halts the Austrian advance and steadies the line. But Charles, wary of being cut off himself, does not press his advantage — and the battle stalls.',
+  moves:[{id:'youngguard',x:480,y:400},{id:'bellegarde',x:560,y:340},{id:'massena',x:500,y:360},{id:'oudinot',x:440,y:290},{id:'charles',x:500,y:235},{id:'napoleon',x:460,y:500},{id:'bianchi',x:510,y:210},{id:'kienmayer',x:380,y:245},{id:'wimpffen',x:630,y:290}]},
+ {t:'The retreat across the Danube',s:'Under cover of night the French withdraw across the Danube to the south bank and the island of Lobau. Charles does not pursue. Aspern-Essling is a draw in blood — the first defeat Napoleon has ever tasted, and the prelude to Wagram.',
+  moves:[{id:'oudinot',x:400,y:470},{id:'massena',x:520,y:470},{id:'youngguard',x:450,y:570},{id:'charles',x:500,y:200},{id:'bellegarde',x:610,y:250},{id:'kienmayer',x:370,y:230},{id:'bianchi',x:520,y:245},{id:'wimpffen',x:670,y:275}]}
+];
+// ---- state ----
+let cur=0, playing=false, raf=null, lastT=0;
+const pos={}; // id -> {x,y}
+UNITS.forEach(u=>pos[u.id]={x:u.x,y:u.y});
+let anim=null; // {from:{},to:{},t0,dur}
+
+function applyChapter(i,instant){
+  cur=Math.max(0,Math.min(CH.length-1,i));
+  const ch=CH[cur];
+  $('story').textContent=ch.s;
+  $('scene').value=String(cur);
+  const from={};UNITS.forEach(u=>from[u.id]={x:pos[u.id].x,y:pos[u.id].y});
+  const to={};UNITS.forEach(u=>to[u.id]={x:u.x,y:u.y});
+  ch.moves.forEach(m=>{if(to[m.id]){to[m.id].x=m.x;to[m.id].y=m.y;}});
+  if(instant){UNITS.forEach(u=>{pos[u.id].x=to[u.id].x;pos[u.id].y=to[u.id].y;});anim=null;}
+  else{const sp=parseFloat($('speed').value)||1;anim={from,to,t0:performance.now(),dur:1600/sp};}
+  draw();
+}
+
+function step(ts){
+  if(anim){
+    const k=Math.min(1,(ts-anim.t0)/anim.dur);
+    const e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    UNITS.forEach(u=>{pos[u.id].x=anim.from[u.id].x+(anim.to[u.id].x-anim.from[u.id].x)*e;pos[u.id].y=anim.from[u.id].y+(anim.to[u.id].y-anim.from[u.id].y)*e;});
+    if(k>=1)anim=null;
+  }
+  draw();
+  if(playing)raf=requestAnimationFrame(step);
+}
+
+function play(){playing=true;$('play').textContent='Pause';lastT=performance.now();raf=requestAnimationFrame(step);}
+function pause(){playing=false;$('play').textContent='Play';if(raf)cancelAnimationFrame(raf);}
+
+// ---- drawing ----
+function draw(){
+  if(!W||!H)return;
+  drawTerrain();
+  UNITS.forEach(u=>{
+    const p=pos[u.id];
+    const x=sx(p.x),y=sy(p.y),w=u.w*view.z,h=u.h*view.z;
+    cx.fillStyle=u.color;
+    cx.strokeStyle='#14110a';cx.lineWidth=1.5;
+    cx.fillRect(x-w/2,y-h/2,w,h);
+    cx.strokeRect(x-w/2,y-h/2,w,h);
+    if(view.z>0.55){cx.fillStyle='#14110a';cx.font=(9*view.z)+'px system-ui';cx.textAlign='center';cx.fillText(u.name.split('(')[0].trim().slice(0,18),x,y+h/2+11*view.z);}
+  });
+}
+
+// ---- interaction: pan/zoom/click ----
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;view.x=drag.vx+dx;view.y=drag.vy+dy;draw();});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved)pick(e);drag=null;});
+cv.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY<0?1.15:0.87;zoomAt(e.clientX,e.clientY,f);},{passive:false});
+function zoomAt(px,py,f){const nz=Math.max(0.3,Math.min(4,view.z*f));const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;view.z=nz;view.x=px-wx*nz;view.y=py-wy*nz;draw();}
+function pick(e){
+  const r=cv.getBoundingClientRect();const px=e.clientX-r.left,py=e.clientY-r.top;
+  const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;
+  let hit=null;
+  UNITS.forEach(u=>{const p=pos[u.id];if(Math.abs(wx-p.x)<u.w/2+6&&Math.abs(wy-p.y)<u.h/2+6)hit=u;});
+  if(hit){$('unit').textContent=hit.name;$('desc').textContent=hit.desc;$('date').textContent=hit.date;$('card').hidden=false;}
+  else{$('card').hidden=true;}
+}
+
+// ---- controls ----
+function buildScene(){const sel=$('scene');CH.forEach((c,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+c.t;sel.appendChild(o);});}
+$('play').addEventListener('click',()=>{playing?pause():play();});
+$('prev').addEventListener('click',()=>{applyChapter(cur-1);});
+$('next').addEventListener('click',()=>{applyChapter(cur+1);});
+$('scene').addEventListener('change',e=>{applyChapter(parseInt(e.target.value,10));});
+$('zoomIn').addEventListener('click',()=>zoomAt(W/2,H/2,1.25));
+$('zoomOut').addEventListener('click',()=>zoomAt(W/2,H/2,0.8));
+$('reset').addEventListener('click',()=>{fit();applyChapter(cur,true);});
+$('close').addEventListener('click',()=>{$('card').hidden=true;});
+$('help').addEventListener('click',()=>$('notes').showModal());
+$('closeNotes').addEventListener('click',()=>$('notes').close());
+
+// ---- boot ----
+try{
+  buildScene();
+  resize();fit();
+  applyChapter(0,true);
+  window.addEventListener('resize',()=>{resize();fit();draw();});
+}catch(err){$('error').hidden=false;$('error').textContent='Error: '+err.message;}
+</script></body></html>

@@ -6,7 +6,7 @@ Every battle is a **single self-contained HTML file**: no build step, no depende
 
 ## How to use
 
-1. Open `index.html` — the catalogue of all twenty-seven battles.
+1. Open `index.html` — the catalogue of all twenty-eight battles.
 2. Pick a battle card to open its atlas — or open `timeline.html` for every
    battle in chronological order, filterable by era.
 3. Inside an atlas:
@@ -38,6 +38,7 @@ Every battle is a **single self-contained HTML file**: no build step, no depende
 | [Austerlitz](Austerlitz.html) | 1805 | Napoleon's battle of the Three Emperors |
 | [Trafalgar](Trafalgar-1805.html) | 1805 | Nelson's two columns into the combined fleet |
 | [Basque Roads](Basque-Roads-1809.html) | 1809 | Fire-ships into the anchored French fleet — the Channel Fleet flees without a general action |
+| [Aspern-Essling](Aspern-Essling-1809.html) | 1809 | Napoleon's first defeat in person — the villages change hands and the bridgehead becomes a trap |
 | [Wagram](Wagram-1809.html) | 1809 | Napoleon's largest battle — the crossing at Lobau and the Young Guard's counterattack |
 | [Leipzig](Leipzig-1813.html) | 1813 | The Battle of the Nations — the largest battle Europe had yet seen |
 | [Quatre Bras](Quatre-Bras-1815.html) | 1815 | Ney attacks the crossroads but stops — the battle he lost by not winning it |

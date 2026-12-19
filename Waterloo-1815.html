@@ -1,0 +1,154 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Waterloo, 1815</title><style>
+*{box-sizing:border-box}body{margin:0;color:#f0ead6;background:#0a1c2b;font:14px system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}header,footer{padding:11px 3vw}header,section,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #2c4356}h1,h2,h3{font:normal 24px Georgia;margin:0;color:#ffd98e}h1{letter-spacing:1px}small,.fine{color:#a9bcc4;font-size:12px}button,select{color:#f0ead6;background:#16374a;border:1px solid #456477;padding:7px 10px;font:inherit;border-radius:5px;cursor:pointer}button:hover,.on,#play{color:#102635;background:#ffda92}button:focus-visible,select:focus-visible{outline:2px solid white}#play{min-width:72px}main{position:relative;flex:1;min-height:320px;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#tools{position:absolute;bottom:8px;right:8px}#hint{position:absolute;bottom:8px;left:9px;padding:5px 8px;background:#081724e8;pointer-events:none}#card{position:absolute;top:38px;right:8px;width:min(340px,90%);background:#0f2433f7;padding:14px;border-left:3px solid #e8c877;box-shadow:0 6px 20px #08172466}#card button,dialog button{float:right}p{line-height:1.42;margin:6px 0 10px}#story{min-height:2.9em}#date{color:#ffe1a0;font-size:13px;font-weight:600}input{flex:1;min-width:55px;width:70px;accent-color:#e8c877}nav{margin:8px 0}#scene{max-width:230px}nav button{flex:1;white-space:nowrap}dialog{background:#102c3b;color:#f0ead6;border:1px solid #be9b67;padding:22px;width:min(650px,94vw);max-height:88vh;line-height:1.55}dialog::backdrop{background:#04101abc}a{color:#ffd99e}li{margin:5px 0}#error{margin:8px;color:#ffb9a4}#count{font:14px Georgia;color:wheat}#key{display:flex;gap:10px;font-size:13px}@media(max-width:720px){body{font-size:12px}header,footer{padding:7px 9px}button,select{padding:6px 7px}h1,h2,h3{font-size:19px}}
+</style></head>
+<body><header><div><a href="./index.html" style="display:block;font:11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:inherit;opacity:.6;text-decoration:none;margin-bottom:3px">← Battle Catalogue</a><h1>Waterloo, 1815</h1><small>BRABANT · 18 JUNE 1815</small></div><div id="count">18 June 1815</div><button id="help">Field notes</button></header><main><canvas id="map"></canvas><div id="tools"><button id="zoomIn">+</button><button id="zoomOut">-</button><button id="reset">Reset</button></div><div id="hint">Drag to pan, scroll to zoom, click a unit.</div><aside id="card" hidden><button id="close">x</button><h3 id="unit"></h3><p id="desc"></p><p id="date"></p></aside></main><footer><div id="story">The mud of Hougoumont holds. Wellington's line waits on the reverse slope. Napoleon has chosen his ground: attack before Blucher arrives.</div><nav><button id="play">Play</button><input id="speed" type="range" min="0.5" max="3" step="0.25" value="1" aria-label="Speed"><select id="scene" aria-label="Chapter"></select><button id="prev">Prev</button><button id="next">Next</button></nav><div id="key"><span style="color:#9fc4ff">■ Anglo-allied</span><span style="color:#ff9f8a">■ French</span></div></footer><div id="error" hidden></div>
+<dialog id="notes"><h3>Field notes</h3><p><b>Why Waterloo mattered.</b> Napoleon's Hundred Days ended at the village of Waterloo south of Brussels. Defeat there ended the Napoleonic Wars and exiled him to Saint Helena.</p><p><b>Wellington's shield.</b> The Duke of Wellington deployed his army along the reverse slope of the Mont-Saint-Jean ridge, hiding his infantry from French gunners and cavalry. Every French assault had to climb a muddy slope under fire.</p><p><b>Hougoumont and La Haye Sainte.</b> Two strongpoints anchored Wellington's flanks and centre. Hougoumont, held by the Guards, absorbed D'Erlon's corps for hours. La Haye Sainte, garrisoned by the King's German Legion, fell only late in the day, opening a gap in the allied centre.</p><p><b>The Imperial Guard.</b> Napoleon committed his oldest infantry against the allied square at La Haye Sainte. Maitland's Guardsmen fired at 50 paces, then charged with bayonets. The Guard broke, and the army with it.</p><p><b>Blucher arrives.</b> The Prussian column under Bulow struck the French right at Fontaine-au-Pire in the late afternoon. Waterloo became a double envelopment and the French retreat became a rout.</p><p class="fine">Schematic visualization, not to scale. Sources: standard accounts of the 1815 campaign.</p><button id="closeNotes">Close</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('map'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){DPR=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);draw();}
+window.addEventListener('resize',resize);
+const view={x:0,y:0,z:1};
+function fit(){view.z=Math.min(W/1000,H/640);view.x=(W-1000*view.z)/2;view.y=(H-640*view.z)/2;}
+function sx(x){return x*view.z+view.x;}
+function sy(y){return y*view.z+view.y;}
+// ---- terrain (schematic, 1000x640 world) ----
+function drawTerrain(){
+  cx.fillStyle='#12291c';cx.fillRect(0,0,W,H);
+  // farmland fields
+  cx.fillStyle='#1a3524';
+  cx.fillRect(sx(60),sy(40),220*view.z,120*view.z);
+  cx.fillRect(sx(700),sy(60),240*view.z,140*view.z);
+  cx.fillRect(sx(120),sy(430),260*view.z,150*view.z);
+  // Ohain road (W to E, north of allied line)
+  cx.strokeStyle='#5a4c33';cx.lineWidth=6*view.z;
+  cx.beginPath();cx.moveTo(sx(0),sy(250));cx.lineTo(sx(1000),sy(250));cx.stroke();
+  // Mont-Saint-Jean ridge (allied line ~y=300)
+  cx.strokeStyle='#3d5a3a';cx.lineWidth=14*view.z;
+  cx.beginPath();cx.moveTo(sx(150),sy(300));cx.quadraticCurveTo(sx(500),sy(285),sx(850),sy(300));cx.stroke();
+  // Genappe road (French axis, N-S)
+  cx.strokeStyle='#5a4c33';cx.lineWidth=6*view.z;
+  cx.beginPath();cx.moveTo(sx(500),sy(640));cx.lineTo(sx(500),sy(330));cx.stroke();
+  // villages
+  village(430,300,'Hougoumont',1);village(560,300,'La Haye Sainte',1);
+  village(500,330,'Waterloo',0);village(120,120,'Ohain',0);village(880,140,'Frichermont',0);
+  // Plancenoit (Prussian axis, SE)
+  village(880,520,'Plancenoit',0);
+  cx.strokeStyle='#5a4c33';cx.lineWidth=5*view.z;
+  cx.beginPath();cx.moveTo(sx(1000),sy(560));cx.lineTo(sx(820),sy(480));cx.stroke();
+}
+function village(x,y,name,fort){
+  const s=view.z;
+  cx.fillStyle=fort?'#6b5a3e':'#4a4438';
+  for(let i=0;i<5;i++){cx.fillRect(sx(x-24+i*11),sy(y-10+(i%2)*8),9*s,8*s);}
+  cx.fillStyle='#d8cfae';cx.font=(11*s)+'px Georgia';cx.textAlign='center';
+  cx.fillText(name,sx(x),sy(y-18));
+}
+// ---- units ----
+// side: 'A' allied, 'F' french. Each unit: id,name,side,x,y,w,h,color,desc,date, hp
+const UNITS=[
+ {id:'guards',name:'Anglo-allied infantry line',side:'A',x:300,y:296,w:400,h:14,color:'#9fc4ff',desc:'Wellington formed his battalions in line on the reverse slope, hidden from French view. Gunners doubled them up: two ranks firing, two reloading. The line held all day.',date:'11:30 - the army takes its ground.'},
+ {id:'hough',name:'Hougoumont garrison',side:'A',x:418,y:292,w:26,h:16,color:'#cfe0ff',desc:'The Guards and Nassauers held the walled farm through D\'Erlon\'s corps. Napoleon later called it "the box that Wellington pushed his army into."',date:'All day - the farm never falls.'},
+ {id:'hlg',name:'King\'s German Legion at La Haye Sainte',side:'A',x:548,y:292,w:26,h:16,color:'#cfe0ff',desc:'Major Baring\'s men held the farm in the allied centre until ammunition ran out. When it fell, the French guns could enfilade the line at close range.',date:'Falls late afternoon.'},
+ {id:'squares',name:'Allied squares',side:'A',x:470,y:340,w:120,h:20,color:'#e8f2ff',desc:'Infantry formed squares against cavalry. Men sat, stood, and fired in rotation. French horse could not break them all day.',date:'Repeated all afternoon.'},
+ {id:'maitland',name:'Maitland\'s Guards at the Guard advance',side:'A',x:520,y:352,w:60,h:16,color:'#ffffff',desc:'Fifty paces from the advancing Imperial Guard, Maitland\'s men rose and fired. When the Guard faltered, the Coldstream and Grenadier Guards charged with bayonets.',date:'~19:30 - "Guards! Guards!"'},
+ {id:'bulow',name:'IV Prussian Corps (Bulow)',side:'A',x:960,y:560,w:70,h:16,color:'#8fb8e8',desc:'Blucher\'s rearguard turned into a pursuit army. Bulow\'s columns struck the French right at Plancenoit and at the road to Wavre, sealing the envelopment.',date:'Late afternoon - the Prussians appear.'},
+ {id:'drouet',name:'French I Corps (Drouet)',side:'F',x:480,y:470,w:120,h:16,color:'#ff9f8a',desc:'Napoleon\'s opening thrust: Drouet\'s corps drove in the allied outposts at La Belle Alliance and reached the ridge, but was thrown back by the Guards\' counterattack.',date:'~11:30 - the first attack.'},
+ {id:'derron',name:'French II Corps (D\'Erlon)',side:'F',x:250,y:430,w:150,h:16,color:'#ff9f8a',desc:'D\'Erlon\'s corps marched against Hougoumont, was drawn into its orchards and gardens, and lost hours and men to a farm it never took.',date:'~13:00 - the farm absorbs the corps.'},
+ {id:'cav',name:'French cavalry (Ney, Milhaud cuirassiers)',side:'F',x:430,y:380,w:180,h:16,color:'#ffb87a',desc:'Marshal Ney, believing the allies were retreating, launched the massed cavalry charge without artillery. Squadrons rode past the squares and found nothing to cut down.',date:'~16:00 - the great charge.'},
+ {id:'impguard',name:'Imperial Guard',side:'F',x:500,y:390,w:90,h:18,color:'#ff6a4a',desc:'Napoleon\'s last reserve advanced in column against La Haye Sainte. Beaten by converging fire, it broke - and the army\'s morale broke with it.',date:'~19:30 - "La Garde recule!"'},
+ {id:'frpruss',name:'French right vs Prussians',side:'F',x:820,y:500,w:110,h:16,color:'#ff9f8a',desc:'French divisions fighting at Plancenoit and on the Wavre road were overwhelmed by Bulow\'s corps and retreating columns. The retreat turned to rout.',date:'~18:00 - the right collapses.'}
+];
+// ---- chapters: each moves units over time ----
+// move: {id, dx, dy, t0, t1} offsets applied between t0..t1 (fraction of chapter)
+const CH=[
+ {t:'1. The army on the ridge (11:30)',story:'Wellington hides his infantry behind the Mont-Saint-Jean ridge. Napoleon delays, then opens with Drouet\'s corps against La Belle Alliance.',dur:14,units:{guards:{o:[0,0]},hough:{o:[0,0]},hlg:{o:[0,0]},drouet:{o:[0,0]}},moves:[{id:'drouet',dx:20,dy:-110,t0:0.15,t1:0.75},{id:'guards',dx:0,dy:0,t0:0,t1:1}],events:[{t:0.8,text:'Drouet\'s column reaches the ridge and is hurled back by the Guards\' counterattack.'}]},
+ {t:'2. Hougoumont holds (13:00)',story:'D\'Erlon\'s II Corps marches on the walled farm at the allied left. Hougoumont absorbs it - orchard, garden, and outbuildings change hands all afternoon.',dur:16,units:{guards:{o:[0,0]},hough:{o:[0,0]},derron:{o:[0,0]},drouet:{o:[20,-110]}},moves:[{id:'derron',dx:150,dy:-120,t0:0.1,t1:0.8}],events:[{t:0.5,text:'D\'Erlon commits division after division against the farm; none breaks through.'}]},
+ {t:'3. The cavalry charge (16:00)',story:'Ney, seeing allied movement, launches France\'s massed cavalry without artillery support. Squadrons sweep past the squares; the infantry beneath them does not move.',dur:16,units:{cav:{o:[0,0]},squares:{o:[0,0]},guards:{o:[0,0]},hough:{o:[0,0]},derron:{o:[150,-120]},drouet:{o:[20,-110]}},moves:[{id:'cav',dx:30,dy:-60,t0:0.1,t1:0.7}],events:[{t:0.6,text:'Cuirassiers ride around the squares and find nothing to cut down. The allied infantry holds.'}]},
+ {t:'4. La Haye Sainte falls (17:30)',story:'The farm in the allied centre runs out of ammunition and falls. French guns move forward and enfilade the line at close range. Wellington\'s centre is thinning.',dur:14,units:{hlg:{o:[0,0]},cav:{o:[30,-60]},squares:{o:[0,0]},guards:{o:[0,0]},derron:{o:[150,-120]},drouet:{o:[20,-110]}},moves:[{id:'hlg',dx:0,dy:0,t0:0,t1:1}],events:[{t:0.7,text:'Baring surrenders La Haye Sainte. French batteries unlimber at musket range.'}]},
+ {t:'5. The Guard breaks (19:30)',story:'Napoleon commits the Imperial Guard against the fallen farm. Maitland\'s Guards rise from the grass, fire at fifty paces, and charge. "La Garde recule!" - and the army shatters.',dur:16,units:{impguard:{o:[0,0]},maitland:{o:[0,0]},squares:{o:[0,0]},guards:{o:[0,0]},cav:{o:[30,-60]},hlg:{o:[0,0]}},moves:[{id:'impguard',dx:10,dy:-40,t0:0.1,t1:0.6},{id:'maitland',dx:0,dy:-10,t0:0.5,t1:0.8}],events:[{t:0.65,text:'The Guard wavers under converging fire, then breaks. The whole French line begins to give way.'}]},
+ {t:'6. Plancenoit and the rout (20:00)',story:'Bulow\'s IV Prussian Corps crashes into the French right. The retreat becomes a rout; Napoleon rides to Mont-Saint-Jean and watches his army come apart.',dur:16,units:{bulow:{o:[0,0]},frpruss:{o:[0,0]},impguard:{o:[10,-40]},maitland:{o:[0,-10]}},moves:[{id:'bulow',dx:-120,dy:-60,t0:0.1,t1:0.8},{id:'frpruss',dx:-40,dy:40,t0:0.3,t1:0.9}],events:[{t:0.6,text:'The French right collapses. Waterloo is decided; the Hundred Days are over.'}]}
+];
+// ---- playback state ----
+let ci=0,ct=0,playing=false,last=0;
+const sel=$('scene');
+CH.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c.t;sel.appendChild(o);});
+sel.value=0;
+function unitPos(u,t){
+  let x=u.x,y=u.y;
+  const ch=CH[ci];
+  const base=ch.units[u.id];
+  if(base){x+=base.o[0];y+=base.o[1];}
+  for(const m of ch.moves){
+    if(m.id!==u.id)continue;
+    let p=(t-m.t0)/(m.t1-m.t0);p=Math.max(0,Math.min(1,p));
+    x+=m.dx*p;y+=m.dy*p;
+  }
+  return [x,y];
+}
+function drawUnits(){
+  const t=ct/CH[ci].dur;
+  for(const u of UNITS){
+    const [x,y]=unitPos(u,t);
+    const s=view.z;
+    cx.fillStyle=u.color;
+    cx.fillRect(sx(x-u.w/2),sy(y-u.h/2),u.w*s,u.h*s);
+    cx.strokeStyle='#081724';cx.lineWidth=1;
+    cx.strokeRect(sx(x-u.w/2),sy(y-u.h/2),u.w*s,u.h*s);
+    if(u.w*s>40){cx.fillStyle='#081724';cx.font=(9*s)+'px system-ui';cx.textAlign='center';cx.fillText(u.name.split(' ')[0],sx(x),sy(y+3));}
+  }
+}
+function draw(){
+  if(!W)return;
+  drawTerrain();drawUnits();
+  const ch=CH[ci];
+  for(const e of ch.events){if(ct/ch.dur>=e.t){$('story').textContent=e.text;}}
+}
+function tick(ts){
+  if(!playing)return;
+  const dt=Math.min(0.1,(ts-last)/1000);last=ts;
+  ct+=dt*parseFloat($('speed').value);
+  if(ct>=CH[ci].dur){ct=CH[ci].dur;playing=false;$('play').textContent='Play';}
+  draw();
+  if(playing)requestAnimationFrame(tick);
+}
+function play(){
+  if(playing){playing=false;$('play').textContent='Play';return;}
+  if(ct>=CH[ci].dur){ct=0;}
+  playing=true;last=performance.now();$('play').textContent='Pause';requestAnimationFrame(tick);
+}
+function go(i){
+  ci=Math.max(0,Math.min(CH.length-1,i));ct=0;sel.value=ci;
+  $('story').textContent=CH[ci].story;playing=false;$('play').textContent='Play';draw();
+}
+$('play').onclick=play;
+$('prev').onclick=()=>go(ci-1);
+$('next').onclick=()=>go(ci+1);
+sel.onchange=()=>go(parseInt(sel.value,10));
+$('zoomIn').onclick=()=>{view.z*=1.25;draw();};
+$('zoomOut').onclick=()=>{view.z/=1.25;draw();};
+$('reset').onclick=()=>{fit();draw();};
+$('help').onclick=()=>$('notes').showModal();
+$('closeNotes').onclick=()=>$('notes').close();
+$('close').onclick=()=>{$('card').hidden=true;};
+// ---- pan / zoom / click ----
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;view.x=drag.vx+dx;view.y=drag.vy+dy;draw();});
+cv.addEventListener('pointerup',e=>{
+  if(drag&&!drag.moved){
+    const wx=(e.clientX-cv.getBoundingClientRect().left-view.x)/view.z;
+    const wy=(e.clientY-cv.getBoundingClientRect().top-view.y)/view.z;
+    let hit=null;
+    for(const u of UNITS){const [x,y]=unitPos(u,ct/CH[ci].dur);if(Math.abs(wx-x)<u.w/2+6&&Math.abs(wy-y)<u.h/2+6)hit=u;}
+    if(hit){$('unit').textContent=hit.name;$('desc').textContent=hit.desc;$('date').textContent=hit.date;$('card').hidden=false;}
+    else $('card').hidden=true;
+  }
+  drag=null;
+});
+cv.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY<0?1.15:1/1.15;const r=cv.getBoundingClientRect();const mx=e.clientX-r.left,my=e.clientY-r.top;view.x=mx-(mx-view.x)*f;view.y=my-(my-view.y)*f;view.z*=f;draw();},{passive:false});
+// ---- boot ----
+try{resize();fit();go(0);}catch(err){$('error').hidden=false;$('error').textContent=String(err);}
+</script></body></html>

@@ -7,7 +7,8 @@ Every battle is a **single self-contained HTML file**: no build step, no depende
 ## How to use
 
 1. Open `index.html` — the catalogue of all twenty-six battles.
-2. Pick a battle card to open its atlas.
+2. Pick a battle card to open its atlas — or open `timeline.html` for every
+   battle in chronological order, filterable by era.
 3. Inside an atlas:
    - **Chapters** — step through the battle phase by phase along the timeline.
    - **Playback** — play/pause the animation and adjust speed.
@@ -49,6 +50,7 @@ Every battle is a **single self-contained HTML file**: no build step, no depende
 ## Technical notes
 
 - Each page is one `.html` file with inline CSS/JS — easy to host anywhere (GitHub Pages, Vercel, a USB stick).
+- `timeline.html` is the catalogue's chronological view: every battle in fighting order, grouped by era with era filters. It is validated by `tools/validate_battles.py` (checks T1–T3).
 - Shared visual conventions: dark theme, serif typography, gold accent; faction colors are defined per page.
 - `og-image.png` powers social preview cards. Before deploying, replace the `OG_DOMAIN` placeholder in `index.html`'s Open Graph tags with your real domain.
 - To add a battle: create the page following an existing atlas's structure, add a card to `index.html`, and re-audit the footer metadata (battle count, date span, continents, centuries).

@@ -134,12 +134,26 @@
     border-top: 1px solid var(--border);
     font-style: italic;
   }
+  .timeline-link {
+    display: inline-block;
+    margin-top: 1.2rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    font-size: 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.45rem 1.1rem;
+    transition: border-color 0.2s ease;
+  }
+  .timeline-link:hover { border-color: var(--accent); }
 </style>
 </head>
 <body>
 <header>
   <h1>The Battle <span>Catalogue</span></h1>
   <p>Interactive atlases of the engagements that decided empires.</p>
+  <a class="timeline-link" href="./timeline.html">View the full timeline &rarr;</a>
 </header>
 <main>
   <a class="card" href="./Austerlitz.html">

@@ -1,0 +1,162 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lützen, 1632</title><style>
+  *{box-sizing:border-box}body{margin:0;color:#f0ead6;background:#1a1710;font:14px system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}header,footer{padding:11px 3vw}header,section,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #4a4030}h1,h2,h3{font:normal 24px Georgia;margin:0;color:#ffd98e}h1{letter-spacing:1px}small,.fine{color:#c4b89a;font-size:12px}button,select{color:#f0ead6;background:#3a3220;border:1px solid #6a5c3e;padding:7px 10px;font:inherit;border-radius:5px;cursor:pointer}button:hover,.on,#play{color:#241f12;background:#ffd98e}button:focus-visible,select:focus-visible{outline:2px solid white}#play{min-width:72px}main{position:relative;flex:1;min-height:320px;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#tools{position:absolute;bottom:8px;right:8px}#hint{position:absolute;bottom:8px;left:9px;padding:5px 8px;background:#14110ae8;pointer-events:none}#card{position:absolute;top:38px;right:8px;width:min(340px,90%);background:#221d12f7;padding:14px;border-left:3px solid #e8c877;box-shadow:0 6px 20px #14110a66}#card button,dialog button{float:right}p{line-height:1.42;margin:6px 0 10px}#story{min-height:2.9em}#date{color:#ffe1a0;font-size:13px;font-weight:600}input{flex:1;min-width:55px;width:70px;accent-color:#e8c877}nav{margin:8px 0}#scene{max-width:230px}nav button{flex:1;white-space:nowrap}dialog{background:#241f12;color:#f0ead6;border:1px solid #be9b67;padding:22px;width:min(650px,94vw);max-height:88vh;line-height:1.55}dialog::backdrop{background:#0c0a06bc}a{color:#ffd99e}li{margin:5px 0}#error{margin:8px;color:#ffb9a4}#count{font:14px Georgia;color:wheat}#key{display:flex;gap:10px;font-size:13px}@media(max-width:720px){body{font-size:12px}header,footer{padding:7px 9px}button,select{padding:6px 7px}h1,h2,h3{font-size:19px}}
+</style></head>
+<body><header><div><a href="./index.html" style="display:block;font:11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:inherit;opacity:.6;text-decoration:none;margin-bottom:3px">← Battle Catalogue</a><h1>Lützen, 1632</h1><small>SAXONY · 16 NOVEMBER 1632</small></div><div id="count">16 November 1632</div><button id="help">Field notes</button></header><main><canvas id="map"></canvas><div id="tools"><button id="zoomIn">+</button><button id="zoomOut">-</button><button id="reset">Reset</button></div><div id="hint">Drag to pan, scroll to zoom, click a unit.</div><aside id="card" hidden><button id="close">x</button><h3 id="unit"></h3><p id="desc"></p><p id="date"></p></aside></main><footer><div id="story">The plain before Lützen lies under thick fog. Gustavus Adolphus has massed his infantry in squares; Wallenstein fields the Imperial-Saxon army. Neither side can see the other.</div><nav><button id="play">Play</button><input id="speed" type="range" min="0.5" max="3" step="0.25" value="1" aria-label="Speed"><select id="scene" aria-label="Chapter"></select><button id="prev">Prev</button><button id="next">Next</button></nav><div id="key"><span style="color:#ffd98e">■ Swedish</span><span style="color:#ff8a7a">■ Imperial-Saxon</span></div></footer><div id="error" hidden></div>
+<dialog id="notes"><h3>Field notes</h3><p><b>Why Lützen mattered.</b> The battle of Lützen was the last major engagement of Gustavus Adolphus's campaign in the Thirty Years' War. The Swedes won the field but lost the king, and the Protestant cause staggered — though it did not fall.</p><p><b>The fog.</b> A thick morning fog settled over the plain near the village of Lützen. Both armies deployed half-blind, and much of the fighting happened at arm's length in the grey, where friend could not be told from foe.</p><p><b>The squares.</b> Gustavus reformed his veterans into small infantry squares armed with pikes and matchlock muskets. Formed on open ground, these squares could absorb cavalry charges that would have shattered a medieval line.</p><p><b>The guns.</b> Imperial cavalry broke through the Swedish left and captured the artillery. Time and again the squares counterattacked on foot to retake the guns — the battle turned on these pieces of bronze.</p><p><b>The king's death.</b> Near the end of the day, riding with a small group in the fog, Gustavus Adolphus was shot and killed — probably by a musket from the Imperial Black Legion. He was thirty-eight.</p><p><b>The rearguard.</b> After the king's death, Oxenstierna covered the withdrawal. The Swedish army fell back in good order, and Wallenstein — cautious and superstitious — chose not to pursue.</p><p class="fine">Schematic visualization, not to scale. Sources: standard accounts of the Thirty Years' War; Swedish and Imperial regimental records.</p><button id="closeNotes">Close</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('map'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){DPR=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);draw();}
+window.addEventListener('resize',resize);
+const view={x:0,y:0,z:1};
+function fit(){view.z=Math.min(W/1000,H/640);view.x=(W-1000*view.z)/2;view.y=(H-640*view.z)/2;}
+function sx(x){return x*view.z+view.x;}
+function sy(y){return y*view.z+view.y;}
+// ---- terrain (schematic, 1000x640 world) ----
+function drawTerrain(){
+  cx.fillStyle='#262115';cx.fillRect(0,0,W,H);
+  // marshy ground: damp patches
+  cx.fillStyle='#2b2a1c';
+  for(let i=0;i<7;i++){cx.beginPath();cx.ellipse(sx(120+i*130),sy(120+(i%3)*180),70*view.z,26*view.z,0,0,Math.PI*2);cx.fill();}
+  // village of Lützen (east)
+  cx.fillStyle='#3a3226';
+  for(let i=0;i<5;i++){cx.fillRect(sx(880+(i%3)*22),sy(430+Math.floor(i/3)*20),14*view.z,10*view.z);}
+  // road to Leipzig (from village, east)
+  cx.strokeStyle='#5a4c33';cx.lineWidth=5*view.z;
+  cx.beginPath();cx.moveTo(sx(900),sy(450));cx.lineTo(sx(1000),sy(520));cx.stroke();
+  // causeway across the marsh (west, Swedish retreat)
+  cx.strokeStyle='#4a4436';cx.lineWidth=6*view.z;
+  cx.beginPath();cx.moveTo(sx(0),sy(470));cx.lineTo(sx(180),sy(470));cx.stroke();
+  // place names
+  cx.fillStyle='#d8cfae';cx.font=(12*view.z)+'px Georgia';cx.textAlign='center';
+  cx.fillText('the plain of Lützen',sx(500),sy(30));
+  cx.fillText('Lützen village',sx(905),sy(415));
+  cx.fillText('to Leipzig',sx(955),sy(545));
+  cx.fillText('causeway',sx(90),sy(495));
+  // drifting fog
+  const fp=performance.now()/4000;
+  cx.fillStyle='rgba(215,215,205,0.10)';
+  for(let i=0;i<6;i++){
+    const fx=((i*230+fp*46)%1400)-200;
+    const fy=70+i*95+Math.sin(fp+i*1.7)*22;
+    cx.beginPath();cx.ellipse(sx(fx),sy(fy),190*view.z,48*view.z,0,0,Math.PI*2);cx.fill();
+  }
+}
+// ---- units ----
+// side: 'A' Swedish, 'F' Imperial-Saxon. Each unit: id,name,side,x,y,w,h,color,desc,date
+const UNITS=[
+ {id:'squares',name:'Swedish infantry squares',side:'A',x:300,y:330,w:180,h:20,color:'#ffd98e',desc:'Gustavus reformed his veterans into small squares of pike and shot. Formed on open ground, they could absorb cavalry charges that would have shattered any other line — and they counterattacked on foot to retake the guns.',date:'Formed at dawn; the battle turns on them.'},
+ {id:'lifeguard',name:'Swedish Life Guard',side:'A',x:310,y:262,w:90,h:14,color:'#ffe9b0',desc:'The king\'s elite guard, the Blue and the Yellow Regiments. They rallied around the standard and fought to the last — and it was among them that Gustavus Adolphus fell.',date:'Around the standard to the end.'},
+ {id:'bernard',name:'Bernard of Saxe-Weimar\'s cavalry',side:'A',x:230,y:190,w:110,h:16,color:'#fff2c8',desc:'The Swedish left-wing cavalry under Bernard of Saxe-Weimar. It was struck by the Imperial right in the opening clash, and Bernard himself was killed rallying his men — the first of many losses that day.',date:'Broken in the opening clash.'},
+ {id:'oxenstierna',name:'Oxenstierna\'s rearguard',side:'A',x:160,y:440,w:100,h:16,color:'#e8d9a0',desc:'After the king\'s death, Oxenstierna took command and covered the withdrawal. The Swedish rearguard held until the army was across the causeway, then fell back in good order.',date:'Covering the retreat.'},
+ {id:'impcav',name:'Imperial cavalry right (Pappenheim, Gallas)',side:'F',x:620,y:210,w:140,h:16,color:'#ff8a7a',desc:'The Imperial right under Pappenheim and Gallas smashed into the Swedish left cavalry and rode through the guns. It won the day\'s first and greatest advantage — and then found the squares.',date:'Through the left, to the guns.'},
+ {id:'black',name:'The Black Legion',side:'F',x:640,y:330,w:130,h:18,color:'#e87a5a',desc:'The famous Imperial infantry regiment, mostly Irish and Scottish Catholic volunteers, named for their blackened armour. Feared for their ferocity, they were the men whose musket fire probably killed the Swedish king.',date:'Advancing through the fog.'},
+ {id:'impcenter',name:'Imperial centre infantry',side:'F',x:700,y:410,w:140,h:18,color:'#ff9f8a',desc:'Wallenstein\'s veteran centre — Spanish, Italian and Croatian regiments. They pressed the Swedish squares steadily but could not break them, and were themselves taken in the counterattacks.',date:'Pressing the centre.'},
+ {id:'saxon',name:'Saxon cavalry',side:'F',x:770,y:140,w:110,h:14,color:'#ffb87a',desc:'The Saxon contingent allied to Wallenstein, commanded by Königsmarck. They held the Imperial left and played a supporting role in the cavalry fight.',date:'Holding the Imperial left.'},
+ {id:'artillery',name:'Swedish artillery',side:'A',x:470,y:300,w:70,h:14,color:'#e8c877',desc:'The Swedish guns — the most valuable pieces on the field. Captured by the Imperial cavalry, retaken by the squares again and again. Whoever held the guns held the battle.',date:'Captured, retaken, captured again.'},
+ {id:'wallenstein',name:'Wallenstein and his staff',side:'F',x:860,y:330,w:60,h:18,color:'#d98ae8',desc:'Albrecht von Wallenstein commanded the Imperial-Saxon army in person. Though he held the field, he chose not to pursue the broken Swedes — and was recalled from command within the year.',date:'Watching from the centre.'}
+];
+// ---- chapters ----
+// Each chapter: title, story, and a list of moves {id,x,y} (target positions) plus optional flags.
+const CH=[
+ {t:'The fog and the squares',s:'Dawn on the plain of Lützen. A thick fog hides both armies. Gustavus Adolphus forms his veterans into small squares of pike and shot; Wallenstein fields the Imperial-Saxon army. Neither side can see the other.',
+  moves:[{id:'squares',x:300,y:330},{id:'lifeguard',x:310,y:262},{id:'bernard',x:230,y:190},{id:'oxenstierna',x:160,y:440},{id:'impcav',x:620,y:210},{id:'black',x:640,y:330},{id:'impcenter',x:700,y:410},{id:'saxon',x:770,y:140},{id:'artillery',x:470,y:300},{id:'wallenstein',x:860,y:330}]},
+ {t:'The Imperial cavalry breaks through',s:'Pappenheim and Gallas lead the Imperial cavalry right against the Swedish left. Bernard of Saxe-Weimar is struck down rallying his men. The Imperial horse rides through the Swedish artillery and captures the guns.',
+  moves:[{id:'bernard',x:300,y:200},{id:'impcav',x:430,y:250},{id:'artillery',x:470,y:280},{id:'squares',x:320,y:330}]},
+ {t:'The squares retake the guns',s:'The Swedish squares counterattack on foot. Time and again they retake the artillery, and time and again the Imperial cavalry recaptures it. The battle turns on these pieces of bronze.',
+  moves:[{id:'squares',x:420,y:300},{id:'artillery',x:470,y:300},{id:'impcav',x:520,y:260},{id:'lifeguard',x:380,y:280}]},
+ {t:'The Black Legion advances',s:'The Black Legion — the feared Imperial infantry in blackened armour — advances through the fog against the Swedish centre. The fighting is close and terrible, at arm’s length in the grey.',
+  moves:[{id:'black',x:520,y:330},{id:'squares',x:400,y:330},{id:'impcenter',x:600,y:380}]},
+ {t:'The king falls',s:'Near the end of the day, riding with a small group in the fog, Gustavus Adolphus is shot and killed — probably by a musket from the Black Legion. He was thirty-eight. The Swedish centre wavers.',
+  moves:[{id:'lifeguard',x:360,y:270},{id:'squares',x:380,y:330},{id:'black',x:480,y:320}]},
+ {t:'The rearguard and the retreat',s:'After the king’s death, Oxenstierna takes command and covers the withdrawal. The Swedish rearguard holds until the army is across the causeway. Wallenstein, cautious and superstitious, chooses not to pursue.',
+  moves:[{id:'oxenstierna',x:200,y:440},{id:'squares',x:240,y:400},{id:'lifeguard',x:220,y:380},{id:'artillery',x:260,y:360},{id:'impcav',x:520,y:280},{id:'black',x:560,y:340}]}
+];
+
+// ---- state ----
+let cur=0, playing=false, raf=null, lastT=0;
+const pos={}; // id -> {x,y}
+UNITS.forEach(u=>pos[u.id]={x:u.x,y:u.y});
+let anim=null; // {from:{},to:{},t0,dur}
+
+function applyChapter(i,instant){
+  cur=Math.max(0,Math.min(CH.length-1,i));
+  const ch=CH[cur];
+  $('story').textContent=ch.s;
+  $('scene').value=String(cur);
+  const from={};UNITS.forEach(u=>from[u.id]={x:pos[u.id].x,y:pos[u.id].y});
+  const to={};UNITS.forEach(u=>to[u.id]={x:u.x,y:u.y});
+  ch.moves.forEach(m=>{if(to[m.id]){to[m.id].x=m.x;to[m.id].y=m.y;}});
+  if(instant){UNITS.forEach(u=>{pos[u.id].x=to[u.id].x;pos[u.id].y=to[u.id].y;});anim=null;}
+  else{anim={from,to,t0:performance.now(),dur:1600};}
+  draw();
+}
+
+function step(ts){
+  if(anim){
+    const k=Math.min(1,(ts-anim.t0)/anim.dur);
+    const e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    UNITS.forEach(u=>{pos[u.id].x=anim.from[u.id].x+(anim.to[u.id].x-anim.from[u.id].x)*e;pos[u.id].y=anim.from[u.id].y+(anim.to[u.id].y-anim.from[u.id].y)*e;});
+    if(k>=1)anim=null;
+  }
+  draw();
+  if(playing)raf=requestAnimationFrame(step);
+}
+
+function play(){playing=true;$('play').textContent='Pause';lastT=performance.now();raf=requestAnimationFrame(step);}
+function pause(){playing=false;$('play').textContent='Play';if(raf)cancelAnimationFrame(raf);}
+
+// ---- drawing ----
+function draw(){
+  if(!W||!H)return;
+  drawTerrain();
+  UNITS.forEach(u=>{
+    const p=pos[u.id];
+    const x=sx(p.x),y=sy(p.y),w=u.w*view.z,h=u.h*view.z;
+    cx.fillStyle=u.color;
+    cx.strokeStyle='#14110a';cx.lineWidth=1.5;
+    cx.fillRect(x-w/2,y-h/2,w,h);
+    cx.strokeRect(x-w/2,y-h/2,w,h);
+    if(view.z>0.55){cx.fillStyle='#14110a';cx.font=(9*view.z)+'px system-ui';cx.textAlign='center';cx.fillText(u.name.split('(')[0].trim().slice(0,18),x,y+h/2+11*view.z);}
+  });
+}
+
+// ---- interaction: pan/zoom/click ----
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;view.x=drag.vx+dx;view.y=drag.vy+dy;draw();});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved)pick(e);drag=null;});
+cv.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY<0?1.15:0.87;zoomAt(e.clientX,e.clientY,f);},{passive:false});
+function zoomAt(px,py,f){const nz=Math.max(0.3,Math.min(4,view.z*f));const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;view.z=nz;view.x=px-wx*nz;view.y=py-wy*nz;draw();}
+function pick(e){
+  const r=cv.getBoundingClientRect();const px=e.clientX-r.left,py=e.clientY-r.top;
+  const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;
+  let hit=null;
+  UNITS.forEach(u=>{const p=pos[u.id];if(Math.abs(wx-p.x)<u.w/2+6&&Math.abs(wy-p.y)<u.h/2+6)hit=u;});
+  if(hit){$('unit').textContent=hit.name;$('desc').textContent=hit.desc;$('date').textContent=hit.date;$('card').hidden=false;}
+  else{$('card').hidden=true;}
+}
+
+// ---- controls ----
+function buildScene(){const sel=$('scene');CH.forEach((c,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+c.t;sel.appendChild(o);});}
+$('play').addEventListener('click',()=>{playing?pause():play();});
+$('prev').addEventListener('click',()=>{applyChapter(cur-1);});
+$('next').addEventListener('click',()=>{applyChapter(cur+1);});
+$('scene').addEventListener('change',e=>{applyChapter(parseInt(e.target.value,10));});
+$('zoomIn').addEventListener('click',()=>zoomAt(W/2,H/2,1.25));
+$('zoomOut').addEventListener('click',()=>zoomAt(W/2,H/2,0.8));
+$('reset').addEventListener('click',()=>{fit();applyChapter(cur,true);});
+$('close').addEventListener('click',()=>{$('card').hidden=true;});
+$('help').addEventListener('click',()=>$('notes').showModal());
+$('closeNotes').addEventListener('click',()=>$('notes').close());
+
+// ---- boot ----
+try{
+  buildScene();
+  resize();fit();
+  applyChapter(0,true);
+  window.addEventListener('resize',()=>{resize();fit();draw();});
+}catch(err){$('error').hidden=false;$('error').textContent='Error: '+err.message;}
+</script></body></html>

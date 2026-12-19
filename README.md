@@ -1,12 +1,12 @@
 # The Battle Catalogue
 
-Sixteen interactive battle atlases — from Thermopylae in 480 BC to Stalingrad in 1943 — spanning five continents and twenty-five centuries of warfare.
+Seventeen interactive battle atlases — from Thermopylae in 480 BC to Stalingrad in 1943 — spanning five continents and twenty-five centuries of warfare.
 
 Every battle is a **single self-contained HTML file**: no build step, no dependencies, no server required. Open `index.html` in any modern browser and browse.
 
 ## How to use
 
-1. Open `index.html` — the catalogue of all sixteen battles.
+1. Open `index.html` — the catalogue of all seventeen battles.
 2. Pick a battle card to open its atlas.
 3. Inside an atlas:
    - **Chapters** — step through the battle phase by phase along the timeline.
@@ -22,6 +22,7 @@ Every battle is a **single self-contained HTML file**: no build step, no depende
 | [Thermopylae](Thermopylae-480BC.html) | 480 BC | Greco-Persian Wars — the pass, the 300, and the flanking path |
 | [Cape Ecnomus](Cape-Ecnomus.html) | 256 BC | First Punic War — Rome's great naval gamble against Carthage |
 | [Gaugamela](Gaugamela-331BC.html) | 331 BC | Alexander's wedge against Darius III's empire |
+| [Roncesvalles](Roncesvalles-778.html) | 778 | Basque ambush destroys Charlemagne's rearguard |
 | [Hastings](Hastings-1066.html) | 1066 | Shield wall vs Norman cavalry on Senlac hill |
 | [Manzikert](Manzikert.html) | 1071 | Byzantine disaster against the Seljuks |
 | [Agincourt](Agincourt-1415.html) | 1415 | Longbow and mud against French chivalry |
@@ -45,4 +46,4 @@ Every battle is a **single self-contained HTML file**: no build step, no depende
 
 ## Status
 
-Sixteen battles complete. Candidates for the next additions include Lützen-era and Napoleonic follow-ups, Roncesvalles, and naval actions from the Age of Sail.
+Seventeen battles complete. Candidates for the next additions include Napoleonic follow-ups and naval actions from the Age of Sail.

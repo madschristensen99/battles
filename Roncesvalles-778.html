@@ -1,0 +1,163 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roncesvalles, 778</title><style>
+  *{box-sizing:border-box}body{margin:0;color:#f0ead6;background:#1a1710;font:14px system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}header,footer{padding:11px 3vw}header,section,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #4a4030}h1,h2,h3{font:normal 24px Georgia;margin:0;color:#ffd98e}h1{letter-spacing:1px}small,.fine{color:#c4b89a;font-size:12px}button,select{color:#f0ead6;background:#3a3220;border:1px solid #6a5c3e;padding:7px 10px;font:inherit;border-radius:5px;cursor:pointer}button:hover,.on,#play{color:#241f12;background:#ffd98e}button:focus-visible,select:focus-visible{outline:2px solid white}#play{min-width:72px}main{position:relative;flex:1;min-height:320px;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#tools{position:absolute;bottom:8px;right:8px}#hint{position:absolute;bottom:8px;left:9px;padding:5px 8px;background:#14110ae8;pointer-events:none}#card{position:absolute;top:38px;right:8px;width:min(340px,90%);background:#221d12f7;padding:14px;border-left:3px solid #e8c877;box-shadow:0 6px 20px #14110a66}#card button,dialog button{float:right}p{line-height:1.42;margin:6px 0 10px}#story{min-height:2.9em}#date{color:#ffe1a0;font-size:13px;font-weight:600}input{flex:1;min-width:55px;width:70px;accent-color:#e8c877}nav{margin:8px 0}#scene{max-width:230px}nav button{flex:1;white-space:nowrap}dialog{background:#241f12;color:#f0ead6;border:1px solid #be9b67;padding:22px;width:min(650px,94vw);max-height:88vh;line-height:1.55}dialog::backdrop{background:#0c0a06bc}a{color:#ffd99e}li{margin:5px 0}#error{margin:8px;color:#ffb9a4}#count{font:14px Georgia;color:wheat}#key{display:flex;gap:10px;font-size:13px}@media(max-width:720px){body{font-size:12px}header,footer{padding:7px 9px}button,select{padding:6px 7px}h1,h2,h3{font-size:19px}}
+</style></head>
+<body><header><div><a href="./index.html" style="display:block;font:11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:inherit;opacity:.6;text-decoration:none;margin-bottom:3px">← Battle Catalogue</a><h1>Roncesvalles, 778</h1><small>PYRENEES · 15 AUGUST 778</small></div><div id="count">15 August 778</div><button id="help">Field notes</button></header><main><canvas id="map"></canvas><div id="tools"><button id="zoomIn">+</button><button id="zoomOut">-</button><button id="reset">Reset</button></div><div id="hint">Drag to pan, scroll to zoom, click a unit.</div><aside id="card" hidden><button id="close">x</button><h3 id="unit"></h3><p id="desc"></p><p id="date"></p></aside></main><footer><div id="story">Charlemagne's army withdraws from the failed siege of Zaragoza. The rearguard — fifteen hundred men under Roland, prefect of the Breton mark — strings out along the road toward the Roncevaux pass. The forests of the Irati watch from the slopes.</div><nav><button id="play">Play</button><input id="speed" type="range" min="0.5" max="3" step="0.25" value="1" aria-label="Speed"><select id="scene" aria-label="Chapter"></select><button id="prev">Prev</button><button id="next">Next</button></nav><div id="key"><span style="color:#ffd98e">■ Frankish rearguard</span><span style="color:#ff8a7a">■ Basque-Gascon ambushers</span><span style="color:#e8d9a0">■ Charlemagne's main army</span></div></footer><div id="error" hidden></div>
+<dialog id="notes"><h3>Field notes</h3><p><b>Why Roncesvalles mattered.</b> A small rearguard annihilated in a Pyrenean defile became the first great chanson de geste — and the model of Christian knighthood in European literature. The event is historical; the legend is what made it immortal.</p><p><b>The history.</b> In 778 Charlemagne took his army over the Pyrenees to aid a Christian rebel against the emir of Córdoba, then failed at the siege of Zaragoza. As the army withdrew, the Basques and Gascons attacked the rearguard in the pass. The Royal Frankish Annals and Einhard record the disaster and the names of the dead: Hruodland (Roland), Anselm, and others.</p><p><b>The ambushers.</b> The poem calls them "Saracens," but the attackers were almost certainly Basque and Gascon mountaineers — or a mixed force — fighting on the slopes they knew. The poem's Saracens are a literary convention, not an ethnography.</p><p><b>The ground.</b> The pass is a narrow defile through the Irati forest, with a mountain stream below and steep wooded slopes on either side. Cavalry is useless on such ground; the road is too narrow to deploy. The rearguard was trapped between cliff and cliff.</p><p><b>The olifant.</b> In the Song of Roland, Roland blows his ivory horn for Charlemagne but refuses to blow it a second time, lest he seem a coward. When the help finally comes, it is too late. Dying, Roland turns his face toward the enemy, lets his glove fall on a rock, and prays beneath a pine.</p><p><b>The legend.</b> The Song of Roland (c. 1100) expands the ambush into a epic of the twelve peers, Ganelon's treason, and Charlemagne's vengeance. Historically, Charlemagne executed the Gascon who had betrayed him and built a fortress at the pass — the first stone of Roncesvalles.</p><p class="fine">Schematic visualization, not to scale. Sources: Royal Frankish Annals; Einhard, Vita Karoli Magni; the Song of Roland.</p><button id="closeNotes">Close</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('map'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){DPR=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);draw();}
+window.addEventListener('resize',resize);
+const view={x:0,y:0,z:1};
+function fit(){view.z=Math.min(W/1000,H/640);view.x=(W-1000*view.z)/2;view.y=(H-640*view.z)/2;}
+function sx(x){return x*view.z+view.x;}
+function sy(y){return y*view.z+view.y;}
+// ---- terrain (schematic, 1000x640 world) ----
+function drawTerrain(){
+  cx.fillStyle='#262115';cx.fillRect(0,0,W,H);
+  // mountain slopes flanking the defile
+  cx.fillStyle='#1f1b12';
+  cx.beginPath();cx.moveTo(sx(0),sy(0));cx.lineTo(sx(1000),sy(0));cx.lineTo(sx(1000),sy(150));cx.lineTo(sx(640),sy(235));cx.lineTo(sx(320),sy(300));cx.lineTo(sx(0),sy(390));cx.closePath();cx.fill();
+  cx.beginPath();cx.moveTo(sx(0),sy(640));cx.lineTo(sx(1000),sy(640));cx.lineTo(sx(1000),sy(510));cx.lineTo(sx(660),sy(430));cx.lineTo(sx(330),sy(425));cx.lineTo(sx(0),sy(480));cx.closePath();cx.fill();
+  // the road: from Zaragoza (lower left) through the pass to Gaul (upper right)
+  cx.strokeStyle='#5a4c33';cx.lineWidth=6*view.z;
+  cx.beginPath();cx.moveTo(sx(40),sy(590));cx.lineTo(sx(300),sy(470));cx.lineTo(sx(450),sy(340));cx.lineTo(sx(620),sy(240));cx.lineTo(sx(960),sy(110));cx.stroke();
+  // the Irati forest: dark pines on both slopes
+  cx.fillStyle='#22301c';
+  for(let i=0;i<12;i++){const fx=170+i*62,fy=175+((i*53)%90);cx.beginPath();cx.moveTo(sx(fx),sy(fy-17));cx.lineTo(sx(fx-9),sy(fy+9));cx.lineTo(sx(fx+9),sy(fy+9));cx.closePath();cx.fill();}
+  for(let i=0;i<12;i++){const fx=200+i*60,fy=455+((i*41)%70);cx.beginPath();cx.moveTo(sx(fx),sy(fy-17));cx.lineTo(sx(fx-9),sy(fy+9));cx.lineTo(sx(fx+9),sy(fy+9));cx.closePath();cx.fill();}
+  // the mountain stream below the defile
+  cx.strokeStyle='#3a5a6a';cx.lineWidth=3*view.z;
+  cx.beginPath();cx.moveTo(sx(390),sy(255));cx.lineTo(sx(475),sy(420));cx.stroke();
+  // place names
+  cx.fillStyle='#d8cfae';cx.font=(12*view.z)+'px Georgia';cx.textAlign='center';
+  cx.fillText('the Roncevaux pass',sx(560),sy(45));
+  cx.fillText('Irati forest',sx(300),sy(150));
+  cx.fillText('Irati forest',sx(340),sy(545));
+  cx.fillText('the stream',sx(395),sy(240));
+  cx.fillText('from Zaragoza',sx(105),sy(615));
+  cx.fillText('to Gaul',sx(930),sy(90));
+  // thin mist over the defile
+  const fp=performance.now()/4000;
+  cx.fillStyle='rgba(215,215,205,0.08)';
+  for(let i=0;i<4;i++){
+    const fx=((i*260+fp*40)%1400)-200;
+    const fy=250+i*60+Math.sin(fp+i*1.9)*18;
+    cx.beginPath();cx.ellipse(sx(fx),sy(fy),170*view.z,40*view.z,0,0,Math.PI*2);cx.fill();
+  }
+}
+// ---- units ----
+// side: 'A' Frankish rearguard, 'F' Basque-Gascon ambushers, 'C' Charlemagne's main army.
+const UNITS=[
+ {id:'rearguard',name:'Frankish rearguard column',side:'A',x:200,y:520,w:150,h:18,color:'#ffd98e',desc:'About fifteen hundred men — infantry and cavalry strung out along the road as the rearguard of Charlemagne\'s withdrawing army. On the open road they are a respectable force; in the defile they are a column that cannot deploy.',date:'Withdrawing from Zaragoza.'},
+ {id:'roland',name:'Roland (Hruodland), prefect of the Breton mark',side:'A',x:255,y:498,w:80,h:14,color:'#ffe9b0',desc:'Commander of the rearguard, killed in the pass. Three centuries later the Song of Roland makes him the archetype of the paladin: loyal, proud, and doomed by his own sense of honour. The annals record his name among the dead.',date:'Dies in the defile.'},
+ {id:'anselm',name:'Anselm, count',side:'A',x:165,y:545,w:70,h:14,color:'#fff2c8',desc:'One of the senior officers of the rearguard, killed with Roland. The Royal Frankish Annals list his name among the fallen — the ambush was remembered as the loss of the army\'s best men.',date:'Killed in the ambush.'},
+ {id:'eginhard',name:'Einhard, rearguard secretary',side:'A',x:235,y:560,w:70,h:14,color:'#e8d9a0',desc:'A member of the rearguard and later Charlemagne\'s biographer. Einhard\'s account — and the Royal Frankish Annals — are the historical sources for the ambush and its dead.',date:'Records what happened.'},
+ {id:'olifant',name:'The olifant',side:'A',x:265,y:488,w:44,h:10,color:'#f7e7b8',desc:'Roland\'s ivory horn. In the Song of Roland he blows it once, so loudly that the mountains echo, but refuses to blow a second time. When Charlemagne returns, the fight is over.',date:'Blown once in the defile.'},
+ {id:'ambsouth',name:'Ambushers from the Irati forest (south slope)',side:'F',x:520,y:430,w:130,h:16,color:'#ff8a7a',desc:'Basque and Gascon mountaineers — the poem calls them Saracens — pouring down from the wooded south slope onto the road. They know the ground; the Franks do not.',date:'Down from the trees.'},
+ {id:'ambnorth',name:'Ambushers on the north slope',side:'F',x:560,y:225,w:130,h:16,color:'#e87a5a',desc:'The second wave of ambushers sealing the defile from the north, cutting off the rearguard from the main army. Stones and darts rain onto the road below.',date:'Sealing the pass.'},
+ {id:'mainarmy',name:'Charlemagne\'s main army',side:'C',x:120,y:600,w:160,h:20,color:'#e8d9a0',desc:'The main Frankish army, marching north away from the pass. It does not see the ambush — by the time the rearguard is gone, the column is already over the ridge.',date:'Marching out of sight.'},
+ {id:'charlemagne',name:'Charlemagne',side:'C',x:85,y:618,w:60,h:16,color:'#d98ae8',desc:'The emperor, withdrawing from the failed siege of Zaragoza. Hearing of the disaster, he turns back, ravages the district, executes the Gascon who betrayed him — and builds a fortress at the pass.',date:'Returns to avenge.'},
+ {id:'fort',name:'The fortress of Roncesvalles',side:'C',x:700,y:150,w:60,h:16,color:'#c8b878',desc:'After the ambush Charlemagne builds a fortress at the pass — the first stone of Roncesvalles, recorded in the annals. The site outlives the legend it was built to guard.',date:'Built after the ambush.'}
+];
+// ---- chapters ----
+const CH=[
+ {t:'The rearguard leaves Zaragoza',s:'Charlemagne\'s army withdraws from the failed siege of Zaragoza. The rearguard — fifteen hundred men under Roland and Anselm — strings out along the road toward the Roncevaux pass. The main army marches north, already out of sight.',
+  moves:[{id:'rearguard',x:200,y:520},{id:'roland',x:255,y:498},{id:'anselm',x:165,y:545},{id:'eginhard',x:235,y:560},{id:'olifant',x:265,y:488},{id:'mainarmy',x:120,y:600},{id:'charlemagne',x:85,y:618},{id:'ambsouth',x:520,y:430},{id:'ambnorth',x:560,y:225},{id:'fort',x:700,y:150}]},
+ {t:'Into the defile',s:'The column enters the narrow defile through the Irati forest. The road is too narrow to deploy; the cavalry is useless among the trees. A mountain stream runs below the path, and the slopes rise on either side like walls.',
+  moves:[{id:'rearguard',x:430,y:340},{id:'roland',x:470,y:320},{id:'anselm',x:400,y:360},{id:'eginhard',x:420,y:375},{id:'olifant',x:480,y:310},{id:'mainarmy',x:240,y:560},{id:'charlemagne',x:210,y:580}]},
+ {t:'The ambush',s:'Ambushers pour down from both slopes — Basque and Gascon mountaineers, the poem\'s "Saracens." The defile is sealed from the north; the rearguard is trapped between cliff and cliff. Stones and darts rain onto the road.',
+  moves:[{id:'ambsouth',x:480,y:390},{id:'ambnorth',x:470,y:260},{id:'rearguard',x:440,y:330},{id:'roland',x:460,y:320}]},
+ {t:'The ring of the Franks',s:'The Franks form a defensive ring in the defile — the rond — sword to shield on the narrow road. Roland blows the olifant; the sound echoes off the mountains. The fight is close and terrible, and no help comes.',
+  moves:[{id:'rearguard',x:440,y:330},{id:'roland',x:450,y:315},{id:'olifant',x:455,y:305},{id:'anselm',x:420,y:345},{id:'eginhard',x:430,y:355},{id:'ambsouth',x:500,y:370},{id:'ambnorth',x:490,y:270}]},
+ {t:'Roland\'s last stand',s:'Roland, dying, turns his face toward the enemy, lets his glove fall on a rock, and prays beneath a pine. The rearguard is annihilated to the last man. The annals record the names of the dead: Hruodland, Anselm, and others.',
+  moves:[{id:'roland',x:470,y:300},{id:'olifant',x:475,y:295},{id:'rearguard',x:440,y:335},{id:'anselm',x:430,y:340},{id:'eginhard',x:445,y:350},{id:'ambsouth',x:490,y:350},{id:'ambnorth',x:480,y:280}]},
+ {t:'The vengeance and the legend',s:'Charlemagne turns back. He ravages the district, executes the Gascon who betrayed him, and builds a fortress at the pass — the first stone of Roncesvalles. Three centuries later the Song of Roland makes the dead rearguard immortal: the first chanson de geste, and the model of knighthood.',
+  moves:[{id:'charlemagne',x:450,y:340},{id:'mainarmy',x:400,y:400},{id:'fort',x:700,y:170},{id:'ambsouth',x:560,y:420},{id:'ambnorth',x:580,y:240},{id:'roland',x:470,y:300},{id:'olifant',x:475,y:295}]}
+];
+// ---- state ----
+let cur=0, playing=false, raf=null, lastT=0;
+const pos={}; // id -> {x,y}
+UNITS.forEach(u=>pos[u.id]={x:u.x,y:u.y});
+let anim=null; // {from:{},to:{},t0,dur}
+
+function applyChapter(i,instant){
+  cur=Math.max(0,Math.min(CH.length-1,i));
+  const ch=CH[cur];
+  $('story').textContent=ch.s;
+  $('scene').value=String(cur);
+  const from={};UNITS.forEach(u=>from[u.id]={x:pos[u.id].x,y:pos[u.id].y});
+  const to={};UNITS.forEach(u=>to[u.id]={x:u.x,y:u.y});
+  ch.moves.forEach(m=>{if(to[m.id]){to[m.id].x=m.x;to[m.id].y=m.y;}});
+  if(instant){UNITS.forEach(u=>{pos[u.id].x=to[u.id].x;pos[u.id].y=to[u.id].y;});anim=null;}
+  else{anim={from,to,t0:performance.now(),dur:1600};}
+  draw();
+}
+
+function step(ts){
+  if(anim){
+    const k=Math.min(1,(ts-anim.t0)/anim.dur);
+    const e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    UNITS.forEach(u=>{pos[u.id].x=anim.from[u.id].x+(anim.to[u.id].x-anim.from[u.id].x)*e;pos[u.id].y=anim.from[u.id].y+(anim.to[u.id].y-anim.from[u.id].y)*e;});
+    if(k>=1)anim=null;
+  }
+  draw();
+  if(playing)raf=requestAnimationFrame(step);
+}
+
+function play(){playing=true;$('play').textContent='Pause';lastT=performance.now();raf=requestAnimationFrame(step);}
+function pause(){playing=false;$('play').textContent='Play';if(raf)cancelAnimationFrame(raf);}
+
+// ---- drawing ----
+function draw(){
+  if(!W||!H)return;
+  drawTerrain();
+  UNITS.forEach(u=>{
+    const p=pos[u.id];
+    const x=sx(p.x),y=sy(p.y),w=u.w*view.z,h=u.h*view.z;
+    cx.fillStyle=u.color;
+    cx.strokeStyle='#14110a';cx.lineWidth=1.5;
+    cx.fillRect(x-w/2,y-h/2,w,h);
+    cx.strokeRect(x-w/2,y-h/2,w,h);
+    if(view.z>0.55){cx.fillStyle='#14110a';cx.font=(9*view.z)+'px system-ui';cx.textAlign='center';cx.fillText(u.name.split('(')[0].trim().slice(0,18),x,y+h/2+11*view.z);}
+  });
+}
+// ---- interaction: pan/zoom/click ----
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;view.x=drag.vx+dx;view.y=drag.vy+dy;draw();});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved)pick(e);drag=null;});
+cv.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY<0?1.15:0.87;zoomAt(e.clientX,e.clientY,f);},{passive:false});
+function zoomAt(px,py,f){const nz=Math.max(0.3,Math.min(4,view.z*f));const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;view.z=nz;view.x=px-wx*nz;view.y=py-wy*nz;draw();}
+function pick(e){
+  const r=cv.getBoundingClientRect();const px=e.clientX-r.left,py=e.clientY-r.top;
+  const wx=(px-view.x)/view.z,wy=(py-view.y)/view.z;
+  let hit=null;
+  UNITS.forEach(u=>{const p=pos[u.id];if(Math.abs(wx-p.x)<u.w/2+6&&Math.abs(wy-p.y)<u.h/2+6)hit=u;});
+  if(hit){$('unit').textContent=hit.name;$('desc').textContent=hit.desc;$('date').textContent=hit.date;$('card').hidden=false;}
+  else{$('card').hidden=true;}
+}
+
+// ---- controls ----
+function buildScene(){const sel=$('scene');CH.forEach((c,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+c.t;sel.appendChild(o);});}
+$('play').addEventListener('click',()=>{playing?pause():play();});
+$('prev').addEventListener('click',()=>{applyChapter(cur-1);});
+$('next').addEventListener('click',()=>{applyChapter(cur+1);});
+$('scene').addEventListener('change',e=>{applyChapter(parseInt(e.target.value,10));});
+$('zoomIn').addEventListener('click',()=>zoomAt(W/2,H/2,1.25));
+$('zoomOut').addEventListener('click',()=>zoomAt(W/2,H/2,0.8));
+$('reset').addEventListener('click',()=>{fit();applyChapter(cur,true);});
+$('close').addEventListener('click',()=>{$('card').hidden=true;});
+$('help').addEventListener('click',()=>$('notes').showModal());
+$('closeNotes').addEventListener('click',()=>$('notes').close());
+
+// ---- boot ----
+try{
+  buildScene();
+  resize();fit();
+  applyChapter(0,true);
+  window.addEventListener('resize',()=>{resize();fit();draw();});
+}catch(err){$('error').hidden=false;$('error').textContent='Error: '+err.message;}
+</script></body></html>

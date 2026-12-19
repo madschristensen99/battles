@@ -1,6 +1,6 @@
 # The Battle Catalogue
 
-Twenty-six interactive battle atlases — from Thermopylae in 480 BC to Stalingrad in 1943 — spanning five continents and twenty-five centuries of warfare.
+Twenty-eight interactive battle atlases — from Thermopylae in 480 BC to Stalingrad in 1943 — spanning five continents and twenty-five centuries of warfare.
 
 Every battle is a **single self-contained HTML file**: no build step, no dependencies, no server required. Open `index.html` in any modern browser and browse.
 
@@ -8,7 +8,8 @@ Every battle is a **single self-contained HTML file**: no build step, no depende
 
 1. Open `index.html` — the catalogue of all twenty-eight battles.
 2. Pick a battle card to open its atlas — or open `timeline.html` for every
-   battle in chronological order, filterable by era.
+   battle in chronological order, filterable by era, or `campaigns.html` to
+   browse battles grouped by the campaigns they belong to.
 3. Inside an atlas:
    - **Chapters** — step through the battle phase by phase along the timeline.
    - **Playback** — play/pause the animation and adjust speed.
@@ -53,10 +54,11 @@ Every battle is a **single self-contained HTML file**: no build step, no depende
 
 - Each page is one `.html` file with inline CSS/JS — easy to host anywhere (GitHub Pages, Vercel, a USB stick).
 - `timeline.html` is the catalogue's chronological view: every battle in fighting order, grouped by era with era filters. It is validated by `tools/validate_battles.py` (checks T1–T3).
+- `campaigns.html` is the catalogue's causal view: battles grouped by campaign (the Waterloo campaign of 1815, the Danube campaign of 1809, Nelson's fleet actions of 1798–1801), each with a lede, battle links, and a verdict on why the battles belong together. It is validated by `tools/validate_battles.py` (checks C1–C3).
 - Shared visual conventions: dark theme, serif typography, gold accent; faction colors are defined per page.
 - `og-image.png` powers social preview cards. Before deploying, replace the `OG_DOMAIN` placeholder in `index.html`'s Open Graph tags with your real domain.
 - To add a battle: create the page following an existing atlas's structure, add a card to `index.html`, and re-audit the footer metadata (battle count, date span, continents, centuries).
 
 ## Status
 
-Twenty-six battles complete. Candidates for the next additions include Napoleonic follow-ups and naval actions from the Age of Sail.
+Twenty-eight battles complete. Candidates for the next additions include Napoleonic follow-ups and naval actions from the Age of Sail.

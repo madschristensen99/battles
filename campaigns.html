@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campaigns — The Battle Catalogue</title>
+<meta name="description" content="Battles grouped by campaign: the Waterloo campaign of 1815, the Danube campaign of 1809, and Nelson's fleet actions of 1798-1801.">
+<style>
+  :root {
+    --bg: #0e0f11;
+    --card: #17191d;
+    --border: #2a2e35;
+    --ink: #e8e4d8;
+    --muted: #9a958a;
+    --accent: #b8963e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    min-height: 100vh;
+  }
+  header {
+    text-align: center;
+    padding: 3rem 1.5rem 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .back {
+    display: inline-block;
+    font: 11px system-ui, sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 1.2rem;
+  }
+  .back:hover { color: var(--accent); }
+  header h1 {
+    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: normal;
+  }
+  header h1 span { color: var(--accent); }
+  header p {
+    margin-top: 0.8rem;
+    color: var(--muted);
+    font-style: italic;
+    font-size: 1.02rem;
+    max-width: 46rem;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.55;
+  }
+  .controls {
+    margin-top: 1.4rem;
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .controls button {
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.45rem 1.1rem;
+    font: 0.85rem Georgia, serif;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+  }
+  .controls button:hover { border-color: var(--accent); }
+  #covered { color: var(--muted); font-size: 0.85rem; font-style: italic; }
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    display: grid;
+    gap: 2rem;
+  }
+  section.campaign {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.8rem 1.9rem 2rem;
+  }
+  section.campaign.collapsed .battles,
+  section.campaign.collapsed .verdict { display: none; }
+  .camp-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.1rem;
+  }
+  .camp-head h2 {
+    font-size: 1.5rem;
+    font-weight: normal;
+    letter-spacing: 0.05em;
+  }
+  .dates {
+    color: var(--accent);
+    font-size: 0.82rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .lede {
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+    color: var(--ink);
+  }
+  .battles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  a.battle {
+    display: block;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1rem 1.1rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  a.battle:hover { border-color: var(--accent); transform: translateY(-2px); }
+  a.battle h3 {
+    font-size: 1.05rem;
+    font-weight: normal;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+  a.battle p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .verdict {
+    border-left: 3px solid var(--accent);
+    padding: 0.2rem 0 0.2rem 1rem;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.55;
+    font-size: 0.95rem;
+  }
+  section.note {
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    padding: 1.4rem 1.6rem;
+  }
+  section.note h2 {
+    font-size: 1.1rem;
+    font-weight: normal;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.6rem;
+    color: var(--muted);
+  }
+  section.note p { line-height: 1.6; color: var(--muted); font-size: 0.95rem; }
+  section.note a { color: var(--accent); }
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+    font-style: italic;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="./index.html">&larr; Battle Catalogue</a>
+  <h1>Cam<span>pa</span>igns</h1>
+  <p>The timeline shows the order of battles. Campaigns show why they belong together — the same armies, the same plans, the same hinge moments, fought across days or months. Each campaign below links to its interactive atlases.</p>
+  <div class="controls">
+    <button id="toggleAll" type="button">Collapse all campaigns</button>
+    <span id="covered"></span>
+  </div>
+</header>
+<main>
+  <section class="campaign" id="waterloo-1815">
+    <div class="camp-head">
+      <h2>The Waterloo Campaign</h2>
+      <span class="dates">16–18 June 1815 · Belgium</span>
+    </div>
+    <p class="lede">Napoleon's last campaign was built on one idea: drive a wedge between Wellington's Anglo-allies and Blucher's Prussians, and crush each in detail before the other could come up. On 16 June he attacked along the forest of Soignes — but the two halves of the plan, Quatre Bras and Ligny, were fought by different marshals on parallel roads, and neither side could see the other's outcome. Wellington fought a losing fight at Quatre Bras and withdrew in good order; Napoleon won at Ligny but could not destroy Blucher. Both armies converged on the same ridge of Mont-Saint-Jean, and on 18 June the wedge became the thing being crushed.</p>
+    <div class="battles">
+      <a class="battle" href="./Quatre-Bras-1815.html">
+        <h3>Quatre Bras — 16 June</h3>
+        <p>Ney attacks the crossroads but stops when he believes Ligny is won. The battle he lost by not winning it — and the reason Wellington's retreat held.</p>
+      </a>
+      <a class="battle" href="./Ligny-1815.html">
+        <h3>Ligny — 16 June</h3>
+        <p>Napoleon beats Blucher in person but does not destroy him. The hinge of Waterloo: the Prussians fall back whole, toward Wavre.</p>
+      </a>
+      <a class="battle" href="./Waterloo-1815.html">
+        <h3>Waterloo — 18 June</h3>
+        <p>Hougoumont, the Imperial guard, and the final counterattack. The wedge fails; the Prussians arrive on Wellington's right flank.</p>
+      </a>
+    </div>
+    <p class="verdict">Read together, the three atlases show a single plan failing at every joint: Ney's halt at Quatre Bras, the missed pursuit after Ligny, and the two-hour delay at Waterloo itself. The campaign was lost in the spaces between its battles.</p>
+  </section>
+  <section class="campaign" id="danube-1809">
+    <div class="camp-head">
+      <h2>The Danube Campaign of 1809</h2>
+      <span class="dates">21 May – 6 July 1809 · Austria</span>
+    </div>
+    <p class="lede">After Austerlitz and Jena, Napoleon believed the Danube was the frontier of Europe — until he tried to cross it. In May 1809 the French army stumbled onto the islands of Aspern and Essling in a bridgehead that became a trap: the villages changed hands all day, Massena was driven onto the island itself, and only the Young Guard steadied the crossing. It was Napoleon's first defeat in person. He fell back across the Danube, rebuilt the bridgehead at Lobau, and returned in July with a larger army and a better plan — this time the crossing was a feint, and the decision came at the Markgrafreith farm.</p>
+    <div class="battles">
+      <a class="battle" href="./Aspern-Essling-1809.html">
+        <h3>Aspern-Essling — 21–22 May</h3>
+        <p>The bridgehead becomes a trap. Napoleon's first defeat in person — the villages change hands and the Danube takes a toll no victory can erase.</p>
+      </a>
+      <a class="battle" href="./Wagram-1809.html">
+        <h3>Wagram — 5–6 July</h3>
+        <p>The revenge: Napoleon's largest battle, the crossing at Lobau as a feint, and the Young Guard's counterattack that decided it.</p>
+      </a>
+    </div>
+    <p class="verdict">The two atlases are one argument: the first crossing taught the lesson the second one exploited. Read Aspern-Essling first, then Wagram — the difference is not courage or numbers, it is the bridgehead.</p>
+  </section>
+  <section class="campaign" id="nelson-1798-1801">
+    <div class="camp-head">
+      <h2>Nelson's Fleet Actions</h2>
+      <span class="dates">1798 &amp; 1801 · Mediterranean and Baltic</span>
+    </div>
+    <p class="lede">Not one campaign but two fleet actions bound by the same commander and the same method: Nelson's refusal to fight in line, and his insistence on driving a column into the enemy's rear. At the Nile in 1798 he broke the French rear from between the shore and the van, and the Orient went up in front of him. At Copenhagen in 1801 he forced the ice-bound Sound in person, through the Danish line, and took the pang shot that killed him — the fleet he had beaten there was the fleet Britain would need at Trafalgar four years later.</p>
+    <div class="battles">
+      <a class="battle" href="./Nile-1798.html">
+        <h3>The Nile — 1 August 1798</h3>
+        <p>Nelson's van between the French rear and the shore. The destruction of the Orient decides the eastern Mediterranean.</p>
+      </a>
+      <a class="battle" href="./Copenhagen-1801.html">
+        <h3>Copenhagen — 2 April 1801</h3>
+        <p>The floating fires break the Danish line in the ice-bound Sound. Nelson falls; the Danelaw is neutralised for a generation.</p>
+      </a>
+    </div>
+    <p class="verdict">Grouped here by commander and method rather than geography: the same problem — how to beat a fleet anchored in a strong position — solved twice by the same tactic, and the second solution cost Nelson his life.</p>
+  </section>
+  <section class="note">
+    <h2>Standalone battles</h2>
+    <p>The remaining battles in the catalogue — from Thermopylae to Stalingrad — are single actions rather than parts of a multi-battle campaign, or their campaign partners are not yet in the catalogue. <a href="./timeline.html">The timeline</a> shows them all in fighting order; the <a href="./index.html">catalogue</a> holds every atlas.</p>
+  </section>
+</main>
+<footer>
+  Part of <a href="./index.html">The Battle Catalogue</a> — interactive atlases of the engagements that decided empires.
+</footer>
+<script>
+(function () {
+  var btn = document.getElementById('toggleAll');
+  var sections = document.querySelectorAll('section.campaign');
+  var collapsed = false;
+  btn.addEventListener('click', function () {
+    collapsed = !collapsed;
+    for (var i = 0; i < sections.length; i++) {
+      sections[i].classList.toggle('collapsed', collapsed);
+    }
+    btn.textContent = collapsed ? 'Expand all campaigns' : 'Collapse all campaigns';
+  });
+  var battles = document.querySelectorAll('a.battle');
+  var covered = document.getElementById('covered');
+  covered.textContent = battles.length + ' battles across ' + sections.length + ' campaigns';
+})();
+</script>
+</body>
+</html>

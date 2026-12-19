@@ -1,0 +1,48 @@
+# The Battle Catalogue
+
+Sixteen interactive battle atlases — from Thermopylae in 480 BC to Stalingrad in 1943 — spanning five continents and twenty-five centuries of warfare.
+
+Every battle is a **single self-contained HTML file**: no build step, no dependencies, no server required. Open `index.html` in any modern browser and browse.
+
+## How to use
+
+1. Open `index.html` — the catalogue of all sixteen battles.
+2. Pick a battle card to open its atlas.
+3. Inside an atlas:
+   - **Chapters** — step through the battle phase by phase along the timeline.
+   - **Playback** — play/pause the animation and adjust speed.
+   - **Zoom & pan** — scroll or pinch to zoom, drag to pan the battlefield.
+   - **Clickable units** — select formations, ships, or individuals to inspect them.
+   - **Field notes** — historical context cards for each phase.
+
+## The battles
+
+| Battle | Year | Conflict |
+|---|---|---|
+| [Thermopylae](Thermopylae-480BC.html) | 480 BC | Greco-Persian Wars — the pass, the 300, and the flanking path |
+| [Cape Ecnomus](Cape-Ecnomus.html) | 256 BC | First Punic War — Rome's great naval gamble against Carthage |
+| [Gaugamela](Gaugamela-331BC.html) | 331 BC | Alexander's wedge against Darius III's empire |
+| [Hastings](Hastings-1066.html) | 1066 | Shield wall vs Norman cavalry on Senlac hill |
+| [Manzikert](Manzikert.html) | 1071 | Byzantine disaster against the Seljuks |
+| [Agincourt](Agincourt-1415.html) | 1415 | Longbow and mud against French chivalry |
+| [Gravelines](Gravelines-1588.html) | 1588 | Fireships scatter the Spanish Armada |
+| [Lützen](Luetzen-1632.html) | 1632 | The King of Sweden falls at the battle he won |
+| [Ninety Six](Star-Fort-1781.html) | 1781 | A star-fort siege in the Carolina backcountry |
+| [Austerlitz](Austerlitz.html) | 1805 | Napoleon's battle of the Three Emperors |
+| [Trafalgar](Trafalgar-1805.html) | 1805 | Nelson's two columns into the combined fleet |
+| [Waterloo](Waterloo-1815.html) | 1815 | Hougoumont, the Imperial guard, and the final counterattack |
+| [New Orleans](New-Orleans-1815.html) | 1815 | Jackson's line against Pakenham's assault |
+| [Gettysburg](Gettysburg.html) | 1863 | Three days in July, from Little Round Top to Pickett's Charge |
+| [Midway](Midway.html) | 1942 | The carrier battle decided by dive bombers |
+| [Stalingrad](Stalingrad.html) | 1942–43 | Two scales of a siege: the city and the cauldron |
+
+## Technical notes
+
+- Each page is one `.html` file with inline CSS/JS — easy to host anywhere (GitHub Pages, Vercel, a USB stick).
+- Shared visual conventions: dark theme, serif typography, gold accent; faction colors are defined per page.
+- `og-image.png` powers social preview cards. Before deploying, replace the `OG_DOMAIN` placeholder in `index.html`'s Open Graph tags with your real domain.
+- To add a battle: create the page following an existing atlas's structure, add a card to `index.html`, and re-audit the footer metadata (battle count, date span, continents, centuries).
+
+## Status
+
+Sixteen battles complete. Candidates for the next additions include Lützen-era and Napoleonic follow-ups, Roncesvalles, and naval actions from the Age of Sail.

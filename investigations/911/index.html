@@ -177,6 +177,41 @@ details.legend .body p{margin:6px 0}
   border:1px solid var(--line);color:var(--dim);padding:5px 9px;cursor:pointer}
 .tl .tl-index button:hover{color:var(--ink);border-color:var(--accent)}
 .tl .tl-index button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent)}
+/* Ch.3 Pentagon impact evidence */
+.pent{border:1px solid var(--line);background:var(--panel);margin:18px 0}
+.pent .pt-head{display:flex;justify-content:space-between;align-items:baseline;
+  gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pent .pt-head h3{font:13px/1.3 Verdana,sans-serif;margin:0;color:var(--ink)}
+.pent .pt-hint{font:10px/1.3 Verdana,sans-serif;color:var(--e6)}
+.pent svg{display:block;width:100%;height:auto;background:#0d1220}
+.pent .pt-panel{border-top:1px solid var(--line);padding:12px 14px;
+  font:13px/1.6 Verdana,sans-serif;color:var(--dim);min-height:64px}
+.pent .pt-panel b{color:var(--ink)}
+.pent .pt-panel p{margin:6px 0;max-width:70ch}
+.pent .pt-note{padding:0 14px 10px;font:10px/1.5 Verdana,sans-serif;color:var(--e6)}
+.pent .pt-hot{cursor:pointer}
+.pent .pt-hot:hover .pt-hit,.pent .pt-hot:focus .pt-hit{stroke:var(--accent)}
+.pent .tl-index{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;
+  border-top:1px solid var(--line)}
+.pent .tl-index button{font:11px/1 Verdana,sans-serif;background:none;
+  border:1px solid var(--line);color:var(--dim);padding:5px 9px;cursor:pointer}
+.pent .tl-index button:hover{color:var(--ink);border-color:var(--accent)}
+/* Ch.3 UA93 transcript scrubber */
+.u93{border:1px solid var(--line);background:var(--panel);margin:18px 0}
+.u93 .u9-head{display:flex;justify-content:space-between;align-items:baseline;
+  gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.u93 .u9-head h3{font:13px/1.3 Verdana,sans-serif;margin:0;color:var(--ink)}
+.u93 .u9-time{font:700 15px/1 "Courier New",monospace;color:var(--accent)}
+.u93 canvas{display:block;width:100%;height:auto;background:#0d1220}
+.u93 .u9-controls{display:flex;gap:10px;align-items:center;padding:10px 14px;flex-wrap:wrap}
+.u93 .u9-controls button{font:12px/1 Verdana,sans-serif;background:var(--panel2);
+  color:var(--ink);border:1px solid var(--line);padding:7px 12px;cursor:pointer}
+.u93 .u9-controls button:hover{border-color:var(--accent)}
+.u93 input[type=range]{flex:1;min-width:160px;accent-color:var(--accent)}
+.u93 .u9-transcript{border-top:1px solid var(--line);padding:10px 14px;
+  font:12px/1.6 Verdana,sans-serif;color:var(--dim);min-height:60px}
+.u93 .u9-transcript b{color:var(--ink)}
+.u93 .u9-note{padding:0 14px 10px;font:10px/1.5 Verdana,sans-serif;color:var(--e6)}
 footer.site{border-top:1px solid var(--line);padding:14px 18px;
   font:11px/1.6 Verdana,sans-serif;color:var(--dim)}
 @media (max-width:760px){
@@ -450,12 +485,111 @@ footer.site{border-top:1px solid var(--line);padding:14px 18px;
   </div>
 </section>
 
-<section class="chapter" id="ch3" data-title="3 · Pentagon &amp; Field" data-status="planned">
+<section class="chapter" id="ch3" data-title="3 · Pentagon &amp; Field" data-status="draft">
   <div class="kicker">Chapter 3</div>
   <h2>The Pentagon and the field</h2>
-  <p>Planned: a two-scene chapter. UA77's impact geometry (debris, radar, and video support the
-  plane impact — the "missile" theory grades <span class="badge E5">E5</span>); and United 93's
-  passenger revolt, told through phone recordings as primary-source overlays with transcript captions.</p>
+  <p>Two scenes, one method: what the evidence supports, what it only suggests, and where the
+  record genuinely breaks. At the Pentagon, the plane-impact case is built from independent
+  lines of evidence — radar, debris, DNA, witnesses. In a field in Pennsylvania, the primary
+  source is the passengers' own recorded voices.</p>
+
+  <div class="claim g1"><span class="badge E1">E1</span> American 77, a Boeing 757, struck the
+    west facade of the Pentagon at 09:37 EDT. One hundred eighty-four people died: 59 aboard
+    and 125 in the building.
+    <span class="src">Source: 9/11 Commission Report.</span></div>
+
+  <div class="claim g1"><span class="badge E1">E1</span> The plane-impact case rests on
+    independent lines of evidence: FAA and NORAD radar tracks for Flight 77, recovered aircraft
+    debris including a 757 wing spar and tail section, DNA identification of victims, and
+    eyewitnesses and video.
+    <span class="src">Source: 9/11 Commission Report; NTSB accident docket.</span></div>
+
+  <div class="claim g2"><span class="badge E2">E2</span> Official finding: the hijackers
+    diverted Flight 77 from its transcontinental routing and flew it into the west facade near
+    Wedge&nbsp;1. The building was under renovation, and scaffolding on the west facade is
+    documented — a detail advocates sometimes cite and Commission records confirm.
+    <span class="src">Source: 9/11 Commission Report; Pentagon renovation records.</span></div>
+
+  <div class="claim g5"><span class="badge E5">E5</span> The "missile" theory: advocates argue
+    no airliner was seen and that the debris and crater resemble a missile strike. This is a
+    documented claim, graded here as a claim — not an official finding. The counter-evidence is
+    the 757 wing spar, DNA matches, the radar track, and multiple witnesses.
+    <span class="src">Source: advocacy arguments; graded as a claim against the
+    Commission/NTSB record.</span></div>
+
+  <div class="claim g6"><span class="badge E6">E6</span> Genuinely open: the precise impact
+    timing (sources differ between 09:37 and 09:37:40), the exact reconstruction of the
+    facade's failure, and the interpretation of some debris remain argued. The core fact —
+    an aircraft struck the west facade — is not seriously disputed within the evidence.
+    <span class="src">Source: 9/11 Commission Report; subsequent commentary.</span></div>
+
+  <div class="pent" id="pent">
+    <div class="pt-head">
+      <h3>The Pentagon — impact evidence</h3>
+      <span class="pt-hint">click a highlighted region to inspect the evidence</span>
+    </div>
+    <svg viewBox="0 0 960 460" role="img" aria-label="Schematic of the Pentagon's west facade: a five-story building face with the American 77 impact zone marked at Wedge 1, a debris field below, a radar track arc from the upper left, and a small pentagon plan inset showing the west side. Highlighted regions are inspectable.">
+      <line x1="40" y1="380" x2="920" y2="380" stroke="#2a3350" stroke-width="2"/>
+      <rect x="180" y="140" width="560" height="240" fill="#141c30" stroke="#7f93bd" stroke-width="3"/>
+      <line x1="180" y1="188" x2="740" y2="188" stroke="#2a3350" stroke-width="1"/>
+      <line x1="180" y1="236" x2="740" y2="236" stroke="#2a3350" stroke-width="1"/>
+      <line x1="180" y1="284" x2="740" y2="284" stroke="#2a3350" stroke-width="1"/>
+      <line x1="180" y1="332" x2="740" y2="332" stroke="#2a3350" stroke-width="1"/>
+      <text x="460" y="128" fill="#e8e6df" font-family="Verdana,sans-serif" font-size="13" text-anchor="middle">Pentagon — west facade (elevation)</text>
+      <g class="pt-hot" data-key="impact" tabindex="0" role="button" aria-label="Impact zone at Wedge 1">
+        <rect class="pt-hit" x="380" y="236" width="120" height="96" fill="#e06a2f" fill-opacity="0.18" stroke="#e06a2f" stroke-width="2" stroke-dasharray="5 3"/>
+        <text x="440" y="228" fill="#e06a2f" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">impact zone</text>
+      </g>
+      <g class="pt-hot" data-key="debris" tabindex="0" role="button" aria-label="Debris field">
+        <rect class="pt-hit" x="240" y="392" width="440" height="44" fill="#5b8dd9" fill-opacity="0.12" stroke="#5b8dd9" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="460" y="452" fill="#5b8dd9" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">debris field</text>
+      </g>
+      <g class="pt-hot" data-key="radar" tabindex="0" role="button" aria-label="Radar track">
+        <path class="pt-hit" d="M 60 40 Q 300 60 440 250" fill="none" stroke="#4caf7d" stroke-width="2" stroke-dasharray="6 4"/>
+        <circle cx="440" cy="250" r="5" fill="#4caf7d"/>
+        <text x="120" y="36" fill="#4caf7d" font-family="Verdana,sans-serif" font-size="11">Flight 77 radar track</text>
+      </g>
+      <g class="pt-hot" data-key="video" tabindex="0" role="button" aria-label="Witnesses and video">
+        <rect class="pt-hit" x="770" y="150" width="150" height="90" fill="#d9a441" fill-opacity="0.12" stroke="#d9a441" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="845" y="260" fill="#d9a441" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">witnesses · video</text>
+      </g>
+      <g class="pt-hot" data-key="missile" tabindex="0" role="button" aria-label="Missile theory">
+        <rect class="pt-hit" x="770" y="280" width="150" height="90" fill="#b05555" fill-opacity="0.12" stroke="#b05555" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="845" y="390" fill="#b05555" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">missile theory (E5)</text>
+      </g>
+      <g class="pt-hot" data-key="reno" tabindex="0" role="button" aria-label="Renovation scaffolding">
+        <rect class="pt-hit" x="180" y="140" width="560" height="240" fill="none" stroke="#8a8fa3" stroke-width="1" stroke-dasharray="2 4"/>
+        <text x="196" y="156" fill="#8a8fa3" font-family="Verdana,sans-serif" font-size="10">renovation scaffolding (documented)</text>
+      </g>
+      <g aria-label="Pentagon plan inset">
+        <path d="M 845 40 L 925 95 L 895 185 L 795 185 L 765 95 Z" fill="#141c30" stroke="#7f93bd" stroke-width="2"/>
+        <line x1="765" y1="95" x2="795" y2="185" stroke="#e06a2f" stroke-width="4"/>
+        <text x="845" y="205" fill="#9aa3b5" font-family="Verdana,sans-serif" font-size="10" text-anchor="middle">plan — west side struck</text>
+      </g>
+    </svg>
+    <div class="pt-panel" id="ptPanel" aria-live="polite"></div>
+    <div class="tl-index" id="ptIndex" role="group" aria-label="Inspect evidence regions"></div>
+    <div class="pt-note">Schematic, not a survey. The impact zone, debris field, and radar arc
+    are stylized; the plan inset marks the west facade. Sources are cited per region.</div>
+  </div>
+
+  <div class="u93" id="u93">
+    <div class="u9-head">
+      <h3>United 93 — the recorded calls</h3>
+      <span class="u9-time" id="u9Time" aria-live="off">09:24</span>
+    </div>
+    <canvas id="u9Canvas" width="960" height="200" role="img" aria-label="Timeline of United 93 from 09:24 to 10:03 EDT on 11 September 2001, with markers for the passengers' recorded phone calls, the revolt at the cockpit, and the crash near Shanksville. Use the play button or the time scrubber to move along the timeline; the transcript panel shows the call active at the current time."></canvas>
+    <div class="u9-controls">
+      <button type="button" id="u9Play" aria-pressed="false">▶ Play</button>
+      <label for="u9Scrub" style="font:11px/1 Verdana,sans-serif;color:var(--dim)">Time</label>
+      <input type="range" id="u9Scrub" min="564" max="603" value="564" step="0.1"
+        aria-label="Scrub the United 93 timeline, 09:24 to 10:03 EDT">
+    </div>
+    <div class="u9-transcript" id="u9Transcript" aria-live="polite"></div>
+    <div class="u9-note">Times are approximate, from the 9/11 Commission Report and the
+    recordings. Quotations follow the documented transcripts and Lisa Jefferson's account;
+    wording attributed to a single recollection is graded accordingly.</div>
+  </div>
 </section>
 
 <section class="chapter" id="ch4" data-title="4 · WTC 7" data-status="draft">
@@ -1688,6 +1822,137 @@ if(indexEl){
   }
 }
 draw();
+})();
+</script>
+<script>
+/* Chapter 3 — Pentagon impact evidence: inspectable regions. */
+(function(){
+  var root=document.getElementById("pent");
+  if(!root)return;
+  var panel=document.getElementById("ptPanel");
+  var DEFAULT='<p>Select a highlighted region — or use the buttons below — to inspect what the evidence shows and what the sources say.</p>';
+  var INFO={
+    impact:{label:"Impact zone (Wedge 1)",html:"<p><b>American 77 — west facade, 09:37 EDT.</b> The 757 struck the west facade near Wedge&nbsp;1 at high subsonic speed. The Commission places the impact at 09:37; some sources give 09:37:40. One hundred eighty-four people died: 59 aboard and 125 in the building.</p><p><span class='src'>Source: 9/11 Commission Report.</span></p>"},
+    debris:{label:"Debris field",html:"<p><b>Recovered debris.</b> Investigators recovered aircraft material including a 757 wing spar and tail section, and DNA identified many victims. The debris field is the physical backbone of the plane-impact case.</p><p><span class='src'>Source: 9/11 Commission Report; NTSB accident docket.</span></p>"},
+    radar:{label:"Radar track",html:"<p><b>FAA and NORAD radar.</b> Flight 77's transponder and primary radar tracks were followed from its diversion off the transcontinental airway to ground proximity near Washington. The track is independent of any eyewitness.</p><p><span class='src'>Source: 9/11 Commission Report.</span></p>"},
+    video:{label:"Witnesses and video",html:"<p><b>Witnesses and video.</b> Multiple witnesses and video recordings document the impact and the smoke and fire from the west facade. Video quality varies; the Commission treats the witness record as corroborating the physical evidence.</p><p><span class='src'>Source: 9/11 Commission Report.</span></p>"},
+    missile:{label:"Missile theory (E5)",html:"<p><b>The claim.</b> Advocates argue no airliner was seen and that the debris and crater resemble a missile. Graded E5 — a documented claim, not an official finding. The counter-evidence: the 757 wing spar, DNA matches, the radar track, and multiple witnesses.</p><p><span class='src'>Source: advocacy arguments; graded against the Commission/NTSB record.</span></p>"},
+    reno:{label:"Renovation scaffolding",html:"<p><b>Documented renovation.</b> The Pentagon's west facade was under renovation in 2001, with scaffolding in place. Advocates sometimes cite the scaffolding as unusual; Commission and Pentagon records confirm it. It does not change the impact evidence.</p><p><span class='src'>Source: 9/11 Commission Report; Pentagon renovation records.</span></p>"}
+  };
+  var ORDER=["impact","debris","radar","video","missile","reno"];
+  function show(key){
+    var it=INFO[key];
+    if(!it){panel.innerHTML=DEFAULT;return;}
+    panel.innerHTML="<p><b>"+it.label+"</b></p>"+it.html;
+  }
+  panel.innerHTML=DEFAULT;
+  var indexEl=document.getElementById("ptIndex");
+  for(var i=0;i<ORDER.length;i++){
+    (function(key){
+      var b=document.createElement("button");
+      b.type="button";b.textContent=INFO[key].label;
+      b.setAttribute("aria-pressed","false");
+      b.addEventListener("click",function(){show(key);});
+      indexEl.appendChild(b);
+    })(ORDER[i]);
+  }
+  var hots=root.querySelectorAll(".pt-hot");
+  for(var h=0;h<hots.length;h++){
+    (function(g){
+      var key=g.getAttribute("data-key");
+      g.addEventListener("click",function(){show(key);});
+      g.addEventListener("keydown",function(ev){
+        if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();show(key);}
+      });
+    })(hots[h]);
+  }
+})();
+</script>
+<script>
+/* Chapter 3 — United 93 recorded-calls timeline. */
+(function(){
+  var root=document.getElementById("u93");
+  if(!root)return;
+  var cv=document.getElementById("u9Canvas");
+  var ctx=cv&&cv.getContext?cv.getContext("2d"):null;
+  var timeEl=document.getElementById("u9Time");
+  var playBtn=document.getElementById("u9Play");
+  var scrub=document.getElementById("u9Scrub");
+  var trEl=document.getElementById("u9Transcript");
+  var T0=9*60+24, T1=10*60+3;
+  var EVENTS=[
+    {t:9*60+24,label:"First call",grade:"E1",src:"9/11 Commission Report",
+     html:"<p><b>09:24 — first recorded call.</b> A passenger reaches a flight attendant, then a ground contact. The calls that follow are the passengers' own voices — the primary source for this chapter.</p>"},
+    {t:9*60+30,label:"Passengers learn",grade:"E1",src:"9/11 Commission Report",
+     html:"<p><b>09:30 — the passengers learn of the other strikes.</b> Calls spread the news that the World Trade Center towers have been hit. Passengers begin comparing notes and planning.</p>"},
+    {t:9*60+36,label:"Revolt at cockpit",grade:"E2",src:"9/11 Commission Report",
+     html:"<p><b>09:36 — the revolt.</b> Passengers force their way into the cockpit. The cockpit voice recorder captures the struggle. This is the documented core of the passenger-revolt account.</p>"},
+    {t:9*60+42,label:"Lisa Jefferson call",grade:"E2",src:"Lisa Jefferson's account; Commission Report",
+     html:"<p><b>09:42 — Lisa Jefferson's call.</b> A passenger reaches Lisa Jefferson, a FAA controller, who stays on the line. Her account is a primary source; some wording attributed to it rests on a single recollection and is graded accordingly.</p>"},
+    {t:9*60+50,label:"Final calls",grade:"E2",src:"9/11 Commission Report",
+     html:"<p><b>09:50 — final calls.</b> Further calls are made as the aircraft turns toward Pennsylvania. The recordings are the closest thing to a first-person account of the morning.</p>"},
+    {t:10*60+3,label:"Crash near Shanksville",grade:"E1",src:"9/11 Commission Report",
+     html:"<p><b>10:03 — crash near Shanksville, Pennsylvania.</b> United 93 crashes in a field, killing all 33 aboard and 40 on the ground. The crash site and recovered debris are the physical record.</p>"}
+  ];
+  function fmt(t){var m=Math.floor(t/60),s=Math.floor(t-m*60);return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
+  function active(t){var a=null;for(var i=0;i<EVENTS.length;i++){if(EVENTS[i].t<=t)a=EVENTS[i];}return a;}
+  function draw(t){
+    if(!ctx)return;
+    var w=cv.width,h=cv.height;
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle="#141c30";ctx.fillRect(0,0,w,h);
+    var y=h-40;
+    ctx.strokeStyle="#2a3350";ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(40,y);ctx.lineTo(w-40,y);ctx.stroke();
+    for(var i=0;i<EVENTS.length;i++){
+      var e=EVENTS[i];
+      var x=40+(w-80)*((e.t-T0)/(T1-T0));
+      var on=e.t<=t;
+      ctx.fillStyle=on?"#e06a2f":"#5b8dd9";
+      ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle=on?"#e8e6df":"#9aa3b5";
+      ctx.font="11px Verdana,sans-serif";
+      ctx.textAlign="center";
+      ctx.fillText(fmt(e.t),x,y-14);
+      ctx.fillText(e.label,x,y+22);
+    }
+    var px=40+(w-80)*((t-T0)/(T1-T0));
+    ctx.strokeStyle="#d9a441";ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(px,20);ctx.lineTo(px,h-20);ctx.stroke();
+  }
+  function render(t){
+    if(timeEl)timeEl.textContent=fmt(t);
+    var a=active(t);
+    if(trEl){
+      if(a){trEl.innerHTML="<p><b>"+fmt(a.t)+" — "+a.label+"</b> <span class='badge "+("g"+a.grade.slice(1))+"'>"+a.grade+"</span></p>"+a.html;}
+      else{trEl.innerHTML="<p>Before the first recorded call. Press play or drag the scrubber.</p>";}
+    }
+    draw(t);
+  }
+  var playing=false,raf=null,last=0;
+  function step(ts){
+    if(!playing)return;
+    if(!last)last=ts;
+    var dt=(ts-last)/1000;last=ts;
+    var t=parseFloat(scrub.value)+dt*2;
+    if(t>T1){t=T1;playing=false;if(playBtn){playBtn.textContent="▶ Play";playBtn.setAttribute("aria-pressed","false");}}
+    scrub.value=t;
+    render(t);
+    if(playing)raf=requestAnimationFrame(step);
+  }
+  if(playBtn){
+    playBtn.addEventListener("click",function(){
+      playing=!playing;last=0;
+      playBtn.textContent=playing?"❚❚ Pause":"▶ Play";
+      playBtn.setAttribute("aria-pressed",playing?"true":"false");
+      if(playing){if(parseFloat(scrub.value)>=T1)scrub.value=T0;raf=requestAnimationFrame(step);}
+      else if(raf)cancelAnimationFrame(raf);
+    });
+  }
+  if(scrub){
+    scrub.addEventListener("input",function(){render(parseFloat(scrub.value));});
+  }
+  render(T0);
 })();
 </script>
 </body>

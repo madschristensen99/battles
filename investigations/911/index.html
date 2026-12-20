@@ -212,6 +212,30 @@ details.legend .body p{margin:6px 0}
   font:12px/1.6 Verdana,sans-serif;color:var(--dim);min-height:60px}
 .u93 .u9-transcript b{color:var(--ink)}
 .u93 .u9-note{padding:0 14px 10px;font:10px/1.5 Verdana,sans-serif;color:var(--e6)}
+/* Evidence matrix */
+.matrix{border:1px solid var(--line);background:var(--panel);margin:18px 0}
+.matrix .mx-head{display:flex;justify-content:space-between;align-items:baseline;
+  gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.matrix .mx-head h3{font:13px/1.3 Verdana,sans-serif;margin:0;color:var(--ink)}
+.matrix .mx-hint{font:10px/1.3 Verdana,sans-serif;color:var(--e6)}
+.matrix .mx-filters{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;
+  border-bottom:1px solid var(--line)}
+.matrix .mx-filters button{font:11px/1 Verdana,sans-serif;background:none;
+  border:1px solid var(--line);color:var(--dim);padding:5px 9px;cursor:pointer}
+.matrix .mx-filters button:hover{color:var(--ink);border-color:var(--accent)}
+.matrix .mx-filters button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent);
+  background:var(--panel2)}
+.matrix .mx-count{padding:8px 14px;font:11px/1.5 Verdana,sans-serif;color:var(--dim)}
+.matrix .mx-scroll{overflow-x:auto}
+.matrix table{width:100%;border-collapse:collapse;font:12px/1.55 Verdana,sans-serif}
+.matrix th{font:10px/1 Verdana,sans-serif;text-transform:uppercase;letter-spacing:1px;
+  color:var(--dim);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.matrix td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;
+  color:var(--ink)}
+.matrix td .src{display:block;font:10px/1.5 Verdana,sans-serif;color:var(--dim);margin-top:3px}
+.matrix td.ch{white-space:nowrap;color:var(--dim)}
+.matrix tbody tr:hover td{background:var(--panel2)}
+.matrix .mx-note{padding:10px 14px;font:10px/1.5 Verdana,sans-serif;color:var(--e6)}
 footer.site{border-top:1px solid var(--line);padding:14px 18px;
   font:11px/1.6 Verdana,sans-serif;color:var(--dim)}
 @media (max-width:760px){
@@ -778,6 +802,42 @@ footer.site{border-top:1px solid var(--line);padding:14px 18px;
   <p>The timeline is deliberately honest about its own limits: it shows what is documented
   and when, and it grades every node. Threads that look empty at full zoom are not empty —
   they are simply outside the current view. Zoom in.</p>
+</section>
+
+<section class="chapter" id="chem" data-title="Evidence Matrix" data-status="draft">
+  <div class="kicker">Cross-thread reference</div>
+  <h2>The evidence matrix</h2>
+  <p>Every graded claim in this documentary, on one filterable table — the
+  &ldquo;show your work&rdquo; view. Filter by evidence grade or by chapter; each row
+  carries its grade and its source. If a claim appears here, it appears in the
+  chapters at the same grade. Nothing enters this table without a grade.</p>
+  <div class="matrix" id="matrixRoot">
+    <div class="mx-head">
+      <h3>Claim &times; grade &times; source — filterable</h3>
+      <span class="mx-hint">Filter by grade or chapter · counts update live</span>
+    </div>
+    <div class="mx-filters" id="mxGrade" role="group"
+      aria-label="Filter by evidence grade"></div>
+    <div class="mx-filters" id="mxThread" role="group"
+      aria-label="Filter by chapter"></div>
+    <div class="mx-count" id="mxCount" aria-live="polite"></div>
+    <div class="mx-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Grade</th>
+            <th scope="col">Claim</th>
+            <th scope="col">Source</th>
+            <th scope="col">Chapter</th>
+          </tr>
+        </thead>
+        <tbody id="mxBody"></tbody>
+      </table>
+    </div>
+    <div class="mx-note">Grades follow the E1&ndash;E6 scale in the legend at the top of
+    every chapter. An E4 row is a documented claim, not a finding; an E6 row is an open
+    question, not a failure to research. The matrix is a reference, not a verdict.</div>
+  </div>
 </section>
 
 <section class="chapter" id="chep" data-title="Epilogue · The Names" data-status="planned">
@@ -1953,6 +2013,107 @@ draw();
     scrub.addEventListener("input",function(){render(parseFloat(scrub.value));});
   }
   render(T0);
+})();
+</script>
+<script>
+/* Evidence matrix — cross-thread claim/grade/source table.
+   Every row mirrors a graded claim that appears in the chapters. */
+(function(){
+  "use strict";
+  var MATRIX=[
+    {g:"E1",t:"1 · The Morning",c:"Four airliners were hijacked over the eastern United States: AA11, UA175, AA77, UA93.",s:"9/11 Commission Report; FAA records"},
+    {g:"E1",t:"1 · The Morning",c:"2,977 victims died (plus the 19 hijackers): ~2,750 at the WTC, 184 at the Pentagon, 40 aboard UA93.",s:"9/11 Commission Report casualty counts"},
+    {g:"E1",t:"1 · The Morning",c:"Zacarias Moussaoui was arrested in the US on 8 August 2001, five weeks before the attacks; he was expected but did not board.",s:"9/11 Commission Report"},
+    {g:"E1",t:"2 · The Towers",c:"AA11 struck the North Tower at 08:46 between floors 93–99; UA175 struck the South Tower at 09:03 between floors 77–85.",s:"NIST NCSTAR 1; radar; ground video"},
+    {g:"E1",t:"2 · The Towers",c:"Each tower was a steel frame with perimeter and core columns and trussed floors.",s:"NIST NCSTAR 1"},
+    {g:"E1",t:"2 · The Towers",c:"Steel loses roughly half its strength near 550–600 °C; melting requires ~1,425–1,510 °C.",s:"NIST NCSTAR 1; materials science"},
+    {g:"E1",t:"3 · Pentagon & Field",c:"UA93 crashed near Shanksville, PA at 10:03 after passengers stormed the cockpit; supported by flight-path data and air-ground recordings.",s:"FAA/NORAD transcripts; UA93 recordings"},
+    {g:"E1",t:"5 · The Corkboard",c:"Cantor Fitzgerald lost 658 employees on floors 93–98 of the North Tower — the largest single-company death toll of the day.",s:"9/11 Commission Report"},
+    {g:"E1",t:"5 · The Corkboard",c:"Larry Silverstein's firm signed a 99-year lease on the WTC complex in July 2001, roughly seven weeks before the attacks.",s:"Port Authority records"},
+    {g:"E1",t:"5 · The Corkboard",c:"Securacom/Stratesec held security and communications contracts at airports and, per accounts, at the WTC.",s:"Contract records"},
+    {g:"E1",t:"5 · The Corkboard",c:"Five Urban Moving Systems workers were seen near the WTC area on the morning of 9/11; the celebration video is primary footage.",s:"Witnesses; footage"},
+    {g:"E1",t:"5 · The Corkboard",c:"Jeffrey Epstein's WTC-area ties are documented in biography and court records — presence, not knowledge.",s:"Court records; biography"},
+    {g:"E2",t:"2 · The Towers",c:"Towers 1 and 2 collapsed in progressive collapse after impact and fire weakened the structure.",s:"NIST NCSTAR 1"},
+    {g:"E2",t:"2 · The Towers",c:"NIST: uncontrolled office fires weakened the steel frame; the frame failed at the impact-weakened floors.",s:"NIST NCSTAR 1"},
+    {g:"E2",t:"3 · Pentagon & Field",c:"An American Airlines Boeing 777 struck the Pentagon's west facade at 09:37; the Commission's reconstruction is the official finding.",s:"9/11 Commission Report; NIST NCSTAR 1"},
+    {g:"E2",t:"4 · WTC 7",c:"WTC 7 — never struck by a plane — collapsed at 17:20–17:21 after fire-induced failure of critical columns.",s:"NIST NCSTAR 1-7"},
+    {g:"E2",t:"5 · The Corkboard",c:"Smedley Butler testified (1933–34) that powerful businessmen — associates linked to Prescott Bush — wanted him as a “dictator” under FDR; the extent is disputed.",s:"Butler testimony; Macmillan committee"},
+    {g:"E3",t:"2 · The Towers",c:"Molten and mixed metal was found in the debris and on a recovered water main — an observation whose interpretation (what melted, and how hot) remains argued.",s:"NIST NCSTAR 1"},
+    {g:"E3",t:"5 · The Corkboard",c:"Silverstein's “pull it” account: the phrase is documented in his own telling; whether it signalled pre-knowledge of the WTC 7 collapse is disputed.",s:"Silverstein interviews; FDNY accounts"},
+    {g:"E3",t:"5 · The Corkboard",c:"The claim that Securacom provided WTC security cameras and the tapes were never found is a documented anomaly; no primary document proves deliberate removal.",s:"Advocacy accounts; contract records"},
+    {g:"E3",t:"5 · The Corkboard",c:"Hani Hanjour's training record versus the AA77 maneuver question: an anomaly presented, not resolved — the Commission/NIST counter is noted beside it.",s:"FAA training records; 9/11 Commission Report"},
+    {g:"E4",t:"5 · The Corkboard",c:"Profit-motive claim: insurance payouts and the rebuild made destruction profitable. The payout figures are real; the motive is inferred.",s:"Advocacy claim; insurance records"},
+    {g:"E4",t:"5 · The Corkboard",c:"“Epstein knew”: the 2024 court-record flight logs are primary documents, but their interpretation is contested — documented presence, disputed meaning.",s:"Court records; contested interpretation"},
+    {g:"E4",t:"5 · The Corkboard",c:"The “dancing Israelis” foreknowledge claim: the Mossad investigation is reported/leaked rather than a public primary document, and reportedly cleared direct involvement.",s:"Secondhand Mossad accounts"},
+    {g:"E4",t:"5 · The Corkboard",c:"“Hanjour couldn't fly it”: Pilots for 9/11 Truth argue the training record is inconsistent with the 777's precise impact; the official counter is 777 automation and a determined hijacker.",s:"Pilots for 9/11 Truth (advocacy); 9/11 Commission Report"},
+    {g:"E4",t:"4 · WTC 7",c:"“Free-fall impossible without demolition”: advocates read WTC 7's ~2.25-second near-free-fall as evidence of controlled demolition; NIST's fire-induced failure account is the official alternative.",s:"Advocacy claim; NIST NCSTAR 1-7"},
+    {g:"E4",t:"5 · The Corkboard",c:"Remote-hijacking claim: no primary document places control of any aircraft elsewhere; the claim is documented as a claim, not a finding.",s:"Advocacy claim; absence of primary evidence"},
+    {g:"E5",t:"2 · The Towers",c:"“The towers melted like candles” is not supported: no primary evidence shows the steel reached melting point.",s:"NIST NCSTAR 1; materials science"},
+    {g:"E5",t:"3 · Pentagon & Field",c:"The “missile” theory for the Pentagon: counter-evidence includes the 757 wing spar, DNA matches, the radar track, and multiple witnesses.",s:"9/11 Commission Report; NIST NCSTAR 1"},
+    {g:"E6",t:"1 · The Morning",c:"What Moussaoui knew, and why he was left behind, remains genuinely open.",s:"9/11 Commission Report; open question"},
+    {g:"E6",t:"2 · The Towers",c:"The precise sequence of collapse initiation — the “push vs pull” debate and the short free-fall intervals — is still argued among engineers.",s:"NIST NCSTAR 1; engineering debate"},
+    {g:"E6",t:"3 · Pentagon & Field",c:"The precise impact timing (09:37 vs 09:37:40), the facade's failure reconstruction, and some debris interpretations remain argued.",s:"9/11 Commission Report; open questions"},
+    {g:"E6",t:"4 · WTC 7",c:"The precise mechanics of WTC 7's collapse remain unresolved: the disagreement is about inference from the same observations.",s:"NIST NCSTAR 1-7; open question"},
+    {g:"E6",t:"10 · Open",c:"Whether any named individual had foreknowledge beyond the circumstantial remains open; honest uncertainty is the correct output.",s:"This investigation; open question"}
+  ];
+  var GRADES=["E1","E2","E3","E4","E5","E6"];
+  var gradeFilter="ALL",threadFilter="ALL";
+  var threads=[];
+  MATRIX.forEach(function(r){if(threads.indexOf(r.t)<0)threads.push(r.t);});
+  var gEl=document.getElementById("mxGrade"),tEl=document.getElementById("mxThread"),
+      bEl=document.getElementById("mxBody"),cEl=document.getElementById("mxCount");
+  function gradeCount(g){var n=0;MATRIX.forEach(function(r){if(r.g===g)n++;});return n;}
+  function mkBtn(parent,label,pressed,fn){
+    var b=document.createElement("button");
+    b.type="button";b.textContent=label;
+    b.setAttribute("aria-pressed",pressed?"true":"false");
+    b.addEventListener("click",fn);
+    parent.appendChild(b);
+    return b;
+  }
+  function buildFilters(){
+    mkBtn(gEl,"All grades ("+MATRIX.length+")",gradeFilter==="ALL",function(){
+      gradeFilter="ALL";buildFilters();render();});
+    GRADES.forEach(function(g){
+      mkBtn(gEl,g+" ("+gradeCount(g)+")",gradeFilter===g,function(){
+        gradeFilter=g;buildFilters();render();});
+    });
+    mkBtn(tEl,"All chapters",threadFilter==="ALL",function(){
+      threadFilter="ALL";buildFilters();render();});
+    threads.forEach(function(t){
+      mkBtn(tEl,t,threadFilter===t,function(){
+        threadFilter=t;buildFilters();render();});
+    });
+  }
+  function render(){
+    while(bEl.firstChild)bEl.removeChild(bEl.firstChild);
+    var shown=0;
+    MATRIX.forEach(function(r){
+      if(gradeFilter!=="ALL"&&r.g!==gradeFilter)return;
+      if(threadFilter!=="ALL"&&r.t!==threadFilter)return;
+      shown++;
+      var tr=document.createElement("tr");
+      var tdG=document.createElement("td");
+      var badge=document.createElement("span");
+      badge.className="badge "+r.g;badge.textContent=r.g;
+      badge.setAttribute("title","Evidence grade "+r.g);
+      tdG.appendChild(badge);
+      var tdC=document.createElement("td");
+      tdC.textContent=r.c;
+      var tdS=document.createElement("td");
+      tdS.textContent=r.s;
+      var tdT=document.createElement("td");
+      tdT.className="ch";tdT.textContent=r.t;
+      tr.appendChild(tdG);tr.appendChild(tdC);tr.appendChild(tdS);tr.appendChild(tdT);
+      bEl.appendChild(tr);
+    });
+    cEl.textContent="Showing "+shown+" of "+MATRIX.length+" graded claims"+
+      (gradeFilter==="ALL"&&threadFilter==="ALL"?"":
+       " · filters: "+(gradeFilter==="ALL"?"all grades":gradeFilter)+
+       " × "+(threadFilter==="ALL"?"all chapters":threadFilter));
+  }
+  buildFilters();
+  render();
 })();
 </script>
 </body>

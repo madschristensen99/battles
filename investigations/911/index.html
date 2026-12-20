@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="9/11 — What the Evidence Supports. An evidence-graded web documentary: established facts, official findings, anomalies, allegations, and open questions, each labeled and sourced.">
+<title>9/11 — What the Evidence Supports | Battle Catalogue Investigations</title>
+<style>
+:root{
+  --bg:#0b0e14; --panel:#131826; --panel2:#1a2133; --ink:#e8e6df; --dim:#9aa3b5;
+  --line:#2a3350; --accent:#d9a441;
+  --e1:#4caf7d; --e2:#5b8dd9; --e3:#d9a441; --e4:#c97b4a; --e5:#b05555; --e6:#8a8fa3;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 Georgia,"Times New Roman",serif}
+a{color:var(--accent)}
+header.site{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;
+  gap:14px;align-items:baseline;flex-wrap:wrap}
+header.site .back{font:13px/1 Verdana,sans-serif;text-decoration:none;color:var(--dim)}
+header.site .back:hover{color:var(--ink)}
+header.site h1{font-size:19px;margin:0;letter-spacing:.4px}
+header.site .sub{font:12px/1.3 Verdana,sans-serif;color:var(--dim)}
+.layout{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 60px)}
+nav.rail{border-right:1px solid var(--line);padding:14px 10px;background:var(--panel)}
+nav.rail h2{font:11px/1 Verdana,sans-serif;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--dim);margin:4px 8px 10px}
+nav.rail button{display:block;width:100%;text-align:left;background:none;border:0;
+  border-left:3px solid transparent;color:var(--dim);padding:7px 10px;margin:2px 0;
+  font:13px/1.35 Verdana,sans-serif;cursor:pointer}
+nav.rail button:hover{color:var(--ink)}
+nav.rail button[aria-current="true"]{color:var(--ink);border-left-color:var(--accent);
+  background:var(--panel2)}
+nav.rail button .st{display:block;font-size:10px;color:var(--e6);margin-top:2px}
+main{padding:26px 30px 60px;max-width:860px}
+section.chapter{display:none}
+section.chapter.on{display:block}
+section.chapter h2{font-size:26px;margin:0 0 4px}
+section.chapter .kicker{font:11px/1 Verdana,sans-serif;text-transform:uppercase;
+  letter-spacing:2px;color:var(--accent);margin-bottom:14px}
+section.chapter p{max-width:66ch}
+.note{border:1px solid var(--line);background:var(--panel);padding:12px 14px;
+  font:13px/1.5 Verdana,sans-serif;color:var(--dim);margin:18px 0}
+.badge{display:inline-block;font:700 11px/1 Verdana,sans-serif;padding:3px 7px;
+  border-radius:3px;color:#0b0e14;vertical-align:middle;cursor:help}
+.badge.E1{background:var(--e1)}.badge.E2{background:var(--e2)}
+.badge.E3{background:var(--e3)}.badge.E4{background:var(--e4)}
+.badge.E5{background:var(--e5);color:#fff}.badge.E6{background:var(--e6)}
+.claim{border:1px solid var(--line);border-left-width:4px;background:var(--panel);
+  padding:12px 14px;margin:12px 0}
+.claim.g1{border-left-color:var(--e1)}.claim.g2{border-left-color:var(--e2)}
+.claim.g3{border-left-color:var(--e3)}.claim.g4{border-left-color:var(--e4)}
+.claim.g5{border-left-color:var(--e5)}.claim.g6{border-left-color:var(--e6)}
+.claim .src{display:block;font:11px/1.5 Verdana,sans-serif;color:var(--dim);margin-top:6px}
+details.legend{border:1px solid var(--line);background:var(--panel);margin:0 0 22px}
+details.legend summary{cursor:pointer;padding:10px 14px;font:12px/1 Verdana,sans-serif;
+  color:var(--ink)}
+details.legend .body{padding:0 14px 12px;font:13px/1.6 Verdana,sans-serif;color:var(--dim)}
+details.legend .body p{margin:6px 0}
+footer.site{border-top:1px solid var(--line);padding:14px 18px;
+  font:11px/1.6 Verdana,sans-serif;color:var(--dim)}
+@media (max-width:760px){
+  .layout{grid-template-columns:1fr}
+  nav.rail{border-right:0;border-bottom:1px solid var(--line)}
+  main{padding:18px 16px 50px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="back" href="../../index.html">&larr; Battle Catalogue</a>
+  <h1>9/11 — What the Evidence Supports</h1>
+  <span class="sub">An evidence-graded investigation. Every claim carries a grade and a source.</span>
+</header>
+
+<div class="layout">
+<nav class="rail" aria-label="Chapters">
+  <h2>Chapters</h2>
+  <div id="rail"></div>
+</nav>
+
+<main id="main">
+
+<details class="legend">
+  <summary>How to read the evidence grades (E1–E6)</summary>
+  <div class="body">
+    <p><span class="badge E1">E1</span> Established fact — multiple independent primary sources; no serious dispute.</p>
+    <p><span class="badge E2">E2</span> Official finding — stated by an official body (9/11 Commission, NIST, FAA, NORAD); internal disputes noted.</p>
+    <p><span class="badge E3">E3</span> Strong circumstantial / anomalous — a well-documented observation the official account does not fully explain; no primary document proves an alternative.</p>
+    <p><span class="badge E4">E4</span> Allegation / claim — asserted by advocates or journalists; documented as a claim, not a fact.</p>
+    <p><span class="badge E5">E5</span> Debunked or unsupported — tested and found wanting, or rests on a misreading.</p>
+    <p><span class="badge E6">E6</span> Genuinely unresolved — an open question; honest uncertainty is the correct output.</p>
+    <p>Rule: named-person collusion, remote hijacking, and criminal involvement are never presented as E1/E2 unless primary evidence supports it.</p>
+  </div>
+</details>
+
+<section class="chapter" id="ch0" data-title="0 · Cold Open" data-status="draft">
+  <div class="kicker">Chapter 0</div>
+  <h2>What the evidence supports</h2>
+  <p>On the morning of 11 September 2001, four airliners were hijacked over the eastern
+  United States. Within eighty minutes, the World Trade Center's towers had fallen, the
+  Pentagon was burning, and a field in Pennsylvania was empty.</p>
+  <p>This is not a story about who to trust. It is a story about what can be shown.
+  Every claim in this documentary carries a grade — from <span class="badge E1">E1</span>
+  established fact to <span class="badge E6">E6</span> genuinely unresolved — and a source
+  you can open. Where the evidence is thin, we say so. Where it is strong, we say that too.</p>
+  <div class="note">Production status: this scaffold establishes the chapter structure and
+  the evidence-grading contract. Chapters fill in over subsequent cycles; the corkboard
+  network and zoomable timeline are the next builds.</div>
+</section>
+
+<section class="chapter" id="ch1" data-title="1 · The Morning" data-status="draft">
+  <div class="kicker">Chapter 1</div>
+  <h2>The morning — the established baseline</h2>
+  <p>Before any dispute, the skeleton. These are the facts on which nearly every account
+  agrees, drawn from primary records: FAA transcripts, NORAD radar, cockpit voice recordings,
+  and the 9/11 Commission Report.</p>
+
+  <div class="claim g1"><span class="badge E1">E1</span> Four airliners were hijacked:
+    American 11 (Boeing 767, Boston–Los Angeles), United 175 (767, Boston–Los Angeles),
+    United 93 (Boeing 757, Newark–San Francisco), American 77 (Boeing 777, Dulles–Los Angeles).
+    <span class="src">Source: 9/11 Commission Report; FAA records.</span></div>
+
+  <div class="claim g1"><span class="badge E1">E1</span> Impacts: World Trade Center Tower 1 at
+    08:46 EDT, Tower 2 at 09:03, the Pentagon at 09:37, and a field near Shanksville,
+    Pennsylvania at 10:03 — United 93, after passengers stormed the cockpit; supported by
+    flight-path data and air-ground phone recordings.
+    <span class="src">Source: NIST NCSTAR 1; FAA/NORAD transcripts; UA93 cockpit and phone recordings.</span></div>
+
+  <div class="claim g2"><span class="badge E2">E2</span> Towers 1 and 2 collapsed in progressive
+    collapse; WTC 7 — never struck by a plane — collapsed at 17:20–17:21 after fire-induced
+    failure of critical columns (NIST NCSTAR 1-7). This finding is official, and it is disputed
+    by some advocates; the dispute is graded in Chapter 4.
+    <span class="src">Source: NIST NCSTAR 1 and NCSTAR 1-7.</span></div>
+
+  <div class="claim g1"><span class="badge E1">E1</span> 2,977 victims died (plus the 19 hijackers):
+    roughly 2,750 at the World Trade Center, 184 at the Pentagon, 40 aboard United 93.
+    <span class="src">Source: 9/11 Commission Report casualty counts.</span></div>
+
+  <div class="claim g1"><span class="badge E1">E1</span> A twentieth hijacker was expected but did
+    not board: Zacarias Moussaoui was arrested in the United States on 8 August 2001, five weeks
+    before the attacks. His presence is documented; what he knew, and why he was left behind,
+    remains open.
+    <span class="src">Source: 9/11 Commission Report; the fact is E1, the interpretation is
+    <span class="badge E6">E6</span>.</span></div>
+
+  <div class="note">Next build: an animated flight-path map of the four aircraft over a stylized
+  north-east US map, time-scrubbed, each plane clickable to its cockpit-transcript excerpt.</div>
+</section>
+
+<section class="chapter" id="ch2" data-title="2 · The Towers" data-status="planned">
+  <div class="kicker">Chapter 2</div>
+  <h2>The towers</h2>
+  <p>Planned: an SVG cross-section of the WTC — core columns, perimeter columns, floors, impact
+  zones, fire spread — with NIST findings overlaid, and the "steel melts?" question answered with
+  the strength-loss curve: jet fuel burns near 1,000&nbsp;°C; steel loses most of its strength
+  well below its melting point. Weakening, not melting, is enough.</p>
+</section>
+
+<section class="chapter" id="ch3" data-title="3 · Pentagon &amp; Field" data-status="planned">
+  <div class="kicker">Chapter 3</div>
+  <h2>The Pentagon and the field</h2>
+  <p>Planned: a two-scene chapter. UA77's impact geometry (debris, radar, and video support the
+  plane impact — the "missile" theory grades <span class="badge E5">E5</span>); and United 93's
+  passenger revolt, told through phone recordings as primary-source overlays with transcript captions.</p>
+</section>
+
+<section class="chapter" id="ch4" data-title="4 · WTC 7" data-status="planned">
+  <div class="kicker">Chapter 4</div>
+  <h2>Building 7</h2>
+  <p>Planned: the hardest chapter. A free-fall animation with a frame-by-frame scrubber — WTC 7
+  fell near free-fall for about 2.25 seconds (<span class="badge E2">E2</span>, NIST) — with the
+  NIST fire-induced collapse view and the demolition inference shown side by side, both labeled
+  with their grades.</p>
+</section>
+
+<section class="chapter" id="ch5" data-title="5 · The Corkboard" data-status="planned">
+  <div class="kicker">Chapter 5</div>
+  <h2>The corkboard</h2>
+  <p>Planned centerpiece: a conspiracy-corkboard network. Faces and organization cards pinned to
+  a board, yarn strands connecting them, each strand carrying an evidence label. Click a card for
+  a graded profile; click a strand to see why the connection is alleged, documented, disputed, or
+  unsupported. Strands color-coded by grade, with a legend.</p>
+</section>
+
+<section class="chapter" id="ch6" data-title="6 · The Money" data-status="planned">
+  <div class="kicker">Chapter 6</div>
+  <h2>The money</h2>
+  <p>Planned: the Silverstein lease and insurance timeline (99-year lease signed July 2001,
+  roughly seven weeks before the attacks — <span class="badge E1">E1</span>; the "pull it"
+  account — <span class="badge E3">E3</span>, documented phrase, disputed meaning; profit-motive
+  claims — <span class="badge E4">E4</span>), and the Cantor Fitzgerald loss: 658 employees,
+  the largest single-company death toll.</p>
+</section>
+
+<section class="chapter" id="ch7" data-title="7 · The Deep Lineage" data-status="planned">
+  <div class="kicker">Chapter 7</div>
+  <h2>How far back does this go?</h2>
+  <p>Planned: Rockefeller-era port development and the WTC's history; Prescott Bush and the
+  1933–34 Business Plot (Smedley Butler's testimony — <span class="badge E2">E2</span>, extent
+  disputed); Securacom/Stratesec contracts and the missing-camera-tapes claim
+  (<span class="badge E3">E3</span> anomaly, <span class="badge E4">E4</span> allegation).
+  A "how far back does this go?" exploration, graded at every step.</p>
+</section>
+
+<section class="chapter" id="ch8" data-title="8 · The Witnesses" data-status="planned">
+  <div class="kicker">Chapter 8</div>
+  <h2>The witnesses</h2>
+  <p>Planned: Urban Moving Systems and the "dancing Israelis" video (the video is
+  <span class="badge E1">E1</span>; the Mossad investigation is secondhand and labeled as such;
+  foreknowledge claims grade <span class="badge E4">E4</span>); and the Jeffrey Epstein
+  connection claims — documented presence in court records, disputed meaning.</p>
+</section>
+
+<section class="chapter" id="ch9" data-title="9 · The Arguments" data-status="planned">
+  <div class="kicker">Chapter 9</div>
+  <h2>The arguments, without straw men</h2>
+  <p>Planned: the Pilots for 9/11 Truth case, argument by argument — each in its strongest
+  version, with the official response and a grade. Including Hani Hanjour's flight record and
+  the AA77 maneuver question (<span class="badge E4">E4</span> claim, <span class="badge E3">E3</span>
+  anomaly, <span class="badge E2">E2</span> counter — presented, not resolved).</p>
+</section>
+
+<section class="chapter" id="ch10" data-title="10 · What Remains Open" data-status="planned">
+  <div class="kicker">Chapter 10</div>
+  <h2>What remains open</h2>
+  <p>Planned: the <span class="badge E6">E6</span> list — why cockpit and transponder anomalies
+  were not acted on; intelligence failure versus ignored warning; WTC 7's precise mechanics; the
+  twentieth hijacker; whether any named individual had foreknowledge beyond the circumstantial.
+  The documentary ends on genuine uncertainty, not on resolution.</p>
+</section>
+
+<section class="chapter" id="chep" data-title="Epilogue · The Names" data-status="planned">
+  <div class="kicker">Epilogue</div>
+  <h2>The names</h2>
+  <p>Planned: the 2,977 names scroll, credits, and the full source list — primary documents
+  first, then reputable secondary sources, then advocacy sources, each labeled.</p>
+</section>
+
+</main>
+</div>
+
+<footer class="site">
+  <small>Keyboard: ← / → or ↑ / ↓ change chapter; Home / End jump to first / last.
+  Chapters are buttons in the left rail. Reduced-motion preference is respected.
+  Evidence grades E1–E6 are defined in the legend at the top of every chapter.</small><br>
+  Sources: 9/11 Commission Report (2004); NIST NCSTAR 1 and NCSTAR 1-7; FAA/NORAD records.
+  Advocacy sources labeled where used. This page is an investigation, not a verdict.
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var chapters = Array.prototype.slice.call(document.querySelectorAll("section.chapter"));
+  var rail = document.getElementById("rail");
+
+  // Build the chapter rail from the sections themselves.
+  chapters.forEach(function(sec, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("data-i", String(i));
+    var label = sec.getAttribute("data-title") || ("Chapter " + i);
+    var status = sec.getAttribute("data-status") || "planned";
+    b.innerHTML = label + '<span class="st">' + (status === "draft" ? "in production" : "planned") + "</span>";
+    b.addEventListener("click", function(){ show(i); });
+    rail.appendChild(b);
+  });
+
+  function show(i){
+    if (i < 0) i = 0;
+    if (i > chapters.length - 1) i = chapters.length - 1;
+    chapters.forEach(function(sec, j){
+      sec.classList.toggle("on", j === i);
+    });
+    Array.prototype.forEach.call(rail.children, function(b, j){
+      b.setAttribute("aria-current", j === i ? "true" : "false");
+    });
+    if (history.replaceState) history.replaceState(null, "", "#ch" + i);
+    var h = chapters[i].querySelector("h2");
+    if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
+  }
+
+  document.addEventListener("keydown", function(e){
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    var cur = 0;
+    for (var k = 0; k < chapters.length; k++) {
+      if (chapters[k].classList.contains("on")) { cur = k; break; }
+    }
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { show(cur + 1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { show(cur - 1); e.preventDefault(); }
+    else if (e.key === "Home") { show(0); e.preventDefault(); }
+    else if (e.key === "End") { show(chapters.length - 1); e.preventDefault(); }
+  });
+
+  // Deep-link support: #chN opens that chapter.
+  var m = (location.hash || "").match(/^#ch(\d+)$/);
+  show(m ? parseInt(m[1], 10) : 0);
+})();
+</script>
+</body>
+</html>

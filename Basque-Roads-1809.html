@@ -21,7 +21,7 @@ const clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),mix=(a,b,u)=>a+(b-a)*u;
 const F=(a,b)=>clamp((t-a)/(b-a));
 // French line: 15 ships on a north-south arc, anchored in the Basque Roads.
 const line=[];for(let i=0;i<15;i++){const s=i/14;line.push([6.2-.3*Math.sin(Math.PI*s),3.6-7.2*s]);}
-const FS=[[6.2,.2,'Redoutable','The 80-gun Redoutable, Vice-Admiral Latouche-Tréville’s flagship — the largest ship in the French line. She cut her cable and fled with the rest.'],
+const FS=[[6.2,.2,'Redoutable','The 74-gun Redoutable, Vice-Admiral Latouche-Tréville’s flagship — the largest ship in the French line. She cut her cable and fled with the rest.'],
 [6.1,-1.4,'French ship of the line','One of the ships of the line anchored in the French centre — abandoned in the shoals during the flight and later recaptured or burnt.']];
 // Fire-ships: sent adrift against the anchored fleet.
 const EXP=[[2.6,-2.2,'Fire-ship No. 1','A fire-ship sent in at high water. In the first attack the tide carried her wide of the line; in the second she reached it.'],

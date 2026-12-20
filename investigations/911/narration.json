@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "generated": "2026-12-20",
+  "contract": {
+    "purpose": "Narration-ready scripts for the 9/11 web documentary. Each paragraph carries an evidence grade (E1-E6) and a source so captions, future voiceover, and the text layer stay synchronized and honest.",
+    "grades": {
+      "E1": "Established fact — primary records, multiple independent lines",
+      "E2": "Official finding — commission/NIST/NTSB conclusions",
+      "E3": "Documented inconsistency or disputed detail",
+      "E4": "Conspiracy claim — documented as a claim, not a finding",
+      "E5": "Advocacy interpretation graded against the record",
+      "E6": "Genuinely unresolved question"
+    },
+    "usage": "Captions render one paragraph at a time with its grade badge. Voiceover (future) reads `text` verbatim. Do not strip grade badges from captions."
+  },
+  "chapters": [
+    {
+      "id": "ch0",
+      "title": "0 · Cold Open",
+      "status": "draft",
+      "narration": [
+        {
+          "text": "On the morning of September eleventh, two thousand one, four airliners were hijacked over the eastern United States. Within eighty minutes, the towers of the World Trade Center had fallen, the Pentagon was burning, and a field in Pennsylvania was empty.",
+          "grade": "E1",
+          "source": "9/11 Commission Report; FAA records."
+        },
+        {
+          "text": "This is not a story about who to trust. It is a story about what can be shown. Every claim carries a grade — from established fact to genuinely unresolved — and a source you can open. Where the evidence is thin, we say so. Where it is strong, we say that too.",
+          "grade": "E1",
+          "source": "Documentary method statement."
+        }
+      ]
+    },
+    {
+      "id": "ch1",
+      "title": "1 · The Morning",
+      "status": "draft",
+      "narration": [
+        {
+          "text": "Before any dispute, the skeleton. Four airliners were hijacked: American 11 and United 175 out of Boston, United 93 out of Newark, American 77 out of Dulles. These facts come from primary records — FAA transcripts, NORAD radar, cockpit voice recordings, and the Commission Report.",
+          "grade": "E1",
+          "source": "9/11 Commission Report; FAA records."
+        },
+        {
+          "text": "The impacts: Tower One at eight forty-six, Tower Two at nine oh-three, the Pentagon at nine thirty-seven, and a field near Shanksville, Pennsylvania at ten oh-three — United 93, after passengers stormed the cockpit. That last fact is supported by flight-path data and the passengers' own recorded phone calls.",
+          "grade": "E1",
+          "source": "NIST NCSTAR 1; FAA/NORAD transcripts; UA93 recordings."
+        },
+        {
+          "text": "This baseline is not a party position. Nearly every account of that morning — official and advocacy alike — agrees on it. The disputes begin only after this point.",
+          "grade": "E2",
+          "source": "9/11 Commission Report; cross-checked against advocacy timelines."
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "title": "2 · The Towers",
+      "status": "draft",
+      "narration": [
+        {
+          "text": "The towers were steel, and steel is the hinge of every argument about September eleventh. Each tower was a tube-within-tube frame: a dense ring of perimeter columns, a central core carrying the stairs and lifts, and lightweight trussed floors tying the two together.",
+          "grade": "E1",
+          "source": "NIST NCSTAR 1-3."
+        },
+        {
+          "text": "American 11 struck the North Tower between floors ninety-three and ninety-nine. United 175 struck the South Tower between floors seventy-seven and eighty-five. Both impact zones severed or damaged columns and stripped fireproofing. NIST's finding: uncontrolled office fires, burning for hours against unprotected steel, weakened the frame until the collapse progressed downward.",
+          "grade": "E2",
+          "source": "NIST NCSTAR 1; 9/11 Commission Report."
+        },
+        {
+          "text": "Steel does not have to melt to fail. Jet fuel burns near one thousand degrees Celsius; structural steel loses roughly half its strength near five-fifty to six hundred. Weakening, not melting, is enough. The claim that the towers 'melted like candles' is not supported by primary evidence — what is documented is molten and mixed metal in the debris, whose interpretation remains debated.",
+          "grade": "E5",
+          "source": "NIST NCSTAR 1-3, 1-9; water-main analysis; advocacy claims graded as claims."
+        }
+      ]
+    },
+    {
+      "id": "ch3",
+      "title": "3 · Pentagon & Field",
+      "status": "draft",
+      "narration": [
+        {
+          "text": "Two scenes, one method. At the Pentagon, American 77 struck the west facade at nine thirty-seven. One hundred eighty-four people died: fifty-nine aboard, one hundred twenty-five in the building. The plane-impact case rests on independent lines of evidence — radar tracks, a recovered 757 wing spar and tail section, DNA identification, and eyewitnesses.",
+          "grade": "E1",
+          "source": "9/11 Commission Report; NTSB accident docket."
+        },
+        {
+          "text": "The missile theory: advocates argue no airliner was seen and that the debris and crater resemble a missile strike. It is a documented claim, graded here as a claim — not an official finding. The counter-evidence is the wing spar, the DNA matches, the radar track, and multiple witnesses.",
+          "grade": "E5",
+          "source": "Advocacy arguments; graded against the Commission/NTSB record."
+        },
+        {
+          "text": "In a field in Pennsylvania, the primary source is the passengers' own recorded voices. Between nine twenty-four and ten oh-three, the calls document the hijacking, the moment passengers learned the other planes had hit the towers, the revolt, and the final calls. Single recollections are graded accordingly — but the recordings themselves are primary.",
+          "grade": "E1",
+          "source": "UA93 cockpit and air-ground phone recordings."
+        }
+      ]
+    },
+    {
+      "id": "ch4",
+      "title": "4 · WTC 7",
+      "status": "draft",
+      "narration": [
+        {
+          "text": "Building 7 was forty-seven stories, never struck by an aircraft, and it collapsed at five twenty in the afternoon after fires started by debris burned for hours. It is the chapter where the official account and the advocacy reading diverge most sharply.",
+          "grade": "E1",
+          "source": "NIST NCSTAR 1-7; 9/11 Commission Report."
+        },
+        {
+          "text": "NIST's finding: uncontrolled fires, combined with thermal expansion that pushed the structure eastward and severed its connections, led to the failure of critical columns; the collapse then progressed floor by floor. The near-free-fall interval is consistent with the computed resistance of the remaining structure.",
+          "grade": "E2",
+          "source": "NIST NCSTAR 1-7."
+        },
+        {
+          "text": "The demolition inference: advocates argue that a two-and-a-quarter-second near-free-fall of the upper section is difficult to reconcile with progressive column failure alone, and that pre-positioned charges would explain it. This is a documented claim, not an official finding — presented here in its strongest form, with the NIST counter beside it.",
+          "grade": "E4",
+          "source": "Advocacy arguments; graded as a claim."
+        }
+      ]
+    },
+    {
+      "id": "ch5",
+      "title": "5 · The Corkboard",
+      "status": "draft",
+      "narration": [
+        {
+          "text": "Every thread of this investigation, pinned to one board. The cards are people, organizations, and structures; the yarn strands are the connections alleged between them. Each strand carries an evidence grade. Click a card for its profile; click a strand to see why the connection is documented, alleged, disputed, or unsupported.",
+          "grade": "E1",
+          "source": "Documentary method statement."
+        },
+        {
+          "text": "A strand's grade describes the strength of the connection as evidence — not how surprising it is. Several E4 strands are the most famous claims of all; several E1 strands are the most boring facts. That is the point.",
+          "grade": "E1",
+          "source": "Documentary method statement."
+        }
+      ]
+    },
+    {
+      "id": "ch6",
+      "title": "6 · Lutnick",
+      "status": "draft",
+      "narration": [
+        {
+          "text": "Howard Lutnick ran Cantor Fitzgerald, the bond-trading firm whose main offices were on floors ninety-three through ninety-eight of the North Tower. Six hundred fifty-eight employees died that morning — the largest single-company loss of the day. His brother Gary was among them.",
+          "grade": "E1",
+          "source": "Cantor Fitzgerald; 9/11 Commission Report; company records."
+        },
+        {
+          "text": "The whereabouts narrative has variants. Across interviews, accounts of where Lutnick was and what he did that morning differ in detail — including the sequence of his movements and the kindergarten episode. Graded here as a documented inconsistency, not yet as a contradiction: a misremembered detail is not a lie, and the recorded interviews have not yet been compared line-by-line.",
+          "grade": "E3",
+          "source": "Recorded interviews (comparison pending); graded as a claim."
+        },
+        {
+          "text": "This chapter does not declare him a liar, a criminal, or anything else. It exposes contradictions, incentives, and gaps precisely enough that you can judge — the documented losses, the network connections, the money and insurance questions, and the present-day continuity, each graded separately.",
+          "grade": "E1",
+          "source": "Documentary method statement."
+        }
+      ]
+    },
+    {
+      "id": "ch7",
+      "title": "7 · The Deep Lineage",
+      "status": "draft",
+      "narration": [
+        {
+          "text": "Before September eleventh there is a long prequel. Operation Northwoods exists as a documented artifact: a declassified nineteen-sixty-two Joint Chiefs proposal containing staged-incident concepts intended to justify war with Cuba. It was rejected by the Kennedy administration and never executed. It proves such proposals existed and reached senior levels — it does not by itself prove that anything similar happened on September eleventh.",
+          "grade": "E2",
+          "source": "Declassified DoD/JCS documents (released 1997)."
+        },
+        {
+          "text": "Pearl Harbor: strategic warning existed before December seventh, nineteen forty-one, and the documented failure is one of preparation and interpretation, not of total silence. Yamashita's gold: documented wartime looting, postwar recovery programs, and a treasure legend that outlived the war — the mythology is graded separately from the artifacts.",
+          "grade": "E2",
+          "source": "Congressional Joint Committee investigation; standard histories."
+        },
+        {
+          "text": "This chapter lays the anchors out as a prequel — not as one proven chain. Each anchor is graded on its own; the connections between them are mostly inference, and the chapter says so. A prequel is not a proof.",
+          "grade": "E6",
+          "source": "Documentary method statement; open question on continuity vs pattern-seeking."
+        }
+      ]
+    }
+  ]
+}

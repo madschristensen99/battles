@@ -2615,5 +2615,110 @@ draw();
   if(linPanel) linPanel.innerHTML="<p>Select an anchor to inspect its evidence and grade.</p>";
 })();
 </script>
+<style>
+.capbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#14181f;border-top:1px solid #2c3442;
+  color:#e8ecf3;font:14px/1.5 system-ui,sans-serif;padding:10px 14px;display:none}
+.capbar.on{display:block}
+.capbar .cap-meta{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.capbar .cap-title{font-weight:700;font-size:13px;color:#9fb2cc}
+.capbar .cap-grade{font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px}
+.capbar .cap-grade.E1{background:#1d4ed8}.capbar .cap-grade.E2{background:#0e7490}
+.capbar .cap-grade.E3{background:#a16207}.capbar .cap-grade.E4{background:#b45309}
+.capbar .cap-grade.E5{background:#7e22ce}.capbar .cap-grade.E6{background:#475569}
+.capbar .cap-text{margin:0 0 6px}
+.capbar .cap-src{font-size:11px;color:#8b98ab;margin:0 0 6px}
+.capbar .cap-ctl{display:flex;gap:8px}
+.capbar button{background:#232b38;color:#e8ecf3;border:1px solid #3a4557;border-radius:6px;
+  padding:4px 12px;font:12px system-ui,sans-serif;cursor:pointer}
+.capbar button:hover{background:#2e3949}
+.capbar button:focus-visible{outline:2px solid #6ea8fe;outline-offset:1px}
+#capToggle{position:fixed;right:14px;bottom:14px;z-index:61;background:#232b38;color:#e8ecf3;
+  border:1px solid #3a4557;border-radius:8px;padding:6px 12px;font:12px system-ui,sans-serif;cursor:pointer}
+#capToggle:hover{background:#2e3949}
+#capToggle:focus-visible{outline:2px solid #6ea8fe;outline-offset:1px}
+@media (max-width:640px){.capbar{font-size:13px;padding:8px 10px}}
+</style>
+<button id="capToggle" type="button" aria-pressed="false" aria-controls="capbar">Captions: off</button>
+<div class="capbar" id="capbar" role="region" aria-label="Narration captions">
+  <div class="cap-meta">
+    <span class="cap-title" id="capTitle"></span>
+    <span class="cap-grade" id="capGrade"></span>
+    <span id="capCount" style="font-size:11px;color:#8b98ab"></span>
+  </div>
+  <p class="cap-text" id="capText" aria-live="polite"></p>
+  <p class="cap-src" id="capSrc"></p>
+  <div class="cap-ctl">
+    <button type="button" id="capPrev" aria-label="Previous caption">&#8592; Prev</button>
+    <button type="button" id="capNext" aria-label="Next caption">Next &#8594;</button>
+    <button type="button" id="capClose" aria-label="Close captions">Close</button>
+  </div>
+</div>
+<script>
+(function(){
+  var NARR=null, chIdx=0, pIdx=0;
+  var bar=document.getElementById("capbar"), tog=document.getElementById("capToggle");
+  var elTitle=document.getElementById("capTitle"), elGrade=document.getElementById("capGrade");
+  var elText=document.getElementById("capText"), elSrc=document.getElementById("capSrc");
+  var elCount=document.getElementById("capCount");
+  function render(){
+    if(!NARR) return;
+    var ch=NARR.chapters[chIdx]; if(!ch) return;
+    var p=ch.narration[pIdx]; if(!p) return;
+    elTitle.textContent=ch.title;
+    elGrade.textContent=p.grade; elGrade.className="cap-grade "+p.grade;
+    elText.textContent=p.text;
+    elSrc.textContent="Source: "+p.source;
+    elCount.textContent=(pIdx+1)+" / "+ch.narration.length;
+  }
+  function setChapter(id){
+    if(!NARR) return;
+    for(var i=0;i<NARR.chapters.length;i++){
+      if(NARR.chapters[i].id===id){chIdx=i;pIdx=0;render();return;}
+    }
+  }
+  function setOn(on){
+    bar.classList.toggle("on",on);
+    tog.setAttribute("aria-pressed",on?"true":"false");
+    tog.textContent="Captions: "+(on?"on":"off");
+    if(on&&!NARR){
+      elText.textContent="Loading narration…";
+      fetch("narration.json").then(function(r){return r.json();}).then(function(d){
+        NARR=d;
+        var cur=document.querySelector(".chapter:not([hidden])");
+        setChapter(cur?cur.id:"ch0");
+      }).catch(function(){
+        elText.textContent="Narration data unavailable (narration.json). Serve the site over HTTP to enable captions.";
+        elSrc.textContent="";
+      });
+    }
+    if(on) render();
+  }
+  tog.addEventListener("click",function(){setOn(!bar.classList.contains("on"));});
+  document.getElementById("capClose").addEventListener("click",function(){setOn(false);tog.focus();});
+  document.getElementById("capPrev").addEventListener("click",function(){
+    if(!NARR)return; var ch=NARR.chapters[chIdx];
+    pIdx=(pIdx-1+ch.narration.length)%ch.narration.length; render();
+  });
+  document.getElementById("capNext").addEventListener("click",function(){
+    if(!NARR)return; var ch=NARR.chapters[chIdx];
+    pIdx=(pIdx+1)%ch.narration.length; render();
+  });
+  document.addEventListener("keydown",function(e){
+    if(!bar.classList.contains("on"))return;
+    if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"))return;
+    if(e.key==="ArrowRight"){document.getElementById("capNext").click();}
+    else if(e.key==="ArrowLeft"){document.getElementById("capPrev").click();}
+    else if(e.key==="Escape"){setOn(false);tog.focus();}
+  });
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting&&bar.classList.contains("on")) setChapter(en.target.id);
+      });
+    },{rootMargin:"-40% 0px -50% 0px"});
+    Array.prototype.forEach.call(document.querySelectorAll("section.chapter"),function(s){io.observe(s);});
+  }
+})();
+</script>
 </body>
 </html>

@@ -104,6 +104,27 @@ details.legend .body p{margin:6px 0}
 .cork .cork-index button:hover{color:var(--ink);border-color:var(--accent)}
 .cork .cork-index button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent)}
 .cork .cork-note{padding:0 14px 10px;font:10px/1.5 Verdana,sans-serif;color:var(--e6)}
+/* Ch.2 WTC cross-section */
+.wtcx{border:1px solid var(--line);background:var(--panel);margin:18px 0}
+.wtcx .wx-head{display:flex;justify-content:space-between;align-items:baseline;
+  gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.wtcx .wx-head h3{font:13px/1.3 Verdana,sans-serif;margin:0;color:var(--ink)}
+.wtcx .wx-hint{font:10px/1.3 Verdana,sans-serif;color:var(--e6)}
+.wtcx svg{display:block;width:100%;height:auto;background:#0d1220}
+.wtcx .wx-controls{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;
+  border-top:1px solid var(--line)}
+.wtcx .wx-controls button{font:11px/1 Verdana,sans-serif;background:none;
+  border:1px solid var(--line);color:var(--dim);padding:6px 10px;cursor:pointer}
+.wtcx .wx-controls button:hover{color:var(--ink);border-color:var(--accent)}
+.wtcx .wx-controls button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent);
+  background:var(--panel2)}
+.wtcx .wx-panel{border-top:1px solid var(--line);padding:12px 14px;
+  font:13px/1.6 Verdana,sans-serif;color:var(--dim);min-height:64px}
+.wtcx .wx-panel b{color:var(--ink)}
+.wtcx .wx-panel p{margin:6px 0;max-width:70ch}
+.wtcx .wx-note{padding:0 14px 10px;font:10px/1.5 Verdana,sans-serif;color:var(--e6)}
+.wtcx .wx-hot{cursor:pointer}
+.wtcx .wx-hot:hover .wx-hit,.wx-hot:focus .wx-hit{stroke:var(--accent)}
 footer.site{border-top:1px solid var(--line);padding:14px 18px;
   font:11px/1.6 Verdana,sans-serif;color:var(--dim)}
 @media (max-width:760px){
@@ -216,13 +237,165 @@ footer.site{border-top:1px solid var(--line);padding:14px 18px;
   </div>
 </section>
 
-<section class="chapter" id="ch2" data-title="2 · The Towers" data-status="planned">
+<section class="chapter" id="ch2" data-title="2 · The Towers" data-status="draft">
   <div class="kicker">Chapter 2</div>
   <h2>The towers</h2>
-  <p>Planned: an SVG cross-section of the WTC — core columns, perimeter columns, floors, impact
-  zones, fire spread — with NIST findings overlaid, and the "steel melts?" question answered with
-  the strength-loss curve: jet fuel burns near 1,000&nbsp;°C; steel loses most of its strength
-  well below its melting point. Weakening, not melting, is enough.</p>
+  <p>The towers were steel, and steel is the hinge of every argument about 9/11. This chapter
+  shows the frame as NIST documented it, marks where the aircraft struck, and answers the
+  "did the steel melt?" question with the strength-loss curve rather than with assertion.</p>
+
+  <div class="claim g1"><span class="badge E1">E1</span> Each tower was a steel frame in the
+    "tube within tube" arrangement: a dense ring of perimeter columns, a central core of columns
+    carrying the stairs and lifts, and lightweight trussed floors tying the two together.
+    <span class="src">Source: NIST NCSTAR 1-3 (structural design).</span></div>
+
+  <div class="claim g1"><span class="badge E1">E1</span> American 11 struck the North Tower
+    between floors 93 and 99 at 08:46; United 175 struck the South Tower between floors 77 and
+    85 at 09:03. Both impact zones severed or damaged core and perimeter columns and stripped
+    fireproofing.
+    <span class="src">Source: NIST NCSTAR 1; 9/11 Commission Report.</span></div>
+
+  <div class="claim g2"><span class="badge E2">E2</span> NIST's finding: uncontrolled office
+    fires, fed by jet fuel and burning for hours against unprotected steel, weakened the frame;
+    columns failed, floors dropped onto lower floors, and the collapse progressed downward.
+    <span class="src">Source: NIST NCSTAR 1.</span></div>
+
+  <div class="claim g2"><span class="badge E2">E2</span> Steel does not have to melt to fail.
+    Jet fuel burns near 1,000&nbsp;°C; structural steel loses roughly half its strength near
+    550–600&nbsp;°C and melts near 1,425–1,510&nbsp;°C. Weakening, not melting, is enough.
+    <span class="src">Source: NIST NCSTAR 1-3; standard steel reduction factors.</span></div>
+
+  <div class="claim g5"><span class="badge E5">E5</span> "The towers melted like candles" is not
+    supported: no primary evidence shows the steel reached melting point. What <i>is</i> documented
+    is molten and mixed metal in the debris and on a recovered water main — an observation
+    <span class="badge E3">E3</span> whose interpretation (what melted, and how hot) remains
+    debated.
+    <span class="src">Source: NIST NCSTAR 1-9 (debris); WTC water-main analysis; advocacy
+    claims graded as claims.</span></div>
+
+  <div class="claim g6"><span class="badge E6">E6</span> Genuinely open: the precise sequence of
+    collapse initiation — the "push vs pull" debate and the short free-fall intervals — is still
+    argued among engineers. NIST's account is the official one; the dispute is about mechanism
+    detail, not about whether the frame failed.
+    <span class="src">Source: NIST NCSTAR 1; subsequent engineering commentary.</span></div>
+
+  <div class="wtcx" id="wtcx">
+    <div class="wx-head">
+      <h3>The towers — interactive cross-section</h3>
+      <span class="wx-hint">toggle layers · click a highlighted region to inspect</span>
+    </div>
+    <svg viewBox="0 0 960 640" role="img" aria-label="Schematic cross-section of the World Trade Center: the North and South Towers as steel frames with perimeter and core columns and trussed floors; impact bands at floors 93 to 99 on the North Tower and floors 77 to 85 on the South Tower; optional fire-spread shading and NIST collapse arrows; Building 7 at right.">
+      <defs>
+        <pattern id="wxGrid" width="10" height="12" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="10" y2="0" stroke="#2a3350" stroke-width="1"/>
+        </pattern>
+        <linearGradient id="wxFlame" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e06a2f" stop-opacity="0.75"/>
+          <stop offset="1" stop-color="#e06a2f" stop-opacity="0.08"/>
+        </linearGradient>
+      </defs>
+      <line x1="40" y1="560" x2="920" y2="560" stroke="#2a3350" stroke-width="2"/>
+      <rect x="120" y="70" width="160" height="490" fill="#141c30"/>
+      <rect x="120" y="70" width="160" height="490" fill="url(#wxGrid)"/>
+      <rect x="380" y="70" width="160" height="490" fill="#141c30"/>
+      <rect x="380" y="70" width="160" height="490" fill="url(#wxGrid)"/>
+      <line x1="120" y1="70" x2="120" y2="560" stroke="#7f93bd" stroke-width="5"/>
+      <line x1="280" y1="70" x2="280" y2="560" stroke="#7f93bd" stroke-width="5"/>
+      <line x1="380" y1="70" x2="380" y2="560" stroke="#7f93bd" stroke-width="5"/>
+      <line x1="540" y1="70" x2="540" y2="560" stroke="#7f93bd" stroke-width="5"/>
+      <line x1="185" y1="70" x2="185" y2="560" stroke="#5b8dd9" stroke-width="3"/>
+      <line x1="195" y1="70" x2="195" y2="560" stroke="#5b8dd9" stroke-width="3"/>
+      <line x1="205" y1="70" x2="205" y2="560" stroke="#5b8dd9" stroke-width="3"/>
+      <line x1="215" y1="70" x2="215" y2="560" stroke="#5b8dd9" stroke-width="3"/>
+      <line x1="445" y1="70" x2="445" y2="560" stroke="#5b8dd9" stroke-width="3"/>
+      <line x1="455" y1="70" x2="455" y2="560" stroke="#5b8dd9" stroke-width="3"/>
+      <line x1="465" y1="70" x2="465" y2="560" stroke="#5b8dd9" stroke-width="3"/>
+      <line x1="475" y1="70" x2="475" y2="560" stroke="#5b8dd9" stroke-width="3"/>
+      <rect x="620" y="470" width="80" height="90" fill="#141c30" stroke="#2a3350"/>
+      <rect x="620" y="470" width="80" height="90" fill="url(#wxGrid)"/>
+      <text x="660" y="460" fill="#9aa3b5" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">WTC 7</text>
+      <text x="200" y="52" fill="#e8e6df" font-family="Verdana,sans-serif" font-size="13" text-anchor="middle">WTC 1 — North Tower</text>
+      <text x="460" y="52" fill="#e8e6df" font-family="Verdana,sans-serif" font-size="13" text-anchor="middle">WTC 2 — South Tower</text>
+      <g id="wxFire">
+        <rect x="123" y="148" width="154" height="412" fill="url(#wxFlame)"/>
+        <rect x="383" y="220" width="154" height="340" fill="url(#wxFlame)"/>
+      </g>
+      <g id="wxImpact">
+        <rect x="120" y="118" width="160" height="30" fill="#b05555" fill-opacity="0.35" stroke="#b05555"/>
+        <polygon points="200,124 214,133 200,131 186,133" fill="#e8e6df"/>
+        <text x="292" y="137" fill="#d9a441" font-family="Verdana,sans-serif" font-size="11">AA11 · floors 93–99 · 08:46</text>
+        <rect x="380" y="180" width="160" height="40" fill="#b05555" fill-opacity="0.35" stroke="#b05555"/>
+        <polygon points="460,190 474,199 460,197 446,199" fill="#e8e6df"/>
+        <text x="552" y="204" fill="#d9a441" font-family="Verdana,sans-serif" font-size="11">UA175 · floors 77–85 · 09:03</text>
+      </g>
+      <g id="wxNist" style="display:none">
+        <line x1="140" y1="300" x2="260" y2="300" stroke="#d9a441" stroke-dasharray="6 5"/>
+        <line x1="400" y1="340" x2="520" y2="340" stroke="#d9a441" stroke-dasharray="6 5"/>
+        <polygon points="200,250 192,236 208,236" fill="#d9a441"/>
+        <polygon points="200,380 192,366 208,366" fill="#d9a441"/>
+        <polygon points="460,290 452,276 468,276" fill="#d9a441"/>
+        <polygon points="460,430 452,416 468,416" fill="#d9a441"/>
+        <text x="200" y="600" fill="#9aa3b5" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">NIST: progressive collapse</text>
+        <text x="460" y="600" fill="#9aa3b5" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">NIST: progressive collapse</text>
+      </g>
+      <g class="wx-hot" data-key="impact1" tabindex="0" role="button" aria-label="Inspect the American 11 impact zone">
+        <rect class="wx-hit" x="110" y="110" width="180" height="46" fill="transparent" stroke="transparent"/>
+      </g>
+      <g class="wx-hot" data-key="impact2" tabindex="0" role="button" aria-label="Inspect the United 175 impact zone">
+        <rect class="wx-hit" x="370" y="172" width="180" height="56" fill="transparent" stroke="transparent"/>
+      </g>
+      <g class="wx-hot" data-key="core" tabindex="0" role="button" aria-label="Inspect the core columns">
+        <rect class="wx-hit" x="178" y="240" width="44" height="240" fill="transparent" stroke="transparent"/>
+      </g>
+      <g class="wx-hot" data-key="perimeter" tabindex="0" role="button" aria-label="Inspect the perimeter columns">
+        <rect class="wx-hit" x="106" y="240" width="26" height="240" fill="transparent" stroke="transparent"/>
+      </g>
+      <g class="wx-hot" data-key="fire" tabindex="0" role="button" aria-label="Inspect the fire spread zone">
+        <rect class="wx-hit" x="123" y="420" width="154" height="120" fill="transparent" stroke="transparent"/>
+      </g>
+      <g class="wx-hot" data-key="nist" tabindex="0" role="button" aria-label="Inspect the NIST collapse findings overlay">
+        <rect class="wx-hit" x="370" y="300" width="180" height="180" fill="transparent" stroke="transparent"/>
+      </g>
+      <g class="wx-hot" data-key="wtc7" tabindex="0" role="button" aria-label="Inspect Building 7">
+        <rect class="wx-hit" x="610" y="460" width="100" height="100" fill="transparent" stroke="transparent"/>
+      </g>
+      <text x="40" y="628" fill="#8a8fa3" font-family="Verdana,sans-serif" font-size="10">Schematic cross-section — not to scale. Structure after NIST NCSTAR 1-3.</text>
+    </svg>
+    <div class="wx-controls" role="group" aria-label="Toggle diagram layers">
+      <button type="button" id="wxImpactBtn" aria-pressed="true">Impact zones</button>
+      <button type="button" id="wxFireBtn" aria-pressed="true">Fire spread</button>
+      <button type="button" id="wxNistBtn" aria-pressed="false">NIST collapse findings</button>
+    </div>
+    <div class="wx-controls" id="wxIndex" role="group" aria-label="Inspect a part of the diagram"></div>
+    <div class="wx-panel" id="wxPanel" aria-live="polite"></div>
+    <div class="wx-note">Schematic, not to scale. Column counts, floor heights, and fire extents
+    simplified from NIST NCSTAR 1 and NCSTAR 1-3.</div>
+  </div>
+
+  <div class="wtcx">
+    <div class="wx-head"><h3>"Did the steel melt?" — the strength-loss curve</h3></div>
+    <svg viewBox="0 0 720 300" role="img" aria-label="Chart of retained steel strength versus temperature: strength falls from 100 percent at 20 degrees Celsius to about 50 percent near 550 to 600 degrees Celsius and to under 10 percent near 1000 degrees Celsius, while the melting point sits near 1425 to 1510 degrees Celsius.">
+      <line x1="60" y1="240" x2="680" y2="240" stroke="#2a3350" stroke-width="2"/>
+      <line x1="60" y1="240" x2="60" y2="30" stroke="#2a3350" stroke-width="2"/>
+      <text x="370" y="272" fill="#9aa3b5" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">temperature (°C)</text>
+      <text x="24" y="140" fill="#9aa3b5" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle" transform="rotate(-90 24 140)">retained strength</text>
+      <text x="60" y="258" fill="#8a8fa3" font-family="Verdana,sans-serif" font-size="10">20</text>
+      <text x="300" y="258" fill="#8a8fa3" font-family="Verdana,sans-serif" font-size="10">550–600</text>
+      <text x="480" y="258" fill="#8a8fa3" font-family="Verdana,sans-serif" font-size="10">1000</text>
+      <text x="640" y="258" fill="#8a8fa3" font-family="Verdana,sans-serif" font-size="10">1425–1510</text>
+      <path d="M60,40 C200,52 260,120 300,140 C380,180 440,205 480,215 C560,232 620,238 660,240" fill="none" stroke="#d9a441" stroke-width="3"/>
+      <line x1="300" y1="240" x2="300" y2="140" stroke="#5b8dd9" stroke-dasharray="4 4"/>
+      <text x="300" y="128" fill="#5b8dd9" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">~50% strength lost</text>
+      <line x1="480" y1="240" x2="480" y2="215" stroke="#e06a2f" stroke-dasharray="4 4"/>
+      <text x="480" y="203" fill="#e06a2f" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">jet fuel fires ~1000°C</text>
+      <line x1="650" y1="240" x2="650" y2="60" stroke="#b05555" stroke-dasharray="4 4"/>
+      <text x="650" y="48" fill="#b05555" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">melting</text>
+      <text x="60" y="24" fill="#8a8fa3" font-family="Verdana,sans-serif" font-size="10">100%</text>
+    </svg>
+    <div class="wx-note">Schematic curve for carbon structural steel, after NIST NCSTAR 1-3 and
+    standard reduction factors. Melting is not required for failure: near 1,000&nbsp;°C steel
+    retains only a small fraction of its strength.</div>
+  </div>
 </section>
 
 <section class="chapter" id="ch3" data-title="3 · Pentagon &amp; Field" data-status="planned">
@@ -894,6 +1067,64 @@ document.addEventListener("keydown",function(ev){
   if(ev.key==="Escape"&&(selNode||selEdge)){clearSel();syncIndex();}
 });
 draw();
+})();
+</script>
+<script>
+/* Chapter 2 — WTC cross-section: layer toggles + inspectable regions. */
+(function(){
+  var root=document.getElementById("wtcx");
+  if(!root)return;
+  var panel=document.getElementById("wxPanel");
+  var DEFAULT='<p>Select a highlighted region — or use the buttons above — to inspect what the\n  diagram shows and what the sources say.</p>';
+  var INFO={
+    impact1:{label:"AA11 impact zone",html:"<p><b>American 11 — floors 93–99, 08:46 EDT.</b> The aircraft struck the North Tower at roughly 700&nbsp;km/h, severing or damaging multiple core and perimeter columns and stripping fireproofing from the steel. The impact also disabled stairwell access below the impact zone for anyone above it.</p><p><span class='src'>Source: NIST NCSTAR 1; 9/11 Commission Report.</span></p>"},
+    impact2:{label:"UA175 impact zone",html:"<p><b>United 175 — floors 77–85, 09:03 EDT.</b> The second strike hit the South Tower at a steeper angle and higher speed, destroying more columns and, critically, both stairwells in the impact zone — which is why the South Tower's evacuation failed.</p><p><span class='src'>Source: NIST NCSTAR 1; 9/11 Commission Report.</span></p>"},
+    core:{label:"Core columns",html:"<p><b>The core.</b> A dense cluster of steel columns carried the elevator shafts and stairwells at the centre of each tower. NIST found core columns were damaged by the impacts and weakened by the fires; their failure let the floors above drop onto the floors below.</p><p><span class='src'>Source: NIST NCSTAR 1-3.</span></p>"},
+    perimeter:{label:"Perimeter columns",html:"<p><b>The perimeter.</b> Each tower had a dense ring of closely spaced perimeter columns forming a rigid tube. The impacts bent and severed some; the fires heated the rest. The perimeter tube carried most of the building's load.</p><p><span class='src'>Source: NIST NCSTAR 1-3.</span></p>"},
+    fire:{label:"Fire spread",html:"<p><b>Fire spread.</b> Jet fuel ignited thousands of office fires. NIST's thermal analysis found the fires burned for hours and reached temperatures sufficient to weaken unprotected steel well below its melting point. The shaded extent is schematic, not a measured contour.</p><p><span class='src'>Source: NIST NCSTAR 1-3, 1-4.</span></p>"},
+    nist:{label:"NIST collapse findings",html:"<p><b>Progressive collapse.</b> NIST's account: weakened columns could no longer support the load; floors above dropped onto lower floors; the impact energy initiated a collapse that progressed downward. The \"push vs pull\" debate and the short free-fall intervals remain argued among engineers — graded E6 here.</p><p><span class='src'>Source: NIST NCSTAR 1; subsequent engineering commentary.</span></p>"},
+    wtc7:{label:"WTC 7",html:"<p><b>Building 7.</b> Not struck by an aircraft. It collapsed at 17:20 EDT on 9/11 after fires, started by debris, burned for hours. NIST attributed the collapse to uncontrolled floor and thermal expansion leading to column failure. It is the focus of much of the remaining structural debate.</p><p><span class='src'>Source: NIST NCSTAR 1-7.</span></p>"}
+  };
+  var ORDER=["impact1","impact2","core","perimeter","fire","nist","wtc7"];
+  function show(key){
+    var it=INFO[key];
+    if(!it){panel.innerHTML=DEFAULT;return;}
+    panel.innerHTML="<p><b>"+it.label+"</b></p>"+it.html;
+  }
+  panel.innerHTML=DEFAULT;
+  var indexEl=document.getElementById("wxIndex");
+  for(var i=0;i<ORDER.length;i++){
+    (function(key){
+      var b=document.createElement("button");
+      b.type="button";b.textContent=INFO[key].label;
+      b.setAttribute("aria-pressed","false");
+      b.addEventListener("click",function(){show(key);});
+      indexEl.appendChild(b);
+    })(ORDER[i]);
+  }
+  var hots=root.querySelectorAll(".wx-hot");
+  for(var h=0;h<hots.length;h++){
+    (function(g){
+      var key=g.getAttribute("data-key");
+      g.addEventListener("click",function(){show(key);});
+      g.addEventListener("keydown",function(ev){
+        if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();show(key);}
+      });
+    })(hots[h]);
+  }
+  function bindToggle(btnId,layerId){
+    var btn=document.getElementById(btnId);
+    var layer=document.getElementById(layerId);
+    if(!btn||!layer)return;
+    btn.addEventListener("click",function(){
+      var on=btn.getAttribute("aria-pressed")==="true";
+      btn.setAttribute("aria-pressed",on?"false":"true");
+      layer.style.display=on?"none":"";
+    });
+  }
+  bindToggle("wxImpactBtn","wxImpact");
+  bindToggle("wxFireBtn","wxFire");
+  bindToggle("wxNistBtn","wxNist");
 })();
 </script>
 </body>

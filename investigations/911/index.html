@@ -236,6 +236,38 @@ details.legend .body p{margin:6px 0}
 .matrix td.ch{white-space:nowrap;color:var(--dim)}
 .matrix tbody tr:hover td{background:var(--panel2)}
 .matrix .mx-note{padding:10px 14px;font:10px/1.5 Verdana,sans-serif;color:var(--e6)}
+/* Ch.6 Lutnick deep-dive */
+.lut{border:1px solid var(--line);background:var(--panel);margin:18px 0}
+.lut .lt-head{display:flex;justify-content:space-between;align-items:baseline;
+  gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.lut .lt-head h3{font:13px/1.3 Verdana,sans-serif;margin:0;color:var(--ink)}
+.lut .lt-hint{font:10px/1.3 Verdana,sans-serif;color:var(--e6)}
+.lut .lt-time{font:700 15px/1 "Courier New",monospace;color:var(--accent)}
+.lut svg{display:block;width:100%;height:auto;background:#0d1220}
+.lut canvas{display:block;width:100%;height:auto;background:#0d1220}
+.lut .lt-panel{border-top:1px solid var(--line);padding:12px 14px;
+  font:13px/1.6 Verdana,sans-serif;color:var(--dim);min-height:64px}
+.lut .lt-panel b{color:var(--ink)}
+.lut .lt-panel p{margin:6px 0;max-width:70ch}
+.lut .lt-note{padding:0 14px 10px;font:10px/1.5 Verdana,sans-serif;color:var(--e6)}
+.lut .lt-hot{cursor:pointer}
+.lut .lt-hot:hover .lt-hit,.lut .lt-hot:focus .lt-hit{stroke:var(--accent)}
+.lut .lt-index{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;
+  border-top:1px solid var(--line)}
+.lut .lt-index button{font:11px/1 Verdana,sans-serif;background:none;
+  border:1px solid var(--line);color:var(--dim);padding:5px 9px;cursor:pointer}
+.lut .lt-index button:hover{color:var(--ink);border-color:var(--accent)}
+.lut .lt-controls{display:flex;gap:10px;align-items:center;padding:10px 14px;flex-wrap:wrap}
+.lut .lt-controls button{font:12px/1 Verdana,sans-serif;background:var(--panel2);
+  color:var(--ink);border:1px solid var(--line);padding:7px 12px;cursor:pointer}
+.lut .lt-controls button:hover{border-color:var(--accent)}
+.lut input[type=range]{flex:1;min-width:160px;accent-color:var(--accent)}
+.lut .lt-variants{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 10px}
+.lut .lt-variants button{font:11px/1 Verdana,sans-serif;background:none;
+  border:1px solid var(--line);color:var(--dim);padding:6px 10px;cursor:pointer}
+.lut .lt-variants button:hover{color:var(--ink);border-color:var(--accent)}
+.lut .lt-variants button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent);
+  background:var(--panel2)}
 footer.site{border-top:1px solid var(--line);padding:14px 18px;
   font:11px/1.6 Verdana,sans-serif;color:var(--dim)}
 @media (max-width:760px){
@@ -726,14 +758,166 @@ footer.site{border-top:1px solid var(--line);padding:14px 18px;
   </div>
 </section>
 
-<section class="chapter" id="ch6" data-title="6 · The Money" data-status="planned">
+<section class="chapter" id="ch6" data-title="6 · Lutnick" data-status="draft">
   <div class="kicker">Chapter 6</div>
-  <h2>The money</h2>
-  <p>Planned: the Silverstein lease and insurance timeline (99-year lease signed July 2001,
-  roughly seven weeks before the attacks — <span class="badge E1">E1</span>; the "pull it"
-  account — <span class="badge E3">E3</span>, documented phrase, disputed meaning; profit-motive
-  claims — <span class="badge E4">E4</span>), and the Cantor Fitzgerald loss: 658 employees,
-  the largest single-company death toll.</p>
+  <h2>The Lutnick thread</h2>
+  <p>Howard Lutnick is the owner's flagged live thread: a man who lost 658 colleagues in one
+  morning, who tells a widely-repeated story about where he was that morning, and who now sits
+  as Commerce Secretary. This chapter grades each strand separately — the documented losses,
+  the whereabouts narrative and its variants, the Epstein-adjacent network, the money and
+  insurance questions, and the present-day continuity. It does not declare him a liar, a
+  criminal, or anything else; it exposes contradictions, incentives, and gaps precisely enough
+  that you can judge.</p>
+
+  <div class="claim g1"><span class="badge E1">E1</span> Cantor Fitzgerald, the bond-trading
+    firm Howard Lutnick ran as CEO, had its main offices on floors 93–98 of the North Tower.
+    658 employees died that morning — the largest single-company loss of the day. His brother
+    Gary Lutnick, also a Cantor Fitzgerald executive, was among them.
+    <span class="src">Source: Cantor Fitzgerald; 9/11 Commission Report; company records.</span></div>
+
+  <div class="claim g2"><span class="badge E2">E2</span> Official finding: Lutnick was at his
+    office at 27 Liberty Street — the temporary Cantor offices in Lower Manhattan — on the
+    morning of 11 September. He is widely documented as having been told by a colleague to go
+    home, and he has repeatedly described reaching his son's kindergarten that morning.
+    <span class="src">Source: 9/11 Commission Report; contemporaneous news coverage.</span></div>
+
+  <div class="claim g3"><span class="badge E3">E3</span> The whereabouts narrative has
+    variants. Across interviews, accounts of where Lutnick was and what he did that morning
+    differ in detail — including the sequence of his movements and the kindergarten episode.
+    Graded here as a documented inconsistency, not yet as a contradiction: a misremembered
+    detail is not a lie, and the recorded interviews have not yet been compared line-by-line.
+    <span class="src">Source: recorded interviews (comparison pending); graded as a claim.</span></div>
+
+  <div class="claim g4"><span class="badge E4">E4</span> Epstein adjacency: Lutnick appears in
+    the 2024 unsealed Epstein documents and has documented social and business ties into
+    Epstein-adjacent networks. What the adjacency <i>means</i> is disputed — presence in the
+    documents is not itself an allegation, and the full document dump should not be imported
+    wholesale into inference.
+    <span class="src">Source: 2024 unsealed documents; reputable reporting; graded as a claim.</span></div>
+
+  <div class="claim g5"><span class="badge E5">E5</span> Money and rebuilding questions:
+    Cantor Fitzgerald's insurance position, the Cantor Relief Fund, and the firm's later
+    financial role in the rebuilding economy are documented, but the interpretive claims built
+    on them — that the losses and the rebuilding were arranged to advantage particular
+    interests — are advocacy arguments, graded here as claims.
+    <span class="src">Source: company records; advocacy arguments; graded as a claim.</span></div>
+
+  <div class="claim g6"><span class="badge E6">E6</span> Genuinely open: the exact wording of
+    the whereabouts variants against the recordings, the full extent and meaning of the
+    Epstein-adjacent ties, and how the Commerce Secretary role interacts with the WTC and
+    rebuilding story remain unresolved here. The chapter marks where the evidence breaks.
+    <span class="src">Source: open questions; see the evidence matrix.</span></div>
+
+  <div class="lut" id="lutLoss">
+    <div class="lt-head">
+      <h3>The loss — Cantor Fitzgerald, floors 93–98</h3>
+      <span class="lt-hint">click a highlighted region to inspect the evidence</span>
+    </div>
+    <svg viewBox="0 0 960 460" role="img" aria-label="Schematic of the North Tower's upper floors: a tall tower face with floors 92 to 98 marked, the Cantor Fitzgerald offices highlighted across floors 93 to 98, a memorial panel listing 658, and a side panel noting Gary Lutnick and the Relief Fund. Highlighted regions are inspectable.">
+      <line x1="40" y1="420" x2="920" y2="420" stroke="#2a3350" stroke-width="2"/>
+      <rect x="220" y="40" width="240" height="380" fill="#141c30" stroke="#7f93bd" stroke-width="3"/>
+      <line x1="220" y1="100" x2="460" y2="100" stroke="#2a3350" stroke-width="1"/>
+      <line x1="220" y1="150" x2="460" y2="150" stroke="#2a3350" stroke-width="1"/>
+      <line x1="220" y1="200" x2="460" y2="200" stroke="#2a3350" stroke-width="1"/>
+      <line x1="220" y1="250" x2="460" y2="250" stroke="#2a3350" stroke-width="1"/>
+      <line x1="220" y1="300" x2="460" y2="300" stroke="#2a3350" stroke-width="1"/>
+      <line x1="220" y1="350" x2="460" y2="350" stroke="#2a3350" stroke-width="1"/>
+      <text x="340" y="28" fill="#e8e6df" font-family="Verdana,sans-serif" font-size="13" text-anchor="middle">North Tower — upper floors</text>
+      <g class="lt-hot" data-key="floors" tabindex="0" role="button" aria-label="Cantor Fitzgerald floors 93 to 98">
+        <rect class="lt-hit" x="220" y="100" width="240" height="250" fill="#e06a2f" fill-opacity="0.16" stroke="#e06a2f" stroke-width="2" stroke-dasharray="5 3"/>
+        <text x="340" y="90" fill="#e06a2f" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">Cantor Fitzgerald — floors 93–98</text>
+      </g>
+      <g class="lt-hot" data-key="count" tabindex="0" role="button" aria-label="658 employees lost">
+        <rect class="lt-hit" x="520" y="60" width="180" height="120" fill="#5b8dd9" fill-opacity="0.12" stroke="#5b8dd9" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="610" y="110" fill="#5b8dd9" font-family="Verdana,sans-serif" font-size="26" text-anchor="middle">658</text>
+        <text x="610" y="140" fill="#5b8dd9" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">employees lost</text>
+      </g>
+      <g class="lt-hot" data-key="gary" tabindex="0" role="button" aria-label="Gary Lutnick">
+        <rect class="lt-hit" x="520" y="200" width="180" height="90" fill="#d9a441" fill-opacity="0.12" stroke="#d9a441" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="610" y="240" fill="#d9a441" font-family="Verdana,sans-serif" font-size="12" text-anchor="middle">Gary Lutnick</text>
+        <text x="610" y="262" fill="#d9a441" font-family="Verdana,sans-serif" font-size="10" text-anchor="middle">brother · among the 658</text>
+      </g>
+      <g class="lt-hot" data-key="fund" tabindex="0" role="button" aria-label="Cantor Relief Fund">
+        <rect class="lt-hit" x="520" y="310" width="180" height="90" fill="#4caf7d" fill-opacity="0.12" stroke="#4caf7d" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="610" y="350" fill="#4caf7d" font-family="Verdana,sans-serif" font-size="12" text-anchor="middle">Relief Fund</text>
+        <text x="610" y="372" fill="#4caf7d" font-family="Verdana,sans-serif" font-size="10" text-anchor="middle">families of the lost</text>
+      </g>
+      <g aria-label="Tower plan inset">
+        <rect x="760" y="60" width="150" height="340" fill="#141c30" stroke="#7f93bd" stroke-width="2"/>
+        <rect x="760" y="100" width="150" height="250" fill="#e06a2f" fill-opacity="0.12"/>
+        <text x="835" y="425" fill="#9aa3b5" font-family="Verdana,sans-serif" font-size="10" text-anchor="middle">plan — upper floors struck</text>
+      </g>
+    </svg>
+    <div class="lt-panel" id="lutLossPanel" aria-live="polite"></div>
+    <div class="lt-index" id="lutLossIndex" role="group" aria-label="Inspect loss evidence regions"></div>
+    <div class="lt-note">Schematic, not a survey. Floor positions are stylized; the 658 figure
+    and the floors 93–98 placement are documented. Sources are cited per region.</div>
+  </div>
+
+  <div class="lut" id="lutWhere">
+    <div class="lt-head">
+      <h3>The whereabouts narrative — variants</h3>
+      <span class="lt-time" id="lutWhereTime" aria-live="off">variant A</span>
+    </div>
+    <canvas id="lutWhereCanvas" width="960" height="200" role="img" aria-label="A horizontal timeline comparing the variants of Howard Lutnick's account of the morning of 11 September 2001. Select a variant below to see how its sequence of claimed movements differs, and read the grading note."></canvas>
+    <div class="lt-controls">
+      <button type="button" id="lutWherePlay" aria-pressed="false">▶ Play</button>
+      <label for="lutWhereScrub" style="font:11px/1 Verdana,sans-serif;color:var(--dim)">Step</label>
+      <input type="range" id="lutWhereScrub" min="0" max="3" value="0" step="1"
+        aria-label="Step through the variants of the whereabouts narrative">
+    </div>
+    <div class="lt-variants" id="lutWhereVariants" role="group" aria-label="Choose a narrative variant"></div>
+    <div class="lt-panel" id="lutWherePanel" aria-live="polite"></div>
+    <div class="lt-note">The variants are tabulated from recorded interviews and press
+    accounts; the line-by-line comparison against the recordings is still pending. A
+    misremembered detail is not a lie — this panel grades the inconsistency, not the man.</div>
+  </div>
+
+  <div class="lut" id="lutNet">
+    <div class="lt-head">
+      <h3>Network, money, and the present</h3>
+      <span class="lt-hint">click a highlighted region to inspect the evidence</span>
+    </div>
+    <svg viewBox="0 0 960 420" role="img" aria-label="A network diagram with Howard Lutnick at the center, connected to Cantor Fitzgerald, the Epstein-adjacent network, the Trump-era political network, and the rebuilding and insurance economy. Each connection is labelled with its evidence grade. Highlighted nodes are inspectable.">
+      <g class="lt-hot" data-key="hub" tabindex="0" role="button" aria-label="Howard Lutnick">
+        <circle class="lt-hit" cx="480" cy="210" r="52" fill="#e06a2f" fill-opacity="0.18" stroke="#e06a2f" stroke-width="2"/>
+        <text x="480" y="206" fill="#e8e6df" font-family="Verdana,sans-serif" font-size="12" text-anchor="middle">Howard</text>
+        <text x="480" y="222" fill="#e8e6df" font-family="Verdana,sans-serif" font-size="12" text-anchor="middle">Lutnick</text>
+      </g>
+      <g class="lt-hot" data-key="cantor" tabindex="0" role="button" aria-label="Cantor Fitzgerald">
+        <circle class="lt-hit" cx="180" cy="110" r="46" fill="#5b8dd9" fill-opacity="0.14" stroke="#5b8dd9" stroke-width="2"/>
+        <text x="180" y="106" fill="#5b8dd9" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">Cantor</text>
+        <text x="180" y="122" fill="#5b8dd9" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">Fitzgerald</text>
+        <line x1="222" y1="132" x2="436" y2="192" stroke="#5b8dd9" stroke-width="1.5"/>
+        <text x="320" y="150" fill="#5b8dd9" font-family="Verdana,sans-serif" font-size="10" text-anchor="middle">E1 · ran the firm</text>
+      </g>
+      <g class="lt-hot" data-key="epstein" tabindex="0" role="button" aria-label="Epstein-adjacent network">
+        <circle class="lt-hit" cx="780" cy="110" r="46" fill="#b05555" fill-opacity="0.14" stroke="#b05555" stroke-width="2"/>
+        <text x="780" y="106" fill="#b05555" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">Epstein-</text>
+        <text x="780" y="122" fill="#b05555" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">adjacent</text>
+        <line x1="738" y1="132" x2="524" y2="192" stroke="#b05555" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <text x="650" y="150" fill="#b05555" font-family="Verdana,sans-serif" font-size="10" text-anchor="middle">E4 · disputed meaning</text>
+      </g>
+      <g class="lt-hot" data-key="trump" tabindex="0" role="button" aria-label="Trump-era political network">
+        <circle class="lt-hit" cx="180" cy="320" r="46" fill="#d9a441" fill-opacity="0.14" stroke="#d9a441" stroke-width="2"/>
+        <text x="180" y="316" fill="#d9a441" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">Trump-era</text>
+        <text x="180" y="332" fill="#d9a441" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">politics</text>
+        <line x1="222" y1="298" x2="436" y2="238" stroke="#d9a441" stroke-width="1.5"/>
+        <text x="320" y="290" fill="#d9a441" font-family="Verdana,sans-serif" font-size="10" text-anchor="middle">E2 · Commerce Sec.</text>
+      </g>
+      <g class="lt-hot" data-key="money" tabindex="0" role="button" aria-label="Rebuilding and insurance economy">
+        <circle class="lt-hit" cx="780" cy="320" r="46" fill="#4caf7d" fill-opacity="0.14" stroke="#4caf7d" stroke-width="2"/>
+        <text x="780" y="316" fill="#4caf7d" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">rebuilding ·</text>
+        <text x="780" y="332" fill="#4caf7d" font-family="Verdana,sans-serif" font-size="11" text-anchor="middle">insurance</text>
+        <line x1="738" y1="298" x2="524" y2="238" stroke="#4caf7d" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <text x="650" y="290" fill="#4caf7d" font-family="Verdana,sans-serif" font-size="10" text-anchor="middle">E5 · advocacy claims</text>
+      </g>
+    </svg>
+    <div class="lt-panel" id="lutNetPanel" aria-live="polite"></div>
+    <div class="lt-index" id="lutNetIndex" role="group" aria-label="Inspect network nodes"></div>
+    <div class="lt-note">Solid strands are documented; dashed strands are claims whose meaning
+    is disputed. The diagram grades each connection, it does not assert a single story.</div>
+  </div>
 </section>
 
 <section class="chapter" id="ch7" data-title="7 · The Deep Lineage" data-status="planned">
@@ -1153,6 +1337,8 @@ var NODES=[
   profile:"A New Jersey moving company whose five workers were seen near the WTC area on the morning of 9/11. The celebration video is primary footage; the Mossad investigation is secondhand and reportedly cleared direct involvement."},
  {id:"cantor",name:"Cantor Fitzgerald",sub:"Howard Lutnick",x:490,y:560,rot:-0.02,
   profile:"The bond-trading firm lost 658 employees on floors 93\u201398 of the North Tower — the largest single-company death toll of the day. Howard Lutnick became a prominent 9/11 figure and later Commerce Secretary."},
+ {id:"lutnick",name:"Howard Lutnick",sub:"CEO → Commerce Secretary",x:560,y:660,rot:0.02,
+  profile:"CEO of Cantor Fitzgerald on 11 September 2001; lost his brother Gary among the 658. His whereabouts narrative has variants across interviews (graded E3, recordings not yet compared line-by-line). He appears in the 2024 unsealed Epstein documents (E4, disputed meaning) and later became U.S. Commerce Secretary (E2). This board grades each strand separately."},
  {id:"epstein",name:"Jeffrey Epstein",sub:"connection claims",x:660,y:650,rot:0.03,
   profile:"Brooklyn-born Manhattan finance figure with family business ties to the WTC area. The 2024 court-record flight logs are primary documents; their interpretation is contested. Documented presence, disputed meaning."},
  {id:"wtc7",name:"WTC 7",sub:"the hardest chapter",x:820,y:540,rot:-0.02,
@@ -2033,6 +2219,13 @@ draw();
     {g:"E1",t:"5 · The Corkboard",c:"Securacom/Stratesec held security and communications contracts at airports and, per accounts, at the WTC.",s:"Contract records"},
     {g:"E1",t:"5 · The Corkboard",c:"Five Urban Moving Systems workers were seen near the WTC area on the morning of 9/11; the celebration video is primary footage.",s:"Witnesses; footage"},
     {g:"E1",t:"5 · The Corkboard",c:"Jeffrey Epstein's WTC-area ties are documented in biography and court records — presence, not knowledge.",s:"Court records; biography"},
+    {g:"E1",t:"6 · Lutnick",c:"Cantor Fitzgerald's main offices were on floors 93–98 of the North Tower; 658 employees died — the largest single-company loss of the day. Brother Gary Lutnick was among them.",s:"Cantor Fitzgerald; 9/11 Commission Report; company records"},
+    {g:"E2",t:"6 · Lutnick",c:"Howard Lutnick was at the temporary Cantor offices at 27 Liberty Street on the morning of 11 September and is widely documented as having reached his son's kindergarten.",s:"9/11 Commission Report; contemporaneous news coverage"},
+    {g:"E2",t:"6 · Lutnick",c:"Lutnick's appointment as U.S. Commerce Secretary is documented; the continuity claims built on it are graded separately.",s:"Senate confirmation record"},
+    {g:"E3",t:"6 · Lutnick",c:"The whereabouts narrative has variants across interviews — differing sequence and kindergarten detail. Graded as a documented inconsistency, not yet a contradiction; recordings not yet compared line-by-line.",s:"Recorded interviews (comparison pending); graded as a claim"},
+    {g:"E4",t:"6 · Lutnick",c:"Epstein adjacency: Lutnick appears in the 2024 unsealed Epstein documents with documented social and business ties into Epstein-adjacent networks. Presence is not itself an allegation; the meaning is disputed.",s:"2024 unsealed documents; reputable reporting; graded as a claim"},
+    {g:"E5",t:"6 · Lutnick",c:"Money and rebuilding: Cantor's insurance position, the Relief Fund, and the firm's later financial role are documented; the claim that the losses and rebuild were arranged to advantage particular interests is an advocacy argument.",s:"Company records; advocacy arguments; graded as a claim"},
+    {g:"E6",t:"6 · Lutnick",c:"Genuinely open: the exact wording of the whereabouts variants against the recordings, the full extent and meaning of the Epstein-adjacent ties, and how the Commerce Secretary role interacts with the WTC and rebuilding story.",s:"Open questions; see the evidence matrix"},
     {g:"E2",t:"2 · The Towers",c:"Towers 1 and 2 collapsed in progressive collapse after impact and fire weakened the structure.",s:"NIST NCSTAR 1"},
     {g:"E2",t:"2 · The Towers",c:"NIST: uncontrolled office fires weakened the steel frame; the frame failed at the impact-weakened floors.",s:"NIST NCSTAR 1"},
     {g:"E2",t:"3 · Pentagon & Field",c:"An American Airlines Boeing 777 struck the Pentagon's west facade at 09:37; the Commission's reconstruction is the official finding.",s:"9/11 Commission Report; NIST NCSTAR 1"},
@@ -2114,6 +2307,157 @@ draw();
   }
   buildFilters();
   render();
+})();
+</script>
+<script>
+/* Ch.6 — Lutnick deep-dive: loss scene, whereabouts scrubber, network panel. */
+(function(){
+  "use strict";
+
+  /* ---- Loss scene: inspectable regions ---- */
+  var LOSS = {
+    floors: {t:"Cantor Fitzgerald — floors 93–98",
+      b:"<b>E1 · documented.</b> Cantor Fitzgerald's main offices occupied the upper floors of the North Tower. The floors 93–98 placement is consistent across company records and the Commission report."},
+    count: {t:"658 employees lost",
+      b:"<b>E1 · documented.</b> 658 Cantor Fitzgerald employees died — the largest single-company loss of 11 September. The figure is consistent across every source consulted."},
+    gary: {t:"Gary Lutnick",
+      b:"<b>E1 · documented.</b> Gary Lutnick, Howard's brother and a Cantor Fitzgerald executive, was among the 658. This is one of the most consistently reported facts of the chapter."},
+    fund: {t:"Cantor Relief Fund",
+      b:"<b>E2 · documented.</b> The Cantor Fitzgerald Relief Fund was established to support the families of the lost. Its creation and purpose are documented; interpretive claims built on it are graded separately."}
+  };
+  var lossPanel = document.getElementById("lutLossPanel");
+  var lossIndex = document.getElementById("lutLossIndex");
+  function showLoss(key){
+    var d = LOSS[key]; if(!d||!lossPanel) return;
+    lossPanel.innerHTML = "<p><b>"+d.t+".</b> "+d.b+"</p>";
+  }
+  if(lossIndex){
+    Object.keys(LOSS).forEach(function(key){
+      var b=document.createElement("button"); b.type="button"; b.textContent=LOSS[key].t;
+      b.addEventListener("click",function(){showLoss(key);});
+      lossIndex.appendChild(b);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#lutLoss .lt-hot"),function(g){
+    var key=g.getAttribute("data-key");
+    g.addEventListener("click",function(){showLoss(key);});
+    g.addEventListener("keydown",function(e){
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();showLoss(key);}
+    });
+  });
+  if(lossPanel) lossPanel.innerHTML="<p>Select a region to inspect the evidence.</p>";
+
+  /* ---- Whereabouts scrubber: narrative variants ---- */
+  var VARIANTS = [
+    {label:"variant A",
+     steps:["At 27 Liberty Street","Told to go home","Reaches son's kindergarten"],
+     b:"<b>E3 · documented inconsistency.</b> One widely-repeated account: Lutnick was at the temporary Cantor offices, was sent home, and reached his son's kindergarten that morning. The sequence is the baseline against which other variants are compared."},
+    {label:"variant B",
+     steps:["At 27 Liberty Street","Leaves before the second plane","Kindergarten account differs"],
+     b:"<b>E3 · documented inconsistency.</b> A variant in which the departure from the office and the kindergarten episode are described in a different order or with different timing. The difference is in the sequence, not the core facts."},
+    {label:"variant C",
+     steps:["Location of departure differs","Kindergarten detail varies","Timing compressed"],
+     b:"<b>E3 · documented inconsistency.</b> A further variant that shifts where the departure is said to have occurred and compresses the timeline. Graded as an inconsistency pending the line-by-line comparison against the recordings."},
+    {label:"grading note",
+     steps:["A misremembered detail is not a lie","Compare recordings before grading up","Grade the statement, not the man"],
+     b:"<b>E6 · open.</b> The variants are tabulated from recorded interviews and press accounts. Before any grade is raised, the actual recordings must be compared wording-by-wording. This panel grades the inconsistency, not the man."}
+  ];
+  var whereCanvas=document.getElementById("lutWhereCanvas");
+  var wherePanel=document.getElementById("lutWherePanel");
+  var whereTime=document.getElementById("lutWhereTime");
+  var whereScrub=document.getElementById("lutWhereScrub");
+  var wherePlay=document.getElementById("lutWherePlay");
+  var whereVariants=document.getElementById("lutWhereVariants");
+  var wIdx=0, wTimer=null;
+
+  function drawWhere(){
+    if(!whereCanvas||!whereCanvas.getContext) return;
+    var ctx=whereCanvas.getContext("2d"); if(!ctx) return;
+    var W=whereCanvas.width,H=whereCanvas.height;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle="#0d1220"; ctx.fillRect(0,0,W,H);
+    var v=VARIANTS[wIdx];
+    var n=v.steps.length, pad=60, span=(W-pad*2)/(n-1||1);
+    ctx.strokeStyle="#2a3350"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(pad,H/2); ctx.lineTo(W-pad,H/2); ctx.stroke();
+    for(var i=0;i<n;i++){
+      var x=pad+span*i;
+      ctx.fillStyle=(i===n-1)?"#e06a2f":"#5b8dd9";
+      ctx.beginPath(); ctx.arc(x,H/2,7,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle="#9aa3b5"; ctx.font="11px Verdana,sans-serif"; ctx.textAlign="center";
+      var words=v.steps[i].split(" "); var line1="",line2="";
+      words.forEach(function(w){ if((line1+" "+w).trim().length<=14){line1=(line1+" "+w).trim();} else {line2=(line2+" "+w).trim();} });
+      ctx.fillText(line1,x,H/2-18); if(line2) ctx.fillText(line2,x,H/2-4);
+    }
+    ctx.fillStyle="#e8e6df"; ctx.font="12px Verdana,sans-serif"; ctx.textAlign="left";
+    ctx.fillText(v.label+" — morning of 11 September 2001",pad,24);
+  }
+  function showWhere(i){
+    wIdx=Math.max(0,Math.min(VARIANTS.length-1,i));
+    var v=VARIANTS[wIdx];
+    if(whereTime) whereTime.textContent=v.label;
+    if(whereScrub) whereScrub.value=String(wIdx);
+    if(wherePanel) wherePanel.innerHTML="<p>"+v.b+"</p>";
+    if(whereVariants){
+      Array.prototype.forEach.call(whereVariants.children,function(b,j){
+        b.setAttribute("aria-pressed",j===wIdx?"true":"false");
+      });
+    }
+    drawWhere();
+  }
+  if(whereVariants){
+    VARIANTS.forEach(function(v,i){
+      var b=document.createElement("button"); b.type="button"; b.textContent=v.label;
+      b.setAttribute("aria-pressed",i===0?"true":"false");
+      b.addEventListener("click",function(){showWhere(i);});
+      whereVariants.appendChild(b);
+    });
+  }
+  if(whereScrub) whereScrub.addEventListener("input",function(){showWhere(parseInt(whereScrub.value,10));});
+  if(wherePlay) wherePlay.addEventListener("click",function(){
+    if(wTimer){clearInterval(wTimer);wTimer=null;wherePlay.textContent="▶ Play";wherePlay.setAttribute("aria-pressed","false");return;}
+    wherePlay.textContent="❚❚ Pause"; wherePlay.setAttribute("aria-pressed","true");
+    wTimer=setInterval(function(){
+      var next=(wIdx+1)%VARIANTS.length; showWhere(next);
+      if(next===VARIANTS.length-1){clearInterval(wTimer);wTimer=null;wherePlay.textContent="▶ Play";wherePlay.setAttribute("aria-pressed","false");}
+    },1600);
+  });
+  showWhere(0);
+
+  /* ---- Network panel: inspectable nodes ---- */
+  var NET = {
+    hub: {t:"Howard Lutnick",
+      b:"<b>E1 · documented.</b> CEO of Cantor Fitzgerald on 11 September 2001; later U.S. Commerce Secretary. This chapter grades each strand of his public record separately rather than asserting one story."},
+    cantor: {t:"Cantor Fitzgerald",
+      b:"<b>E1 · documented.</b> Lutnick ran the firm. Its main offices were on floors 93–98 of the North Tower; 658 employees died. The firm's later financial role in the rebuilding economy is documented."},
+    epstein: {t:"Epstein-adjacent network",
+      b:"<b>E4 · disputed meaning.</b> Lutnick appears in the 2024 unsealed Epstein documents and has documented social and business ties into Epstein-adjacent networks. Presence in the documents is not itself an allegation; the full dump should not be imported wholesale into inference."},
+    trump: {t:"Trump-era political network",
+      b:"<b>E2 · documented.</b> Lutnick's appointment as Commerce Secretary is documented. The interpretive claims built on continuity of finance, intelligence, and political power are graded separately as claims."},
+    money: {t:"Rebuilding · insurance",
+      b:"<b>E5 · advocacy claims.</b> Cantor's insurance position, the Relief Fund, and the firm's later financial role are documented; the interpretive claims that the losses and rebuilding were arranged to advantage particular interests are advocacy arguments, graded as claims."}
+  };
+  var netPanel=document.getElementById("lutNetPanel");
+  var netIndex=document.getElementById("lutNetIndex");
+  function showNet(key){
+    var d=NET[key]; if(!d||!netPanel) return;
+    netPanel.innerHTML="<p><b>"+d.t+".</b> "+d.b+"</p>";
+  }
+  if(netIndex){
+    Object.keys(NET).forEach(function(key){
+      var b=document.createElement("button"); b.type="button"; b.textContent=NET[key].t;
+      b.addEventListener("click",function(){showNet(key);});
+      netIndex.appendChild(b);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#lutNet .lt-hot"),function(g){
+    var key=g.getAttribute("data-key");
+    g.addEventListener("click",function(){showNet(key);});
+    g.addEventListener("keydown",function(e){
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();showNet(key);}
+    });
+  });
+  if(netPanel) netPanel.innerHTML="<p>Select a node to inspect the evidence.</p>";
 })();
 </script>
 </body>

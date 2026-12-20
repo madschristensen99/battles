@@ -93,7 +93,7 @@ function applyChapter(i,instant){
   const to={};UNITS.forEach(u=>to[u.id]={x:u.x,y:u.y});
   ch.moves.forEach(m=>{if(to[m.id]){to[m.id].x=m.x;to[m.id].y=m.y;}});
   if(instant||RM.matches){UNITS.forEach(u=>{pos[u.id].x=to[u.id].x;pos[u.id].y=to[u.id].y;});anim=null;}
-  else{anim={from,to,t0:performance.now(),dur:1600};}
+  else{const sp=parseFloat($('speed').value)||1;anim={from,to,t0:performance.now(),dur:1600/sp};}
   draw();
 }
 

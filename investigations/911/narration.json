@@ -179,6 +179,33 @@
           "source": "Documentary method statement; open question on continuity vs pattern-seeking."
         }
       ]
+    },
+    {
+      "id": "ch8",
+      "title": "8 · The Present",
+      "status": "draft",
+      "narration": [
+        {
+          "text": "The prequel does not end in two thousand one. Howard Lutnick — who lost six hundred fifty-eight Cantor Fitzgerald colleagues, including his brother Gary, in the North Tower — was confirmed as United States Secretary of Commerce in February twenty twenty-five. That is a fact of the record, not an interpretation.",
+          "grade": "E1",
+          "source": "Senate confirmation record; Cantor Fitzgerald records."
+        },
+        {
+          "text": "The Trump–Epstein social connection of the two-thousands is documented: photographs, shared social events, and flight logs place the two in the same circles for years. The relationship is a fact of the record; what it meant is argued. This chapter keeps that distinction — documented presence is not proven meaning.",
+          "grade": "E1",
+          "source": "Contemporaneous reporting; flight logs; court records."
+        },
+        {
+          "text": "The January twenty twenty-four unsealed documents from the Giuffre versus Maxwell case place several of these names in the same record. Presence in the documents is documented; reading them as an allegation is an interpretation, and it is graded here as a claim, not a finding. The Lutnick–Trump donor and fundraiser record is likewise documented in campaign-finance records and contemporaneous reporting.",
+          "grade": "E4",
+          "source": "Unsealed court documents (Jan 2024); campaign-finance records; graded as a claim."
+        },
+        {
+          "text": "How much of the present is documented continuity — the same institutions, families, and money recurring — and how much is narrative? The honest answer is some of both, and the chain between the anchors is mostly inference. The rail shows sequence, not causation.",
+          "grade": "E6",
+          "source": "This investigation; open question."
+        }
+      ]
     }
   ]
 }

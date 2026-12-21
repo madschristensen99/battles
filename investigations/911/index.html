@@ -3369,6 +3369,7 @@ body.capbar-on #voToggle,body.capbar-on #voAllFixed,body.capbar-on #voResumeFixe
     <button type="button" id="capClose" aria-label="Close captions">Close</button>
     <button type="button" id="voPlay" aria-label="Play or pause chapter narration">&#9654; Play narration</button>
     <button type="button" id="voAll" aria-pressed="false" aria-label="Play all chapters continuously" title="Chain every chapter's narration from the beginning">&#9654; Play all</button>
+    <button type="button" id="voRestart" aria-label="Restart narration from the beginning" title="Discard the saved resume point and restart from chapter 1">&#9198; Restart</button>
   </div>
 </div>
 <script>
@@ -3538,6 +3539,21 @@ body.capbar-on #voToggle,body.capbar-on #voAllFixed,body.capbar-on #voResumeFixe
     showResume();
     if(!NARR)fetch("narration.json").then(function(r){return r.json();}).then(function(x){NARR=x;showResume();}).catch(function(){});
   }
+  /* --- restart from the beginning ---------------------------------------- */
+  var voRestart=document.getElementById("voRestart");
+  if(voRestart)voRestart.addEventListener("click",function(){
+    try{localStorage.removeItem(VO_RESUME_KEY);}catch(e){}
+    hideResume();
+    if(!bar.classList.contains("on"))setOn(true);
+    var begin=function(){
+      gotoChapter("ch0");
+      var seek=function(){try{vo.currentTime=0;}catch(e){}vo.play().catch(function(){});};
+      if(vo.readyState>=1){seek();}
+      else{vo.addEventListener("loadedmetadata",seek,{once:true});try{vo.load();}catch(e){}}
+    };
+    if(NARR)begin();
+    else fetch("narration.json").then(function(r){return r.json();}).then(function(x){NARR=x;begin();}).catch(function(){});
+  });
   document.addEventListener("keydown",function(e){
     if(e.metaKey||e.ctrlKey||e.altKey)return;
     if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"))return;

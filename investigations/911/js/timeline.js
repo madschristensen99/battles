@@ -80,7 +80,7 @@ var EVENTS=[
   detail:"Court documents unsealed connect Jeffrey Epstein to figures and flight logs discussed in later commentary.",
   src:"Court records (unsealed)"},
  {t:1962,day:1,lane:"intel",grade:"E1",title:"Operation Northwoods proposed",
-  detail:"Joint Chiefs memorandum \u201cJustification for US Military Intervention in Cuba\u201d (Mar 13, 1962) proposes staged incidents \u2014 including blowing up a US ship and blaming Cuba; rejected by the Kennedy administration.",
+  detail:"Joint Chiefs memorandum \u201cJustification for US Military Intervention in Cuba\u201d (Mar 13, 1962), signed for the JCS by Gen. Lemnitzer, proposes staged incidents. Verbatim from the enclosure: \u201cWe could blow up a US ship in Guantanamo Bay and blame Cuba.\u201d Rejected by the Kennedy administration \u2014 never approved or executed.",
   src:"Declassified DoD/JCS documents (1997)"},
  {t:1933,day:1,lane:"claim",grade:"E2",title:"Business Plot testimony",
   detail:"Smedley Butler testifies to a businessmen's cabal; extent disputed.",

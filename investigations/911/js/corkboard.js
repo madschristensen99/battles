@@ -35,8 +35,10 @@ var NODES=[
  {id:"wtc7",name:"WTC 7",sub:"the hardest chapter",x:820,y:540,rot:-0.02,
   profile:"Forty-seven stories, never struck by a plane, collapsed at 17:20\u201317:21. NIST attributes the collapse to fire-induced failure of critical columns; advocates read the near-free-fall as evidence of demolition."},
  {id:"pilots",name:"Pilots for 9/11 Truth",sub:"advocacy organization",x:300,y:720,rot:0.015,
-  profile:"An organization of pilots publishing \u201c20 questions / 24 reasons\u201d style arguments. Labeled advocacy here — but its arguments are presented in their strongest form, with the official response beside each."}
-];
+  profile:"An organization of pilots publishing \u201c20 questions / 24 reasons\u201d style arguments. Labeled advocacy here — but its arguments are presented in their strongest form, with the official response beside each."},
+ {id:"northwoods",name:"Operation Northwoods",sub:"1962 JCS precedent",x:850,y:235,rot:-0.015,
+  profile:"A declassified 1962 Joint Chiefs memorandum proposing staged incidents — including blowing up a US ship at Guantanamo Bay and blaming Cuba — to justify war with Cuba. Rejected by the Kennedy administration; never executed. It proves such proposals existed and reached senior levels; it does not by itself prove 9/11 was an inside job."}
+ ];
 var EDGES=[
  {a:"hijackers",b:"planes",grade:"E1",label:"19 hijackers aboard",
   detail:"All four aircraft were hijacked by nineteen members of the cell. Documented in FAA transcripts, cockpit voice recordings, and the 9/11 Commission Report. No serious dispute."},
@@ -83,8 +85,16 @@ var EDGES=[
  {a:"moussaoui",b:"hijackers",grade:"E1",label:"The documented 20th hijacker",
   detail:"Zacarias Moussaoui was arrested in the United States on 8 August 2001 — five weeks before the attacks. He was expected to join the cell but did not board. The absence is documented."},
  {a:"moussaoui",b:"commission",grade:"E6",label:"What he knew — open",
-  detail:"What Moussaoui knew, and why he was left behind, remains genuinely open. Honest uncertainty is the correct output here."}
-];
+  detail:"What Moussaoui knew, and why he was left behind, remains genuinely open. Honest uncertainty is the correct output here."},
+ {a:"northwoods",b:"commission",grade:"E1",label:"Declassified JCS memorandum (1962; released 1997)",
+  detail:"The 15-page JCS memorandum \u201cJustification for US Military Intervention in Cuba\u201d (13 March 1962), signed for the JCS by Gen. Lyman Lemnitzer, is a declassified primary document (National Security Archive / GWU scan). Its existence and text are documented fact."},
+ {a:"northwoods",b:"commission",grade:"E1",label:"Rejected \u2014 never approved or executed",
+  detail:"The plan was forwarded to McNamara as a \u201cpreliminary submission suitable for planning purposes\u201d but never approved; Kennedy removed Lemnitzer as JCS Chairman (he became SACEUR in January 1963). The decision chain is documented."},
+ {a:"northwoods",b:"bush",grade:"E2",label:"Prequel-era precedent chain",
+  detail:"Both the Business Plot (1933\u201334 testimony) and Northwoods (1962 memorandum) are documented prequel-era episodes in which senior figures contemplated staged or managed political outcomes. Each end is documented; continuity of purpose is inference."},
+ {a:"northwoods",b:"planes",grade:"E4",label:"Staged-incident precedent \u2014 context, not proof",
+  detail:"Northwoods proves such proposals existed and reached senior levels; it does not by itself prove 9/11 was an inside job. It is context for why viewers ask whether such operations are conceivable \u2014 a documented precedent, not evidence of execution on 9/11."}
+ ];
 function nodeById(id){for(var i=0;i<NODES.length;i++)if(NODES[i].id===id)return NODES[i];return null;}
 function nameOf(id){var n=nodeById(id);return n?n.name:id;}
 var panel=document.getElementById("corkPanel");

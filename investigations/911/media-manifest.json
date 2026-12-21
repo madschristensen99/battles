@@ -14,7 +14,7 @@
       "rights-cleared",
       "unclear-verify-before-embed"
     ],
-    "policy": "As of this manifest, all items are reference-only: the documentary currently uses original canvas/SVG/HTML visualizations and no external clips. Any future embedding requires rights verification recorded here first."
+    "policy": "Documentary visuals are original canvas/SVG/HTML; no external clips are embedded. Voiceover items (vo-*) are generated artifacts synthesized from narration.json and are downloadable; they are not yet wired into the page. Any future embedding of third-party media requires rights verification recorded here first."
   },
   "items": [
     {
@@ -192,6 +192,149 @@
       "timestamps": "Wartime looting 1942-1945; legends postwar",
       "relevance": "Ch.7 prequel: separates documented looting, postwar recovery programs, intelligence-connected treasure claims, and unsupported mythology.",
       "usage": "reference-only"
+    },
+    {
+      "id": "vo-ch0",
+      "title": "0 · Cold Open — voiceover narration",
+      "type": "audio",
+      "source_url": "battles/investigations/911/audio/vo-ch0.mp3",
+      "rights": "rights-cleared",
+      "rights_note": "Generated artifact of this project: synthesized locally from narration.json with Microsoft Edge neural TTS (edge-tts, en-US-AndrewNeural). Not third-party footage; no external license applies to the recording itself.",
+      "timestamps": "Synthesized 2026-12-21; 2 paragraphs, 32.3s",
+      "relevance": "Voiceover for chapter '0 · Cold Open' per the narration.json voiceover contract; reads paragraph text verbatim with grade labels unvoiced. Caption-bar sync file.",
+      "usage": "downloadable"
+    },
+    {
+      "id": "vo-ch1",
+      "title": "1 · The Morning — voiceover narration",
+      "type": "audio",
+      "source_url": "battles/investigations/911/audio/vo-ch1.mp3",
+      "rights": "rights-cleared",
+      "rights_note": "Generated artifact of this project: synthesized locally from narration.json with Microsoft Edge neural TTS (edge-tts, en-US-AndrewNeural). Not third-party footage; no external license applies to the recording itself.",
+      "timestamps": "Synthesized 2026-12-21; 3 paragraphs, 53.7s",
+      "relevance": "Voiceover for chapter '1 · The Morning' per the narration.json voiceover contract; reads paragraph text verbatim with grade labels unvoiced. Caption-bar sync file.",
+      "usage": "downloadable"
+    },
+    {
+      "id": "vo-ch10",
+      "title": "10 · The Arguments — voiceover narration",
+      "type": "audio",
+      "source_url": "battles/investigations/911/audio/vo-ch10.mp3",
+      "rights": "rights-cleared",
+      "rights_note": "Generated artifact of this project: synthesized locally from narration.json with Microsoft Edge neural TTS (edge-tts, en-US-AndrewNeural). Not third-party footage; no external license applies to the recording itself.",
+      "timestamps": "Synthesized 2026-12-21; 5 paragraphs, 77.9s",
+      "relevance": "Voiceover for chapter '10 · The Arguments' per the narration.json voiceover contract; reads paragraph text verbatim with grade labels unvoiced. Caption-bar sync file.",
+      "usage": "downloadable"
+    },
+    {
+      "id": "vo-ch11",
+      "title": "11 · What Remains Open — voiceover narration",
+      "type": "audio",
+      "source_url": "battles/investigations/911/audio/vo-ch11.mp3",
+      "rights": "rights-cleared",
+      "rights_note": "Generated artifact of this project: synthesized locally from narration.json with Microsoft Edge neural TTS (edge-tts, en-US-AndrewNeural). Not third-party footage; no external license applies to the recording itself.",
+      "timestamps": "Synthesized 2026-12-21; 6 paragraphs, 108.2s",
+      "relevance": "Voiceover for chapter '11 · What Remains Open' per the narration.json voiceover contract; reads paragraph text verbatim with grade labels unvoiced. Caption-bar sync file.",
+      "usage": "downloadable"
+    },
+    {
+      "id": "vo-ch2",
+      "title": "2 · The Towers — voiceover narration",
+      "type": "audio",
+      "source_url": "battles/investigations/911/audio/vo-ch2.mp3",
+      "rights": "rights-cleared",
+      "rights_note": "Generated artifact of this project: synthesized locally from narration.json with Microsoft Edge neural TTS (edge-tts, en-US-AndrewNeural). Not third-party footage; no external license applies to the recording itself.",
+      "timestamps": "Synthesized 2026-12-21; 3 paragraphs, 65.7s",
+      "relevance": "Voiceover for chapter '2 · The Towers' per the narration.json voiceover contract; reads paragraph text verbatim with grade labels unvoiced. Caption-bar sync file.",
+      "usage": "downloadable"
+    },
+    {
+      "id": "vo-ch3",
+      "title": "3 · Pentagon & Field — voiceover narration",
+      "type": "audio",
+      "source_url": "battles/investigations/911/audio/vo-ch3.mp3",
+      "rights": "rights-cleared",
+      "rights_note": "Generated artifact of this project: synthesized locally from narration.json with Microsoft Edge neural TTS (edge-tts, en-US-AndrewNeural). Not third-party footage; no external license applies to the recording itself.",
+      "timestamps": "Synthesized 2026-12-21; 3 paragraphs, 66.6s",
+      "relevance": "Voiceover for chapter '3 · Pentagon & Field' per the narration.json voiceover contract; reads paragraph text verbatim with grade labels unvoiced. Caption-bar sync file.",
+      "usage": "downloadable"
+    },
+    {
+      "id": "vo-ch4",
+      "title": "4 · WTC 7 — voiceover narration",
+      "type": "audio",
+      "source_url": "battles/investigations/911/audio/vo-ch4.mp3",
+      "rights": "rights-cleared",
+      "rights_note": "Generated artifact of this project: synthesized locally from narration.json with Microsoft Edge neural TTS (edge-tts, en-US-AndrewNeural). Not third-party footage; no external license applies to the recording itself.",
+      "timestamps": "Synthesized 2026-12-21; 3 paragraphs, 54.1s",
+      "relevance": "Voiceover for chapter '4 · WTC 7' per the narration.json voiceover contract; reads paragraph text verbatim with grade labels unvoiced. Caption-bar sync file.",
+      "usage": "downloadable"
+    },
+    {
+      "id": "vo-ch5",
+      "title": "5 · The Corkboard — voiceover narration",
+      "type": "audio",
+      "source_url": "battles/investigations/911/audio/vo-ch5.mp3",
+      "rights": "rights-cleared",
+      "rights_note": "Generated artifact of this project: synthesized locally from narration.json with Microsoft Edge neural TTS (edge-tts, en-US-AndrewNeural). Not third-party footage; no external license applies to the recording itself.",
+      "timestamps": "Synthesized 2026-12-21; 2 paragraphs, 34.7s",
+      "relevance": "Voiceover for chapter '5 · The Corkboard' per the narration.json voiceover contract; reads paragraph text verbatim with grade labels unvoiced. Caption-bar sync file.",
+      "usage": "downloadable"
+    },
+    {
+      "id": "vo-ch6",
+      "title": "6 · Lutnick — voiceover narration",
+      "type": "audio",
+      "source_url": "battles/investigations/911/audio/vo-ch6.mp3",
+      "rights": "rights-cleared",
+      "rights_note": "Generated artifact of this project: synthesized locally from narration.json with Microsoft Edge neural TTS (edge-tts, en-US-AndrewNeural). Not third-party footage; no external license applies to the recording itself.",
+      "timestamps": "Synthesized 2026-12-21; 3 paragraphs, 58.0s",
+      "relevance": "Voiceover for chapter '6 · Lutnick' per the narration.json voiceover contract; reads paragraph text verbatim with grade labels unvoiced. Caption-bar sync file.",
+      "usage": "downloadable"
+    },
+    {
+      "id": "vo-ch7",
+      "title": "7 · The Deep Lineage — voiceover narration",
+      "type": "audio",
+      "source_url": "battles/investigations/911/audio/vo-ch7.mp3",
+      "rights": "rights-cleared",
+      "rights_note": "Generated artifact of this project: synthesized locally from narration.json with Microsoft Edge neural TTS (edge-tts, en-US-AndrewNeural). Not third-party footage; no external license applies to the recording itself.",
+      "timestamps": "Synthesized 2026-12-21; 3 paragraphs, 64.7s",
+      "relevance": "Voiceover for chapter '7 · The Deep Lineage' per the narration.json voiceover contract; reads paragraph text verbatim with grade labels unvoiced. Caption-bar sync file.",
+      "usage": "downloadable"
+    },
+    {
+      "id": "vo-ch8",
+      "title": "8 · The Present — voiceover narration",
+      "type": "audio",
+      "source_url": "battles/investigations/911/audio/vo-ch8.mp3",
+      "rights": "rights-cleared",
+      "rights_note": "Generated artifact of this project: synthesized locally from narration.json with Microsoft Edge neural TTS (edge-tts, en-US-AndrewNeural). Not third-party footage; no external license applies to the recording itself.",
+      "timestamps": "Synthesized 2026-12-21; 4 paragraphs, 81.4s",
+      "relevance": "Voiceover for chapter '8 · The Present' per the narration.json voiceover contract; reads paragraph text verbatim with grade labels unvoiced. Caption-bar sync file.",
+      "usage": "downloadable"
+    },
+    {
+      "id": "vo-ch9",
+      "title": "9 · The Witnesses — voiceover narration",
+      "type": "audio",
+      "source_url": "battles/investigations/911/audio/vo-ch9.mp3",
+      "rights": "rights-cleared",
+      "rights_note": "Generated artifact of this project: synthesized locally from narration.json with Microsoft Edge neural TTS (edge-tts, en-US-AndrewNeural). Not third-party footage; no external license applies to the recording itself.",
+      "timestamps": "Synthesized 2026-12-21; 4 paragraphs, 79.0s",
+      "relevance": "Voiceover for chapter '9 · The Witnesses' per the narration.json voiceover contract; reads paragraph text verbatim with grade labels unvoiced. Caption-bar sync file.",
+      "usage": "downloadable"
+    },
+    {
+      "id": "vo-chep",
+      "title": "Epilogue · The Names — voiceover narration",
+      "type": "audio",
+      "source_url": "battles/investigations/911/audio/vo-chep.mp3",
+      "rights": "rights-cleared",
+      "rights_note": "Generated artifact of this project: synthesized locally from narration.json with Microsoft Edge neural TTS (edge-tts, en-US-AndrewNeural). Not third-party footage; no external license applies to the recording itself.",
+      "timestamps": "Synthesized 2026-12-21; 4 paragraphs, 61.0s",
+      "relevance": "Voiceover for chapter 'Epilogue · The Names' per the narration.json voiceover contract; reads paragraph text verbatim with grade labels unvoiced. Caption-bar sync file.",
+      "usage": "downloadable"
     }
   ]
 }

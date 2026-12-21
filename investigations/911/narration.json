@@ -317,6 +317,33 @@
           "source": "This investigation; closing statement."
         }
       ]
+    },
+    {
+      "id": "chep",
+      "title": "Epilogue · The Names",
+      "status": "built",
+      "narration": [
+        {
+          "text": "The documentary ends here — on names, not on theories. Every claim in this investigation has been graded; the names are not graded. They are the reason the grading matters.",
+          "grade": "E1",
+          "source": "This investigation; closing statement."
+        },
+        {
+          "text": "Two thousand nine hundred seventy-seven names. The official death toll is documented: 2,977 victims — plus the nineteen hijackers — each name recorded in the official registry. The count is a fact of the record, not an estimate.",
+          "grade": "E1",
+          "source": "9/11 Commission Report casualty counts; 9/11 Memorial & Museum registry."
+        },
+        {
+          "text": "The source hierarchy is documented and applied: primary documents first — the Commission Report, the NIST studies, FAA and NORAD transcripts, declassified files, court records — then reputable secondary sources, then advocacy sources, each labeled as advocacy wherever it appears.",
+          "grade": "E2",
+          "source": "This investigation; source ledger."
+        },
+        {
+          "text": "The names outlast the arguments. What the evidence will support next is genuinely open — the record stays open so that the next evidence can move it. The names do not change; the questions about them do.",
+          "grade": "E6",
+          "source": "This investigation; open question."
+        }
+      ]
     }
   ]
 }

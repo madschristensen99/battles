@@ -1471,11 +1471,70 @@ footer.site{border-top:1px solid var(--line);padding:14px 18px;
   </div>
 </section>
 
-<section class="chapter" id="chep" data-title="Epilogue · The Names" data-status="planned">
+<section class="chapter" id="chep" data-title="Epilogue · The Names" data-status="built">
   <div class="kicker">Epilogue</div>
   <h2>The names</h2>
-  <p>Planned: the 2,977 names scroll, credits, and the full source list — primary documents
-  first, then reputable secondary sources, then advocacy sources, each labeled.</p>
+  <p>The documentary ends here — on names, not on theories. Every claim in this investigation
+  has been graded; the names are not graded. They are the reason the grading matters. Each dot
+  below is one documented name in the official registry of the 2,977 who died. Click the field
+  to inspect it; read the source ledger to see exactly what this investigation relied on, in
+  what order of trust, with every advocacy source labeled.</p>
+
+  <div class="claim g1"><span class="badge E1">E1</span> 2,977 names. The official death toll
+    is documented: 2,977 victims — plus the 19 hijackers — each name recorded in the official
+    registry of the September 11 attacks. The count is a fact of the record, not an estimate.
+    <span class="src">Source: 9/11 Commission Report casualty counts; 9/11 Memorial &amp; Museum registry.</span></div>
+
+  <div class="claim g1"><span class="badge E1">E1</span> The names are the record's anchor.
+    Every claim in this documentary carries a grade; the names carry no grade, because they are
+    not claims — they are the documented individuals the claims are about. The documentary ends
+    on names so that no theory, however graded, is allowed to forget what it is about.
+    <span class="src">Source: this investigation; closing statement.</span></div>
+
+  <div class="claim g2"><span class="badge E2">E2</span> The source hierarchy is documented
+    and applied: primary documents first — the Commission Report, the NIST studies, FAA/NORAD
+    transcripts, declassified files, court records — then reputable secondary sources, then
+    advocacy sources, each labeled as advocacy wherever it appears. The ledger below lists them.
+    <span class="src">Source: this investigation; source ledger below.</span></div>
+
+  <div class="claim g6"><span class="badge E6">E6</span> The names outlast the arguments.
+    What the evidence will support next is genuinely open — the record stays open so that the
+    next evidence can move it. The names do not change; the questions about them do.
+    <span class="src">Source: this investigation; open question.</span></div>
+
+  <div class="lut" id="epRoot">
+    <div class="lt-head">
+      <h3>The names field — 2,977 documented names, and the ledger behind them</h3>
+      <span class="lt-hint">click the field or an anchor to inspect</span>
+    </div>
+    <canvas id="namesCanvas" width="900" height="300"
+      aria-label="A field of 2,977 small dots, one for each documented name in the official registry of the September 11 victims. An equivalent description and the source ledger follow below."></canvas>
+    <div class="lt-panel" id="epPanel" aria-live="polite"></div>
+    <div class="lt-index" id="epIndex" role="group" aria-label="Inspect epilogue anchors"></div>
+    <div class="lt-note">Each dot is one documented name. The field is a representation, not a
+    list — the full registry is maintained by the 9/11 Memorial &amp; Museum. Nothing here is
+    asserted without a grade; the names themselves need none.</div>
+  </div>
+
+  <h3 style="margin-top:1.4em">The source ledger — primary, secondary, advocacy</h3>
+  <p>Every source this investigation relied on, in order of trust. Advocacy sources are labeled
+  as advocacy wherever they appear in the chapters and the matrix.</p>
+  <ul>
+    <li><b>Primary documents.</b> 9/11 Commission Report (2004); NIST NCSTAR 1 and NCSTAR 1-7;
+      FAA and NORAD transcripts; declassified CIA files (2002–2003); Joint Inquiry record (2003);
+      declassified DoD/JCS Northwoods documents (1997); Butler testimony (1933–34); Port Authority
+      lease records; 2024 unsealed court documents; campaign-finance records.</li>
+    <li><b>Reputable secondary sources.</b> Contemporaneous news coverage; standard histories;
+      Senate confirmation records; company records.</li>
+    <li><b>Advocacy sources — labeled.</b> Pilots for 9/11 Truth; advocacy accounts of the
+      &ldquo;dancing Israelis&rdquo;; revisionist Pearl Harbor arguments; treasure folklore.
+      Each appears in the chapters and matrix graded as a claim, never as a finding.</li>
+  </ul>
+
+  <p><b>Credits.</b> This investigation was built as an open, evidence-graded documentary:
+  every claim carries a grade (E1–E6, defined in the legend at the top of every chapter), every
+  grade carries a source, and every open question is labeled as open. It is an investigation,
+  not a verdict. The names are the point.</p>
 </section>
 
 </main>
@@ -2725,7 +2784,11 @@ draw();
     {g:"E2",t:"11 · Open",c:"The official record flags its own limits: the Commission and NIST studies state where evidence is thin and where conclusions rest on inference — the known unknowns are documented, not hidden.",s:"9/11 Commission Report; NIST NCSTAR 1 and 1-7"},
     {g:"E6",t:"11 · Open",c:"Why cockpit voice and transponder anomalies were not acted on in real time: what controllers saw is documented; whether earlier action would have changed anything remains open.",s:"FAA/NORAD transcripts; 9/11 Commission Report; open question"},
     {g:"E6",t:"11 · Open",c:"Intelligence failure or ignored warning: the documented items (Moussaoui arrest, August 6 briefing, Phoenix memo) are facts; how to weigh them is genuinely open.",s:"9/11 Commission Report; declassified CIA records; open question"},
-    {g:"E6",t:"11 · Open",c:"Whether any named individual had foreknowledge beyond the circumstantial remains open; honest uncertainty is the correct output.",s:"This investigation; open question"}
+    {g:"E6",t:"11 · Open",c:"Whether any named individual had foreknowledge beyond the circumstantial remains open; honest uncertainty is the correct output.",s:"This investigation; open question"},
+    {g:"E1",t:"12 · Epilogue",c:"2,977 victims — plus the 19 hijackers — each name recorded in the official registry of the September 11 attacks; the count is a fact of the record, not an estimate.",s:"9/11 Commission Report casualty counts; 9/11 Memorial & Museum registry"},
+    {g:"E1",t:"12 · Epilogue",c:"The names are the record's anchor: every claim carries a grade, the names carry none — they are the documented individuals the claims are about.",s:"This investigation; closing statement"},
+    {g:"E2",t:"12 · Epilogue",c:"The source hierarchy is documented and applied: primary documents first, then reputable secondary sources, then advocacy sources, each labeled as advocacy.",s:"This investigation; source ledger"},
+    {g:"E6",t:"12 · Epilogue",c:"The names outlast the arguments: what the evidence will support next is genuinely open; the record stays open so the next evidence can move it.",s:"This investigation; open question"}
   ];
   var GRADES=["E1","E2","E3","E4","E5","E6"];
   var gradeFilter="ALL",threadFilter="ALL";
@@ -3140,6 +3203,72 @@ draw();
     });
   });
   if(openPanel) openPanel.innerHTML="<p>Select an anchor to inspect what is documented and what remains open.</p>";
+})();
+</script>
+<script>
+/* Epilogue — The Names: 2,977-dot names field + inspectable source-ledger anchors. */
+(function(){
+  "use strict";
+
+  var EP = {
+    nam: {t:"The names (documented)",
+      b:"<b>E1 · documented record.</b> 2,977 victims — plus the 19 hijackers — each name recorded in the official registry of the September 11 attacks. The count is a fact of the record, not an estimate. Every dot in the field above is one documented name; the full registry is maintained by the 9/11 Memorial &amp; Museum."},
+    led: {t:"The source ledger (documented hierarchy)",
+      b:"<b>E2 · documented hierarchy.</b> Primary documents first — the Commission Report, the NIST studies, FAA/NORAD transcripts, declassified files, court records — then reputable secondary sources, then advocacy sources, each labeled as advocacy wherever it appears. The ledger is printed in full in this chapter."},
+    cre: {t:"Credits (closing statement)",
+      b:"<b>Closing statement.</b> This investigation was built as an open, evidence-graded documentary: every claim carries a grade (E1–E6), every grade carries a source, and every open question is labeled as open. It is an investigation, not a verdict. The names are the point."},
+    opn: {t:"What stays open",
+      b:"<b>E6 · open question.</b> What the evidence will support next is genuinely open — the record stays open so that the next evidence can move it. The names do not change; the questions about them do."}
+  };
+  var epPanel = document.getElementById("epPanel");
+  var epIndex = document.getElementById("epIndex");
+  function showEp(key){
+    var d = EP[key]; if(!d||!epPanel) return;
+    epPanel.innerHTML = "<p><b>"+d.t+".</b> "+d.b+"</p>";
+  }
+  if(epIndex){
+    Object.keys(EP).forEach(function(key){
+      var b=document.createElement("button"); b.type="button"; b.textContent=EP[key].t;
+      b.addEventListener("click",function(){showEp(key);});
+      epIndex.appendChild(b);
+    });
+  }
+
+  // Names field: 2,977 dots, one per documented name. Static draw; redraw on resize.
+  var cv = document.getElementById("namesCanvas");
+  if(cv && cv.getContext){
+    var TOTAL = 2977;
+    function draw(){
+      var ctx = cv.getContext("2d"); if(!ctx) return;
+      var w = cv.clientWidth || cv.width, h = cv.clientHeight || cv.height;
+      var dpr = window.devicePixelRatio || 1;
+      cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      ctx.clearRect(0,0,w,h);
+      var cols = Math.max(20, Math.floor(w/9));
+      var rows = Math.ceil(TOTAL/cols);
+      var gapX = w/cols, gapY = h/rows;
+      var r = Math.max(1.2, Math.min(gapX,gapY)*0.28);
+      ctx.fillStyle = "#5b8dd9";
+      for(var i=0;i<TOTAL;i++){
+        var cx = (i%cols)*gapX + gapX/2;
+        var cy = Math.floor(i/cols)*gapY + gapY/2;
+        ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fill();
+      }
+    }
+    draw();
+    var rt; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(draw,150);});
+    cv.addEventListener("click",function(e){
+      var rect = cv.getBoundingClientRect();
+      var w = rect.width||cv.width, cols = Math.max(20, Math.floor(w/9));
+      var gapX = w/cols, gapY = (rect.height||cv.height)/Math.ceil(TOTAL/cols);
+      var i = Math.floor((e.clientX-rect.left)/gapX) + Math.floor((e.clientY-rect.top)/gapY)*cols;
+      i = Math.max(0, Math.min(TOTAL-1, i));
+      if(epPanel) epPanel.innerHTML = "<p><b>Dot "+(i+1)+" of 2,977.</b> Each dot is one documented name in the official registry of the September 11 victims. The field is a representation, not a list — the full registry is maintained by the 9/11 Memorial &amp; Museum. <b>E1 · documented record.</b></p>";
+    });
+    cv.style.cursor = "pointer";
+  }
+  if(epPanel) epPanel.innerHTML="<p>Select an anchor — or click the names field — to inspect the record behind the epilogue.</p>";
 })();
 </script>
 <style>

@@ -3589,6 +3589,10 @@ body.capbar-on #voToggle,body.capbar-on #voAllFixed,body.capbar-on #voResumeFixe
   vo.addEventListener("play",function(){voLabel(true);});
   vo.addEventListener("pause",function(){voLabel(false);saveResume();});
   vo.addEventListener("ended",function(){voLabel(false);if(progFill)progFill.style.width="0";saveResume();});
+  /* A src swap during playback (chapter switch) fires emptied/abort, not pause;
+     keep the play/label state honest instead of leaving a stale "Listening". */
+  vo.addEventListener("emptied",function(){voLabel(false);});
+  vo.addEventListener("abort",function(){voLabel(false);});
   voPlay.addEventListener("click",voTogglePlay);
   voTog.addEventListener("click",function(){
     if(!bar.classList.contains("on"))setOn(true);
@@ -3624,7 +3628,15 @@ body.capbar-on #voToggle,body.capbar-on #voAllFixed,body.capbar-on #voResumeFixe
   function startPlayAll(){
     playAll=true;voAllLabel();hideResume();
     if(!bar.classList.contains("on"))setOn(true);
-    var begin=function(){gotoChapter("ch0");vo.play().catch(function(){});};
+    /* Restart from the beginning even when ch0's audio is already loaded and
+       paused mid-chapter (syncVo would early-return and play() would resume
+       from the stale position). Same seek-reset pattern as Restart. */
+    var begin=function(){
+      gotoChapter("ch0");
+      var seek=function(){try{vo.currentTime=0;}catch(e){}vo.play().catch(function(){});};
+      if(vo.readyState>=1){seek();}
+      else{vo.addEventListener("loadedmetadata",seek,{once:true});try{vo.load();}catch(e){}}
+    };
     if(NARR)begin();
     else fetch("narration.json").then(function(r){return r.json();}).then(function(d){NARR=d;begin();}).catch(function(){});
   }

@@ -121,7 +121,7 @@
     epstein: {t:"Epstein-adjacent network",
       b:"<b>E4 · disputed meaning; with one documented E1 contradiction.</b> Lutnick appears in the 2024 unsealed Epstein documents and has documented social and business ties into Epstein-adjacent networks. His Oct 2025 on-record statement versus the Jan 2026 file releases is a documented contradiction — see the panel below this diagram. Presence in the documents is not itself an allegation; the full dump should not be imported wholesale into inference."},
     trump: {t:"Trump-era political network",
-      b:"<b>E2 · documented.</b> Lutnick's appointment as Commerce Secretary is documented. The interpretive claims built on continuity of finance, intelligence, and political power are graded separately as claims."},
+      b:"<b>E2 · documented.</b> Lutnick's appointment as Commerce Secretary is documented. FEC records document large individual contributions under the name Howard W. Lutnick of New York, employer recorded as Cantor Fitzgerald — including $5,000,000 to MAGA Inc. (Aug 2024) and $5,000,000 to the Congressional Leadership Fund (Apr 2026); the contribution count is a name-match search, not a verified identity rollup. The interpretive claims built on continuity of finance, intelligence, and political power are graded separately as claims."},
     money: {t:"Rebuilding · insurance",
       b:"<b>E5 · advocacy claims.</b> Cantor's insurance position, the Relief Fund, and the firm's later financial role are documented; the interpretive claims that the losses and rebuilding were arranged to advantage particular interests are advocacy arguments, graded as claims."}
   };

@@ -93,7 +93,11 @@ var EDGES=[
  {a:"northwoods",b:"bush",grade:"E2",label:"Prequel-era precedent chain",
   detail:"Both the Business Plot (1933\u201334 testimony) and Northwoods (1962 memorandum) are documented prequel-era episodes in which senior figures contemplated staged or managed political outcomes. Each end is documented; continuity of purpose is inference."},
  {a:"northwoods",b:"planes",grade:"E4",label:"Staged-incident precedent \u2014 context, not proof",
-  detail:"Northwoods proves such proposals existed and reached senior levels; it does not by itself prove 9/11 was an inside job. It is context for why viewers ask whether such operations are conceivable \u2014 a documented precedent, not evidence of execution on 9/11."}
+  detail:"Northwoods proves such proposals existed and reached senior levels; it does not by itself prove 9/11 was an inside job. It is context for why viewers ask whether such operations are conceivable \u2014 a documented precedent, not evidence of execution on 9/11."},
+ {a:"lutnick",b:"epstein",grade:"E1",label:"Documented contradiction — Oct 2025 statement vs Jan 2026 releases",
+  detail:"Lutnick said on the record in an October 2025 interview that he had decided twenty years earlier never to be in the same room with Epstein again; the January 2026 Epstein-file releases document multiple Lutnick–Epstein contacts across 2011–2018, including a 2014 Palm Beach visit. Both halves are documented records; the contradiction itself is the finding, and its meaning is interpretation (E4). See the Ch.6 contradiction panel."},
+ {a:"lutnick",b:"silverstein",grade:"E4",label:"Rebuilding & insurance economy — motive inference",
+  detail:"Claim that the 9/11 losses and the subsequent rebuilding economy advantaged particular interests, linking Cantor’s fate to the Silverstein lease/insurance thread. The documented parts are real: 658 lost, the firm’s survival, the ~$3.2B lease and reported insurance payouts. The motive is inferred, and the counter is documented too: Cantor lost more people than almost any other firm. Graded as a claim, not a finding."}
  ];
 function nodeById(id){for(var i=0;i<NODES.length;i++)if(NODES[i].id===id)return NODES[i];return null;}
 function nameOf(id){var n=nodeById(id);return n?n.name:id;}
@@ -198,7 +202,7 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 function strandsFor(id){
   var out=[];
   for(var i=0;i<EDGES.length;i++){
-    if(EDGES[i].a===id||EDGES[i].b===id)out.push(EDGES[i]);
+    if(EDGES[i].a===id||EDGES[i].b===id)out.push({e:EDGES[i],gi:i});
   }
   return out;
 }
@@ -210,8 +214,8 @@ function renderNode(n){
     html+="<p><b>Graded strands ("+strands.length+")</b> — select one to inspect it:</p>"
       +"<div class=\"cork-strands\">";
     for(var i=0;i<strands.length;i++){
-      var e=strands[i];
-      html+="<button type=\"button\" data-edge=\""+i+"\">"
+      var e=strands[i].e;
+      html+="<button type=\"button\" data-edge=\""+strands[i].gi+"\">"
         +"<span style=\"color:"+GC[e.grade]+"\">["+e.grade+"]</span> "
         +esc(e.label)+" <span style=\"color:var(--e6)\">("+esc(nameOf(e.a))+" \u2194 "+esc(nameOf(e.b))+")</span></button>";
     }

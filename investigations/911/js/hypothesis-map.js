@@ -89,6 +89,7 @@
   Object.keys(NODES).forEach(function(k){
     var n = NODES[k];
     svg += '<g class="lt-hot hm-node" data-key="'+k+'" tabindex="0" role="button" aria-label="'+esc(n.t)+', grade '+n.g+'. Activate to inspect.">'
+      + '<circle class="hm-touch" cx="'+n.x+'" cy="'+n.y+'" r="40" fill="transparent" stroke="none" pointer-events="all"/>'
       + '<circle class="lt-hit" cx="'+n.x+'" cy="'+n.y+'" r="15" fill="'+GC[n.g]+'" fill-opacity="0.18" stroke="'+GC[n.g]+'" stroke-width="2"/>'
       + '<text x="'+n.x+'" y="'+(n.y-24)+'" fill="'+GC[n.g]+'" font-family="Verdana,sans-serif" font-size="10.5" text-anchor="middle">'+esc(n.t)+'</text>'
       + '<text x="'+n.x+'" y="'+(n.y+32)+'" fill="#9aa3b5" font-family="Verdana,sans-serif" font-size="9" text-anchor="middle">'+n.g+'</text>'
@@ -97,9 +98,17 @@
   svg += '</svg>';
   mapEl.innerHTML = svg;
 
+  function revealPanel(){
+    if(window.matchMedia && window.matchMedia("(max-width:760px)").matches){
+      try{ panel.scrollIntoView({behavior:"smooth",block:"nearest"}); }
+      catch(e){ try{ panel.scrollIntoView(); }catch(e2){} }
+    }
+  }
+
   function showStrand(i){
     var s = STRANDS[i]; if(!s) return;
     panel.innerHTML = "<p><b>"+esc(s.t)+" · "+esc(NODES[s.a].t)+" → "+esc(NODES[s.b].t)+" · grade "+s.g+".</b> "+s.body+"</p>";
+    revealPanel();
   }
   function showNode(k){
     var n = NODES[k]; if(!n) return;
@@ -108,13 +117,14 @@
     var html = "<p><b>"+esc(n.t)+" · grade "+n.g+".</b> "+n.body+"</p>";
     if(rel.length){
       html += "<p><b>Strands through this node:</b> "+rel.map(function(o){
-        return "<button type=\"button\" data-si=\""+o.i+"\" style=\"font:11px/1 Verdana,sans-serif;background:none;border:1px solid var(--line);color:var(--dim);padding:4px 8px;margin:2px;cursor:pointer\">"+esc(o.s.t)+" ("+o.s.g+")</button>";
+        return "<button type=\"button\" class=\"hm-relbtn\" data-si=\""+o.i+"\">"+esc(o.s.t)+" ("+o.s.g+")</button>";
       }).join("")+"</p>";
     }
     panel.innerHTML = html;
     Array.prototype.forEach.call(panel.querySelectorAll("[data-si]"), function(b){
       b.addEventListener("click", function(){ showStrand(parseInt(b.getAttribute("data-si"),10)); });
     });
+    revealPanel();
   }
 
   Array.prototype.forEach.call(mapEl.querySelectorAll(".hm-strand"), function(g){

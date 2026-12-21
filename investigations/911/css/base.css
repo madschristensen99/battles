@@ -257,6 +257,10 @@ details.legend .body p{margin:6px 0}
 .lut .lt-note{padding:0 14px 10px;font:10px/1.5 Verdana,sans-serif;color:var(--e6)}
 .lut .lt-hot{cursor:pointer}
 .lut .lt-hot:hover .lt-hit,.lut .lt-hot:focus .lt-hit{stroke:var(--accent)}
+.lut .lt-hot:focus{outline:2px solid var(--accent);outline-offset:2px}
+.lut .hm-relbtn{font:11px/1 Verdana,sans-serif;background:none;
+  border:1px solid var(--line);color:var(--dim);padding:5px 9px;margin:2px;cursor:pointer}
+.lut .hm-relbtn:hover{color:var(--ink);border-color:var(--accent)}
 .lut .lt-index{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;
   border-top:1px solid var(--line)}
 .lut .lt-index button{font:11px/1 Verdana,sans-serif;background:none;
@@ -279,5 +283,12 @@ footer.site{border-top:1px solid var(--line);padding:14px 18px;
   .layout{grid-template-columns:1fr}
   nav.rail{border-right:0;border-bottom:1px solid var(--line)}
   main{padding:18px 16px 50px}
+  /* Touch targets: index buttons meet the 44px guideline on small screens */
+  .lut .lt-index button{min-height:44px;padding:10px 14px;font-size:13px}
+  .lut .hm-relbtn{min-height:44px;padding:10px 14px;font-size:13px}
+  /* Wider invisible strand hit paths for fingers (SVG scales down on mobile) */
+  .lut .hm-strand path:nth-child(2){stroke-width:26}
+  /* Keep the evidence panel clear of the viewport edge when scrolled into view */
+  .lut .lt-panel{scroll-margin-top:16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -1706,6 +1706,21 @@ footer.site{border-top:1px solid var(--line);padding:14px 18px;
 })();
 </script>
 <script>
+// Accessibility: sync aria-expanded on all <details> summaries for screen readers.
+(function(){
+  "use strict";
+  var details = document.querySelectorAll("details");
+  Array.prototype.forEach.call(details, function(det){
+    var summary = det.querySelector("summary");
+    if (!summary) return;
+    summary.setAttribute("aria-expanded", det.open ? "true" : "false");
+    det.addEventListener("toggle", function(){
+      summary.setAttribute("aria-expanded", det.open ? "true" : "false");
+    });
+  });
+})();
+</script>
+<script>
 (function(){
 "use strict";
 var cv=document.getElementById("fmCanvas");

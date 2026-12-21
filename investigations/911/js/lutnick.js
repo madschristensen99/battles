@@ -45,7 +45,7 @@
      b:"<b>E3 · documented inconsistency.</b> A variant in which the departure from the office and the kindergarten episode are described in a different order or with different timing. The difference is in the sequence, not the core facts."},
     {label:"variant C",
      steps:["Location of departure differs","Kindergarten detail varies","Timing compressed"],
-     b:"<b>E3 · documented inconsistency.</b> A further variant that shifts where the departure is said to have occurred and compresses the timeline. Graded as an inconsistency pending the line-by-line comparison against the recordings."},
+     b:"<b>E3 · documented inconsistency.</b> A further variant that shifts where the departure is said to have occurred and compresses the timeline. Graded as an inconsistency; the line-by-line comparison is blocked on the borrow-restricted 2003 book (the 2019 Barbash talk was transcribed and mined — negative result)."},
     {label:"grading note",
      steps:["A misremembered detail is not a lie","Compare recordings before grading up","Grade the statement, not the man"],
      b:"<b>E6 · open.</b> The variants are tabulated from recorded interviews and press accounts. Before any grade is raised, the actual recordings must be compared wording-by-wording. This panel grades the inconsistency, not the man."}

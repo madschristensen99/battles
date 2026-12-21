@@ -382,6 +382,18 @@
       "relevance": "Contemporaneous non-CNN confirmation that President Bush visited the WTC pile on Sept 14 2001. Used as a negative result for the Trump Sept 14 pin: neither the article nor the Sept 14 homepage snapshot mentions Trump. The Trump row stays E2.",
       "usage": "reference-only",
       "notes": "Found via Wayback availability API on nytimes.com homepage snapshot 20010914230807; CDX prefix queries were 403/504-blocked at the time."
+    },
+    {
+      "id": "wapo-nyt-homepages-2001-09-15-16",
+      "title": "Washington Post & New York Times homepages, Sept 15-16 2001 (Wayback) - Trump pinning negatives",
+      "type": "document",
+      "source_url": "http://web.archive.org/web/20010915144925/http://www.washingtonpost.com/",
+      "rights": "unclear-verify-before-embed",
+      "rights_note": "Outlet copyright; reference-only links (no embedding, no full-text copy on the page). Snapshots: WaPo 20010915144925 and 20010917014815; NYT 20010915230740 and 20010917010932.",
+      "timestamps": "Captured Sept 15-16 2001; consulted Dec 21.",
+      "relevance": "Full-text search of all four homepages: substantial attack and Bush-in-New-York coverage, zero mentions of Donald Trump. Third and fourth independent negatives for the Sept 14 2001 Trump visit pin; row stays E2.",
+      "usage": "reference-only",
+      "notes": "Fetched via Wayback id_ raw mode; grep -i trump returned 0 matches in each."
     }
   ]
 }

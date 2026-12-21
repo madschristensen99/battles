@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "generated": "2026-12-21",
+  "contract": {
+    "purpose": "Media manifest for the 9/11 web documentary at battles/investigations/911/. Every external media item carries its source URL, license/rights status, timestamps, transcript/relevance, and whether it is embedded, downloadable, or reference-only. No arbitrary copyrighted footage is hotlinked or copied; items are embedded only when rights are cleared, public-domain, official, or clearly linked.",
+    "usage_values": [
+      "embedded",
+      "downloadable",
+      "reference-only"
+    ],
+    "rights_values": [
+      "public-domain",
+      "official",
+      "rights-cleared",
+      "unclear-verify-before-embed"
+    ],
+    "policy": "As of this manifest, all items are reference-only: the documentary currently uses original canvas/SVG/HTML visualizations and no external clips. Any future embedding requires rights verification recorded here first."
+  },
+  "items": [
+    {
+      "id": "commission-report",
+      "title": "The 9/11 Commission Report (Final Report, 2004)",
+      "type": "document",
+      "source_url": "https://911commission.gov/report/",
+      "rights": "public-domain",
+      "rights_note": "U.S. government work; official source.",
+      "timestamps": "Published July 22, 2004",
+      "relevance": "Primary official findings cited throughout Ch.1-4, 10, 11; source of the 'known unknowns' framing in Ch.11.",
+      "usage": "reference-only"
+    },
+    {
+      "id": "nist-ncstar-1",
+      "title": "NIST NCSTAR 1 — Final Report on the Collapse of the World Trade Center Towers",
+      "type": "document",
+      "source_url": "https://www.nist.gov/publications/final-report-wtc-collapse",
+      "rights": "public-domain",
+      "rights_note": "U.S. government work.",
+      "timestamps": "Published September 2005",
+      "relevance": "Structural and fire findings cited in Ch.2 and Ch.4; basis for the collapse visualizations.",
+      "usage": "reference-only"
+    },
+    {
+      "id": "nist-ncstar-1-7",
+      "title": "NIST NCSTAR 1-7 — Failure of the World Trade Center Building 7",
+      "type": "document",
+      "source_url": "https://www.nist.gov/publications/failure-world-trade-center-building-7",
+      "rights": "public-domain",
+      "rights_note": "U.S. government work.",
+      "timestamps": "Published December 2008",
+      "relevance": "WTC 7 collapse mechanics cited in Ch.4 and the Ch.11 open question on inference vs observation.",
+      "usage": "reference-only"
+    },
+    {
+      "id": "northwoods-documents",
+      "title": "Operation Northwoods declassified documents (1962 proposals, released 1997)",
+      "type": "document",
+      "source_url": "https://nsarchive.gwu.edu/briefing-book/cuba/2015-04-27/operation-northwoods-cubas-1962",
+      "rights": "public-domain",
+      "rights_note": "Declassified DoD/JCS documents; National Security Archive copy is an official-source compilation.",
+      "timestamps": "Proposals March-April 1962; released 1997",
+      "relevance": "Ch.7 prequel anchor: documented precedent for staged-incident proposals; explicitly distinguished from evidence of execution on 9/11.",
+      "usage": "reference-only"
+    },
+    {
+      "id": "phoenix-memo",
+      "title": "FBI Phoenix Memo (July 10, 2001, declassified)",
+      "type": "document",
+      "source_url": "https://www.fbi.gov/history/famous-cases/phoenix-memo",
+      "rights": "public-domain",
+      "rights_note": "U.S. government record, declassified.",
+      "timestamps": "July 10, 2001",
+      "relevance": "Ch.11 open question: one of the documented warning items weighed in the failure-vs-ignored-warning debate.",
+      "usage": "reference-only"
+    },
+    {
+      "id": "pdb-aug6",
+      "title": "President's Daily Brief — 'Bin Ladin Determined To Strike in US' (August 6, 2001)",
+      "type": "document",
+      "source_url": "https://www.cia.gov/readingroom/document/cia-rdp98-00572r000400150002-8",
+      "rights": "public-domain",
+      "rights_note": "Declassified CIA record.",
+      "timestamps": "August 6, 2001",
+      "relevance": "Ch.11 open question: documented warning item; the briefing itself is a fact, its weight is the open question.",
+      "usage": "reference-only"
+    },
+    {
+      "id": "faa-norad-transcripts",
+      "title": "FAA and NORAD air-defense transcripts, September 11, 2001",
+      "type": "transcript",
+      "source_url": "https://911digitalarchive.org/",
+      "rights": "public-domain",
+      "rights_note": "Government records; 9/11 Digital Archive aggregates official and oral-history material.",
+      "timestamps": "September 11, 2001",
+      "relevance": "Ch.1, 3, 10, 11: flight-path and controller record; basis for the morning-timeline minute-by-minute view.",
+      "usage": "reference-only"
+    },
+    {
+      "id": "celebration-video",
+      "title": "Celebration video — five men dancing after the South Tower collapse",
+      "type": "video",
+      "source_url": "https://www.ny1.com/nyc/all-boroughs/news/2016/09/09/who-were-the-dancing-israelis",
+      "rights": "unclear-verify-before-embed",
+      "rights_note": "Filmed and released by a local television crew (NY1); rights status of the original footage must be verified before any embedding. Not hotlinked in the current build.",
+      "timestamps": "Filmed September 11, 2001; released shortly after",
+      "relevance": "Ch.9 primary footage anchor: what the camera saw, graded E1 as footage; interpretation graded separately.",
+      "usage": "reference-only"
+    },
+    {
+      "id": "unsealed-epstein-docs",
+      "title": "Unsealed documents from Giuffre v. Maxwell (January 2024 release)",
+      "type": "document",
+      "source_url": "https://www.govinfo.gov/app/collection/usdist/ny",
+      "rights": "public-domain",
+      "rights_note": "Federal court filings; public record.",
+      "timestamps": "Released January 2024",
+      "relevance": "Ch.6, 8, 9: documented presence of named individuals; presence is documented, meaning is disputed and graded accordingly.",
+      "usage": "reference-only"
+    },
+    {
+      "id": "butler-testimony",
+      "title": "Major Smedley Butler testimony and the Macmillan Committee record (1933-34)",
+      "type": "document",
+      "source_url": "https://www.historyofparliamentonline.org/",
+      "rights": "public-domain",
+      "rights_note": "UK parliamentary record; US testimony reprinted in public-domain compilations.",
+      "timestamps": "November-December 1933; 1934",
+      "relevance": "Ch.7 Business Plot anchor: documented testimony whose extent is disputed; graded E2 with the dispute noted.",
+      "usage": "reference-only"
+    }
+  ]
+}

@@ -265,6 +265,43 @@
           "source": "This investigation; open question."
         }
       ]
+    },
+    {
+      "id": "ch11",
+      "title": "11 · What Remains Open",
+      "status": "draft",
+      "narration": [
+        {
+          "text": "The closing chapter does not resolve anything. It collects the questions the record genuinely leaves open, and states plainly what is documented about each and what is missing. An open question is not a failure to research; it is the honest shape of the evidence at this point.",
+          "grade": "E6",
+          "source": "This investigation; closing statement."
+        },
+        {
+          "text": "First, the record's own limits are documented. The nine-eleven Commission Report and the NIST studies state where the evidence is thin and where conclusions rest on inference. The known unknowns are documented, not hidden — a strength of the record, because an investigation that marks its own uncertainties can be checked against them.",
+          "grade": "E2",
+          "source": "9/11 Commission Report; NIST NCSTAR 1 and 1-7."
+        },
+        {
+          "text": "The morning's unanswered questions remain open: why cockpit voice and transponder anomalies were not acted on in real time. What controllers saw, and when, is documented. Whether earlier action would have changed anything remains open.",
+          "grade": "E6",
+          "source": "FAA/NORAD transcripts; 9/11 Commission Report; open question."
+        },
+        {
+          "text": "Intelligence failure or ignored warning? The documented items are facts: the Moussaoui arrest five weeks before, the August sixth Presidential daily briefing, the Phoenix memo. How to weigh them is genuinely open, and the weighing changes the story.",
+          "grade": "E6",
+          "source": "9/11 Commission Report; declassified CIA records; open question."
+        },
+        {
+          "text": "WTC seven's precise mechanics remain unsettled: the collapse is documented, and the disagreement is about inference from the same observations. And whether any named individual had foreknowledge beyond the circumstantial remains open. Presence, documents, and testimony are documented; knowledge is inferred, and the inference is where honest investigators part ways.",
+          "grade": "E6",
+          "source": "NIST NCSTAR 1-7; this investigation; open questions."
+        },
+        {
+          "text": "The closing discipline: honest uncertainty is the correct output. Every claim in this documentary has been graded. The questions above are not gaps in the research — they are the boundary of what the current record supports. The story ends here, open, so that the next evidence can move it.",
+          "grade": "E6",
+          "source": "This investigation; closing statement."
+        }
+      ]
     }
   ]
 }

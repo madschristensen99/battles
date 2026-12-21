@@ -5,7 +5,7 @@
   var elText=document.getElementById("capText"), elSrc=document.getElementById("capSrc");
   var elCount=document.getElementById("capCount");
   /* --- chapter narration audio ------------------------------------------ */
-  var VO_AVAIL=["ch0","ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","chep"];
+  var VO_AVAIL=["ch0","ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","chhm","chep"];
   var vo=new Audio(); vo.preload="none";
   var voCur=null;
   var voDur=0;

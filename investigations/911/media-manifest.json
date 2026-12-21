@@ -347,6 +347,17 @@
       "timestamps": "Synthesized 2026-12-21; 4 paragraphs, 61.0s",
       "relevance": "Voiceover for chapter 'Epilogue · The Names' per the narration.json voiceover contract; reads paragraph text verbatim with grade labels unvoiced. Caption-bar sync file.",
       "usage": "downloadable"
+    },
+    {
+      "id": "vo-chhm",
+      "title": "Hypothesis Map · The Grand Continuity — voiceover narration",
+      "type": "audio",
+      "source_url": "battles/investigations/911/audio/vo-chhm.mp3",
+      "rights": "rights-cleared",
+      "rights_note": "Generated artifact of this project: synthesized locally from narration.json with Microsoft Edge neural TTS (edge-tts, en-US-AndrewNeural). Not third-party footage; no external license applies to the recording itself.",
+      "timestamps": "Synthesized 2026-12-21; 4 paragraphs, 95.4s",
+      "relevance": "Voiceover for chapter 'Hypothesis Map · The Grand Continuity' per the narration.json voiceover contract; reads paragraph text verbatim with grade labels unvoiced. Caption-bar sync file.",
+      "usage": "downloadable"
     }
   ]
 }

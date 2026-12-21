@@ -320,6 +320,33 @@
       ]
     },
     {
+      "id": "chhm",
+      "title": "Hypothesis Map · The Grand Continuity",
+      "status": "built",
+      "narration": [
+        {
+          "text": "This is the investigation's central question, made visible. Whether the prequel threads, September eleventh, and the present form one coherent continuity architecture is neither asserted nor dismissed. Every strand on the map carries an evidence grade. Where the chain is documented, it says so plainly; where it is inference, it is labeled inference; where it is missing, the gap is preserved as a target for further investigation.",
+          "grade": "E6",
+          "source": "This investigation; hypothesis map synthesis."
+        },
+        {
+          "text": "The prequel threads are documented. Operation Northwoods — the nineteen sixty-two Joint Chiefs proposal to stage incidents and blame Cuba — was declassified, and rejected by President Kennedy's administration. The Business Plot of nineteen thirty-three is documented in testimony. The Rockefeller lineage from banking to Rockefeller Center to the World Trade Center is on the record. These are facts of the record; what they point toward is the open question.",
+          "grade": "E1",
+          "source": "Declassified Northwoods memorandum (GWU NSC Archive); Business Plot testimony; this investigation's source ledger."
+        },
+        {
+          "text": "The present anchors are documented too. Howard Lutnick's appointment as Commerce Secretary, the documented Trump and Epstein social history, and the twenty twenty-four unsealed documents are facts of the record. Whether they express a hidden architecture, or merely overlapping networks of institutions, families, and money, is genuinely unresolved — and the map keeps both readings open.",
+          "grade": "E2",
+          "source": "Commerce Department records; court records (Giuffre v. Maxwell unsealing, January twenty twenty-four); this investigation."
+        },
+        {
+          "text": "Gaps are not proof against the hypothesis. A missing link means the investigation has not yet found the evidence — not that the evidence cannot exist. Every gap on this map is a target for the next cycle of research, and the record stays open so the next evidence can move it.",
+          "grade": "E6",
+          "source": "This investigation; open question."
+        }
+      ]
+    },
+    {
       "id": "chep",
       "title": "Epilogue · The Names",
       "status": "built",

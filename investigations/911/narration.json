@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-20",
+  "generated": "2026-12-21",
   "contract": {
     "purpose": "Narration-ready scripts for the 9/11 web documentary. Each paragraph carries an evidence grade (E1-E6) and a source so captions, future voiceover, and the text layer stay synchronized and honest.",
     "grades": {
@@ -11,13 +11,28 @@
       "E5": "Advocacy interpretation graded against the record",
       "E6": "Genuinely unresolved question"
     },
-    "usage": "Captions render one paragraph at a time with its grade badge. Voiceover (future) reads `text` verbatim. Do not strip grade badges from captions."
+    "usage": "Captions render one paragraph at a time with its grade badge. Voiceover (future) reads `text` verbatim. Do not strip grade badges from captions.",
+    "voiceover": {
+      "purpose": "Voiceover-prep contract for recording narration from this file.",
+      "pace_assumption_wpm": 150,
+      "duration_formula": "words / 150 wpm, rounded to the nearest second; add 0.4s pause between paragraphs and 1.5s between chapters.",
+      "reading_rules": [
+        "Read grade labels only when the caption bar shows them; do not voice them.",
+        "Numbers and dates are written out for speech; keep them exactly as written.",
+        "Never soften a graded claim: E4/E6 wording must stay hedged, E1/E2 wording must stay flat and factual."
+      ],
+      "status_values": [
+        "built",
+        "draft",
+        "planned"
+      ]
+    }
   },
   "chapters": [
     {
       "id": "ch0",
       "title": "0 · Cold Open",
-      "status": "draft",
+      "status": "built",
       "narration": [
         {
           "text": "On the morning of September eleventh, two thousand one, four airliners were hijacked over the eastern United States. Within eighty minutes, the towers of the World Trade Center had fallen, the Pentagon was burning, and a field in Pennsylvania was empty.",
@@ -34,7 +49,7 @@
     {
       "id": "ch1",
       "title": "1 · The Morning",
-      "status": "draft",
+      "status": "built",
       "narration": [
         {
           "text": "Before any dispute, the skeleton. Four airliners were hijacked: American 11 and United 175 out of Boston, United 93 out of Newark, American 77 out of Dulles. These facts come from primary records — FAA transcripts, NORAD radar, cockpit voice recordings, and the Commission Report.",
@@ -56,7 +71,7 @@
     {
       "id": "ch2",
       "title": "2 · The Towers",
-      "status": "draft",
+      "status": "built",
       "narration": [
         {
           "text": "The towers were steel, and steel is the hinge of every argument about September eleventh. Each tower was a tube-within-tube frame: a dense ring of perimeter columns, a central core carrying the stairs and lifts, and lightweight trussed floors tying the two together.",
@@ -78,7 +93,7 @@
     {
       "id": "ch3",
       "title": "3 · Pentagon & Field",
-      "status": "draft",
+      "status": "built",
       "narration": [
         {
           "text": "Two scenes, one method. At the Pentagon, American 77 struck the west facade at nine thirty-seven. One hundred eighty-four people died: fifty-nine aboard, one hundred twenty-five in the building. The plane-impact case rests on independent lines of evidence — radar tracks, a recovered 757 wing spar and tail section, DNA identification, and eyewitnesses.",
@@ -100,7 +115,7 @@
     {
       "id": "ch4",
       "title": "4 · WTC 7",
-      "status": "draft",
+      "status": "built",
       "narration": [
         {
           "text": "Building 7 was forty-seven stories, never struck by an aircraft, and it collapsed at five twenty in the afternoon after fires started by debris burned for hours. It is the chapter where the official account and the advocacy reading diverge most sharply.",
@@ -122,7 +137,7 @@
     {
       "id": "ch5",
       "title": "5 · The Corkboard",
-      "status": "draft",
+      "status": "built",
       "narration": [
         {
           "text": "Every thread of this investigation, pinned to one board. The cards are people, organizations, and structures; the yarn strands are the connections alleged between them. Each strand carries an evidence grade. Click a card for its profile; click a strand to see why the connection is documented, alleged, disputed, or unsupported.",
@@ -139,7 +154,7 @@
     {
       "id": "ch6",
       "title": "6 · Lutnick",
-      "status": "draft",
+      "status": "built",
       "narration": [
         {
           "text": "Howard Lutnick ran Cantor Fitzgerald, the bond-trading firm whose main offices were on floors ninety-three through ninety-eight of the North Tower. Six hundred fifty-eight employees died that morning — the largest single-company loss of the day. His brother Gary was among them.",
@@ -161,7 +176,7 @@
     {
       "id": "ch7",
       "title": "7 · The Deep Lineage",
-      "status": "draft",
+      "status": "built",
       "narration": [
         {
           "text": "Before September eleventh there is a long prequel. Operation Northwoods exists as a documented artifact: a declassified nineteen-sixty-two Joint Chiefs proposal containing staged-incident concepts intended to justify war with Cuba. It was rejected by the Kennedy administration and never executed. It proves such proposals existed and reached senior levels — it does not by itself prove that anything similar happened on September eleventh.",
@@ -183,7 +198,7 @@
     {
       "id": "ch8",
       "title": "8 · The Present",
-      "status": "draft",
+      "status": "built",
       "narration": [
         {
           "text": "The prequel does not end in two thousand one. Howard Lutnick — who lost six hundred fifty-eight Cantor Fitzgerald colleagues, including his brother Gary, in the North Tower — was confirmed as United States Secretary of Commerce in February twenty twenty-five. That is a fact of the record, not an interpretation.",
@@ -210,7 +225,7 @@
     {
       "id": "ch9",
       "title": "9 · The Witnesses",
-      "status": "draft",
+      "status": "built",
       "narration": [
         {
           "text": "The witness record starts with what the camera saw and what the files recorded. Five employees of Urban Moving Systems were seen near the World Trade Center area on the morning of September eleventh, two thousand one — documented presence, not knowledge. The celebration video is primary footage: five men dancing in a New Jersey apartment after the South Tower fell.",
@@ -237,7 +252,7 @@
     {
       "id": "ch10",
       "title": "10 · The Arguments",
-      "status": "draft",
+      "status": "built",
       "narration": [
         {
           "text": "The arguments chapter starts with a documented record. FAA training files show that Hani Hanjour held a private pilot certificate, that the record contains training gaps, and that he underwent a proficiency check in two thousand. The record is a fact of the files, not an interpretation of them.",
@@ -269,7 +284,7 @@
     {
       "id": "ch11",
       "title": "11 · What Remains Open",
-      "status": "draft",
+      "status": "built",
       "narration": [
         {
           "text": "The closing chapter does not resolve anything. It collects the questions the record genuinely leaves open, and states plainly what is documented about each and what is missing. An open question is not a failure to research; it is the honest shape of the evidence at this point.",

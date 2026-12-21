@@ -126,6 +126,72 @@
       "timestamps": "November-December 1933; 1934",
       "relevance": "Ch.7 Business Plot anchor: documented testimony whose extent is disputed; graded E2 with the dispute noted.",
       "usage": "reference-only"
+    },
+    {
+      "id": "joint-inquiry-2003",
+      "title": "Joint Inquiry into Intelligence Community Activities before and after the Terrorist Attacks of September 11, 2001 (House/Senate Intelligence Committee report, 2002-2003)",
+      "type": "document",
+      "source_url": "https://www.govinfo.gov/app/details/CREC-2003-07-24",
+      "rights": "public-domain",
+      "rights_note": "U.S. government congressional record.",
+      "timestamps": "Report released July 2003",
+      "relevance": "Ch.11: the documented congressional findings on the intelligence failure vs ignored-warning debate; primary record distinct from the later Commission report.",
+      "usage": "reference-only"
+    },
+    {
+      "id": "pearl-harbour-inquiry",
+      "title": "Pearl Harbor Attack: Hearings before the Joint Committee on the Investigation of the Pearl Harbor Attack (39 volumes, 1945-1946)",
+      "type": "document",
+      "source_url": "https://www.hathitrust.org/",
+      "rights": "public-domain",
+      "rights_note": "U.S. Government Printing Office record; full text in public-domain scans.",
+      "timestamps": "Hearings 1945-1946",
+      "relevance": "Ch.7 prequel anchor: the documented advance-knowledge debate; separates strategic warning, documented intelligence failure, and deliberate-stand-down claims.",
+      "usage": "reference-only"
+    },
+    {
+      "id": "war-is-a-racket",
+      "title": "Smedley D. Butler, 'War Is a Racket' (1935)",
+      "type": "document",
+      "source_url": "https://archive.org/details/warisaracket",
+      "rights": "public-domain",
+      "rights_note": "1935 book; public-domain editions widely available. Butler's own account, not an independent record.",
+      "timestamps": "Published 1935",
+      "relevance": "Ch.7 Business Plot anchor: Butler's first-person account of the 1933 proposal; its extent is disputed and graded E2 with the dispute noted.",
+      "usage": "reference-only"
+    },
+    {
+      "id": "commerce-lutnick-bio",
+      "title": "Howard Lutnick official biography, U.S. Department of Commerce",
+      "type": "document",
+      "source_url": "https://www.commerce.gov/about/office-secretary-commerce",
+      "rights": "official",
+      "rights_note": "Official agency page; verify current wording at each citation.",
+      "timestamps": "Current administration page",
+      "relevance": "Ch.6 and Ch.8: documented public role as Commerce Secretary and the Cantor Fitzgerald record; anchors the E1 claim in the present-continuity chapter.",
+      "usage": "reference-only"
+    },
+    {
+      "id": "nine-eleven-oral-histories",
+      "title": "9/11 Digital Archive oral-history collection (first-person testimony, 2001-2003)",
+      "type": "transcript",
+      "source_url": "https://911digitalarchive.org/",
+      "rights": "official",
+      "rights_note": "Academic/official aggregation with contributor permissions; reference-only, not embedded.",
+      "timestamps": "Collected 2001-2003",
+      "relevance": "Ch.1, 3, 9: first-person testimony treated as a distinct evidence class from footage and agency files; graded separately from documents.",
+      "usage": "reference-only"
+    },
+    {
+      "id": "yamashita-gold-reference",
+      "title": "Yamashita's gold: documented wartime looting vs postwar treasure legends (reference entry)",
+      "type": "reference",
+      "source_url": "https://www.loc.gov/collections/",
+      "rights": "unclear-verify-before-embed",
+      "rights_note": "Legend-vs-record separation item. Documented looting is attested in wartime/postwar records; the treasure-map mythology is later. Verify a specific catalog entry before citing in narration.",
+      "timestamps": "Wartime looting 1942-1945; legends postwar",
+      "relevance": "Ch.7 prequel: separates documented looting, postwar recovery programs, intelligence-connected treasure claims, and unsupported mythology.",
+      "usage": "reference-only"
     }
   ]
 }

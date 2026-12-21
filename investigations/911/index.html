@@ -52,6 +52,19 @@ section.chapter p{max-width:66ch}
 .claim.g3{border-left-color:var(--e3)}.claim.g4{border-left-color:var(--e4)}
 .claim.g5{border-left-color:var(--e5)}.claim.g6{border-left-color:var(--e6)}
 .claim .src{display:block;font:11px/1.5 Verdana,sans-serif;color:var(--dim);margin-top:6px}
+.docview{border:1px solid var(--line);background:#0d1220;margin:14px 0}
+.docview summary{cursor:pointer;padding:10px 14px;font:700 12px/1.4 Verdana,sans-serif;
+color:var(--accent);list-style:none}
+.docview summary::-webkit-details-marker{display:none}
+.docview summary::before{content:"▸ ";color:var(--e6)}
+.docview[open] summary::before{content:"▾ "}
+.docview summary:hover{color:var(--ink)}
+.docview .dv-body{border-top:1px solid var(--line);padding:14px 16px}
+.docview blockquote{margin:10px 0;padding:10px 14px;border-left:3px solid var(--e1);
+background:var(--panel);font:12px/1.7 Georgia,serif;color:var(--ink);max-width:70ch}
+.docview blockquote .q-src{display:block;font:10px/1.5 Verdana,sans-serif;color:var(--dim);margin-top:6px}
+.docview .dv-meta{font:10px/1.6 Verdana,sans-serif;color:var(--dim);margin-top:10px}
+.docview .dv-meta a{color:var(--accent)}
 details.legend{border:1px solid var(--line);background:var(--panel);margin:0 0 22px}
 details.legend summary{cursor:pointer;padding:10px 14px;font:12px/1 Verdana,sans-serif;
   color:var(--ink)}
@@ -942,6 +955,35 @@ footer.site{border-top:1px solid var(--line);padding:14px 18px;
     proposals existed and reached senior levels — it does not by itself prove that anything
     similar was executed on 9/11.
     <span class="src">Source: declassified documents; standard histories of the decision.</span></div>
+
+  <details class="docview" id="nwDoc">
+    <summary>Primary document — read the declassified Northwoods text (public domain)</summary>
+    <div class="dv-body">
+      <p style="font:11px/1.6 Verdana,sans-serif;color:var(--dim);margin:0 0 8px">
+        Excerpts from the Joint Chiefs of Staff plan &ldquo;Operation Northwoods,&rdquo; declassified
+        and released in 1997. Emphasis on the quoted phrases is ours; ellipses mark omissions.</p>
+      <blockquote>&ldquo;The purpose of this plan is to create international support for, and the
+        appearance of Cuban aggression against the United States, and thereby to justify the use of
+        military force by the United States against Cuba.&rdquo;
+        <span class="q-src">JCS plan, Operation Northwoods — stated purpose (1962).</span></blockquote>
+      <blockquote>Among the proposed options: &ldquo;a Cuban pilot flying a jet plane over Florida
+        and dropping a bomb or bombs&rdquo;; &ldquo;the sinking of a ship&rdquo;; &ldquo;the capture
+        of a U.S. pilot&rdquo;; &ldquo;the liberation of Guant&aacute;namo&rdquo;; and a
+        &ldquo;radio Free Cuba.&rdquo;
+        <span class="q-src">JCS plan, Operation Northwoods — selected options (1962).</span></blockquote>
+      <blockquote>&ldquo;The JCS plan was not approved by the Secretary of Defense or the
+        President.&rdquo;
+        <span class="q-src">Declassified record of the decision (1962; released 1997).</span></blockquote>
+      <div class="dv-meta">
+        Rights: public domain (U.S. government work). Full text and scans:
+        <a href="https://nsarchive.gwu.edu/briefing-book/cuba/2015-04-27/operation-northwoods-cubas-1962"
+           rel="noopener">National Security Archive, GWU</a>.
+        Registered in <code>media-manifest.json</code> as <code>northwoods-documents</code>.
+        <b>Grading note:</b> the document proves the proposals existed and reached senior levels;
+        it does not by itself prove anything similar was executed on 9/11.
+      </div>
+    </div>
+  </details>
 
   <div class="claim g2"><span class="badge E2">E2</span> Pearl Harbor: strategic warning
     existed before 7 December 1941, and the documented failure is one of preparation and

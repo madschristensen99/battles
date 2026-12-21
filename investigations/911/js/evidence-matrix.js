@@ -11,7 +11,7 @@
     {g:"E1",t:"2 · The Towers",c:"Steel loses roughly half its strength near 550–600 °C; melting requires ~1,425–1,510 °C.",s:"NIST NCSTAR 1; materials science"},
     {g:"E1",t:"3 · Pentagon & Field",c:"UA93 crashed near Shanksville, PA at 10:03 after passengers stormed the cockpit; supported by flight-path data and air-ground recordings.",s:"FAA/NORAD transcripts; UA93 recordings"},
     {g:"E1",t:"5 · The Corkboard",c:"Cantor Fitzgerald lost 658 employees on floors 93–98 of the North Tower — the largest single-company death toll of the day.",s:"9/11 Commission Report"},
-    {g:"E1",t:"5 · The Corkboard",c:"Larry Silverstein's firm signed a 99-year lease on the WTC complex in July 2001, roughly seven weeks before the attacks.",s:"Port Authority records"},
+    {g:"E1",t:"5 · The Corkboard",c:"Larry Silverstein's firm signed a 99-year lease on the WTC complex in July 2001, roughly seven weeks before the attacks.",s:"Port Authority records; CNNfn Sept 14 2001 (Wayback)"},
     {g:"E1",t:"5 · The Corkboard",c:"Securacom/Stratesec held security and communications contracts at airports and, per accounts, at the WTC.",s:"Contract records"},
     {g:"E1",t:"5 · The Corkboard",c:"Five Urban Moving Systems workers were seen near the WTC area on the morning of 9/11; the celebration video is primary footage.",s:"Witnesses; footage"},
     {g:"E1",t:"5 · The Corkboard",c:"Jeffrey Epstein's WTC-area ties are documented in biography and court records — presence, not knowledge.",s:"Court records; biography"},

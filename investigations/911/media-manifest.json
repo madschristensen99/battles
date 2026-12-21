@@ -358,6 +358,18 @@
       "timestamps": "Synthesized 2026-12-21; 4 paragraphs, 95.4s",
       "relevance": "Voiceover for chapter 'Hypothesis Map · The Grand Continuity' per the narration.json voiceover contract; reads paragraph text verbatim with grade labels unvoiced. Caption-bar sync file.",
       "usage": "downloadable"
+    },
+    {
+      "id": "cnnfn-silverstein-2001-09-14",
+      "title": "CNNfn — \u201cWTC lease owner committed to rebuilding\u201d (Sept 14, 2001)",
+      "type": "document",
+      "source_url": "http://web.archive.org/web/20010918194925/http://cnnfn.cnn.com:80/2001/09/14/news/silverstein/",
+      "rights": "unclear-verify-before-embed",
+      "rights_note": "CNN copyright; used as a reference-only link (no embedding, no full-text copy on the page), so no license is required for the link itself. Verify before any future embedding.",
+      "timestamps": "Published Sept 14 2001, 7:58 a.m. ET; Wayback snapshot 20010918194925 (Sept 18 2001)",
+      "relevance": "Contemporaneous primary source for the WTC-lease thread: Silverstein's post-attack statements on rebuilding, the terrorism-insured 99-year lease, and four missing employees. Cited in the corkboard lease strand, the timeline, and the evidence matrix.",
+      "usage": "reference-only",
+      "notes": "Discovered via the Sept 14 2001 CNN homepage Wayback snapshot (cycle 196); snapshot fetched and content verified (cycle 197). Original URL: cnnfn.cnn.com/2001/09/14/news/silverstein/."
     }
   ]
 }

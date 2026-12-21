@@ -3317,6 +3317,7 @@ draw();
     <button type="button" id="capNext" aria-label="Next caption">Next &#8594;</button>
     <button type="button" id="capClose" aria-label="Close captions">Close</button>
     <button type="button" id="voPlay" aria-label="Play or pause chapter narration">&#9654; Play narration</button>
+    <button type="button" id="voAll" aria-pressed="false" aria-label="Play all chapters continuously" title="Chain every chapter's narration from the beginning">&#9654; Play all</button>
   </div>
 </div>
 <script>
@@ -3397,6 +3398,40 @@ draw();
     if(el&&NARR)setChapter(el.id);
     if(!voCur)syncVo();
     voTogglePlay();
+  });
+  /* --- continuous play-all-chapters mode ---------------------------------- */
+  var voAll=document.getElementById("voAll");
+  var playAll=false;
+  function voAllLabel(){
+    voAll.innerHTML=playAll?"&#9632; Stop":"&#9654; Play all";
+    voAll.setAttribute("aria-pressed",playAll?"true":"false");
+  }
+  function railIndexFor(id){
+    var secs=document.querySelectorAll("section.chapter");
+    for(var j=0;j<secs.length;j++){if(secs[j].id===id)return j;}
+    return -1;
+  }
+  function gotoChapter(id){
+    if(NARR)setChapter(id);
+    var j=railIndexFor(id);
+    if(j>=0){var rb=document.getElementById("rail").children[j];if(rb)rb.click();}
+  }
+  function startPlayAll(){
+    playAll=true;voAllLabel();
+    if(!bar.classList.contains("on"))setOn(true);
+    var begin=function(){gotoChapter("ch0");vo.play().catch(function(){});};
+    if(NARR)begin();
+    else fetch("narration.json").then(function(r){return r.json();}).then(function(d){NARR=d;begin();}).catch(function(){});
+  }
+  function stopPlayAll(){playAll=false;voAllLabel();vo.pause();}
+  voAll.addEventListener("click",function(){if(playAll)stopPlayAll();else startPlayAll();});
+  vo.addEventListener("ended",function(){
+    if(!playAll)return;
+    var k=VO_AVAIL.indexOf(curChapterId());
+    var next=(k>=0&&k<VO_AVAIL.length-1)?VO_AVAIL[k+1]:null;
+    if(!next){stopPlayAll();return;}
+    gotoChapter(next);
+    vo.play().catch(function(){});
   });
   function render(){
     if(!NARR) return;

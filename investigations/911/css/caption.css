@@ -1,0 +1,39 @@
+.capbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#14181f;border-top:1px solid #2c3442;
+  color:#e8ecf3;font:14px/1.5 system-ui,sans-serif;padding:10px 14px;display:none}
+.capbar.on{display:block}
+.capbar .cap-meta{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.capbar .cap-title{font-weight:700;font-size:13px;color:#9fb2cc}
+.capbar .cap-grade{font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px}
+.capbar .cap-grade.E1{background:#1d4ed8}.capbar .cap-grade.E2{background:#0e7490}
+.capbar .cap-grade.E3{background:#a16207}.capbar .cap-grade.E4{background:#b45309}
+.capbar .cap-grade.E5{background:#7e22ce}.capbar .cap-grade.E6{background:#475569}
+.capbar .cap-text{margin:0 0 6px}
+.capbar .cap-src{font-size:11px;color:#8b98ab;margin:0 0 6px}
+.capbar .cap-ctl{display:flex;gap:8px}
+.capbar .cap-prog{height:3px;background:#2c3442;border-radius:2px;margin:0 0 8px;overflow:hidden}
+.capbar .cap-prog>div{height:100%;width:0;background:#6ea8fe}
+.capbar button{background:#232b38;color:#e8ecf3;border:1px solid #3a4557;border-radius:6px;
+  padding:4px 12px;font:12px system-ui,sans-serif;cursor:pointer}
+.capbar button:hover{background:#2e3949}
+.capbar button:focus-visible{outline:2px solid #6ea8fe;outline-offset:1px}
+#capToggle{position:fixed;right:14px;bottom:14px;z-index:61;background:#232b38;color:#e8ecf3;
+  border:1px solid #3a4557;border-radius:8px;padding:6px 12px;font:12px system-ui,sans-serif;cursor:pointer}
+#capToggle:hover{background:#2e3949}
+#capToggle:focus-visible{outline:2px solid #6ea8fe;outline-offset:1px}
+#voToggle{position:fixed;right:14px;bottom:52px;z-index:61;background:#232b38;color:#e8ecf3;
+  border:1px solid #3a4557;border-radius:8px;padding:6px 12px;font:12px system-ui,sans-serif;cursor:pointer}
+#voToggle:hover{background:#2e3949}
+#voToggle:focus-visible{outline:2px solid #6ea8fe;outline-offset:1px}
+#voAllFixed{position:fixed;right:14px;bottom:90px;z-index:61;background:#232b38;color:#e8ecf3;
+  border:1px solid #3a4557;border-radius:8px;padding:6px 12px;font:12px system-ui,sans-serif;cursor:pointer}
+#voAllFixed:hover{background:#2e3949}
+#voAllFixed:focus-visible{outline:2px solid #6ea8fe;outline-offset:1px}
+#voResumeFixed{position:fixed;right:14px;bottom:130px;z-index:61;background:#1d2735;color:#cfe0f5;
+  border:1px solid #3a4557;border-radius:8px;padding:6px 12px;font:12px system-ui,sans-serif;cursor:pointer;
+  max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:none}
+#voResumeFixed:hover{background:#2e3949}
+#voResumeFixed:focus-visible{outline:2px solid #6ea8fe;outline-offset:1px}
+body.capbar-on #voToggle,body.capbar-on #voAllFixed,body.capbar-on #voResumeFixed{display:none}
+#voPlay:disabled{opacity:.5;cursor:default}
+@media (max-width:640px){.capbar{font-size:13px;padding:8px 10px}
+  .capbar .cap-ctl{flex-wrap:wrap}.capbar button{padding:6px 10px}}

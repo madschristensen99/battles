@@ -1726,7 +1726,24 @@ footer.site{border-top:1px solid var(--line);padding:14px 18px;
 var cv=document.getElementById("fmCanvas");
 if(!cv||!cv.getContext)return;
 var ctx=cv.getContext("2d");
-var W=cv.width,H=cv.height,PAD=26;
+var W=960,H=620,PAD=26;
+var S=1,LBL=11;
+/* DPR-aware backing store + minimum legible label size.
+   Logical layout stays 960x620; the backing store is scaled by S and
+   drawing is done under setTransform(S). LBL grows so the smallest
+   drawn label is >= 8 CSS px even on narrow phones; the effective size
+   is exposed as data-label-px for the verification tool. */
+function fitCanvas(){
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var w=cv.clientWidth||960;
+  var s=Math.max(0.5,(w/960)*dpr);
+  if(Math.abs(s-S)<0.005&&cv.width===Math.round(960*S))return;
+  S=s;cv.width=Math.round(960*S);cv.height=Math.round(620*S);
+  var cssScale=(cv.clientWidth||960)/960;
+  LBL=Math.max(11,Math.ceil(8/cssScale));
+  cv.setAttribute("data-label-px",String(Math.round(LBL*cssScale*10)/10));
+  draw(t);
+}
 var LON0=-80.2,LON1=-68.5,LAT0=37.2,LAT1=44.2;
 function px(lon){return PAD+(lon-LON0)/(LON1-LON0)*(W-2*PAD);}
 function py(lat){return H-PAD-(lat-LAT0)/(LAT1-LAT0)*(H-2*PAD);}
@@ -1796,6 +1813,7 @@ function fmtTime(t){
  return(hh<10?"0":"")+hh+":"+(mm<10?"0":"")+mm;
 }
 function draw(t){
+ ctx.setTransform(S,0,0,S,0,0);
  ctx.clearRect(0,0,W,H);
  ctx.fillStyle="#0d1220";ctx.fillRect(0,0,W,H);
  ctx.strokeStyle="rgba(90,110,160,.12)";ctx.lineWidth=1;
@@ -1811,7 +1829,7 @@ function draw(t){
  ctx.lineTo(px(COAST[0][0]),py(LAT1));ctx.closePath();
  ctx.fillStyle="#161d2e";ctx.fill();
  ctx.strokeStyle="#2a3350";ctx.stroke();
- ctx.font="11px Verdana,sans-serif";
+ ctx.font=LBL+"px Verdana,sans-serif";
  CITIES.forEach(function(c){
   var x=px(c[0]),y=py(c[1]);
   ctx.fillStyle="#5a6480";
@@ -1851,7 +1869,7 @@ function draw(t){
   ctx.beginPath();ctx.arc(x,y,5,0,6.283);ctx.fill();
   ctx.strokeStyle="#0b0e14";ctx.lineWidth=1.5;ctx.stroke();
   ctx.fillStyle=p.color;
-  ctx.font="700 11px Verdana,sans-serif";
+  ctx.font="700 "+LBL+"px Verdana,sans-serif";
   ctx.fillText(p.label,x+8,y-6);
  });
  IMPACTS.forEach(function(im){
@@ -1865,12 +1883,12 @@ function draw(t){
   ctx.globalAlpha=1;
   ctx.fillStyle="#e8e6df";
   ctx.beginPath();ctx.arc(x,y,3,0,6.283);ctx.fill();
-  ctx.font="10px Verdana,sans-serif";
+  ctx.font=LBL+"px Verdana,sans-serif";
   ctx.fillText(im.label,x+8,y+12);
  });
 }
 var T0=0,T1=130; // minutes after 08:00 EDT
-var t=0,playing=false,raf=null,lastTs=0;
+var t=0,playing=false,raf=null,lastTs=0,contT=0;
 var scrub=document.getElementById("fmScrub");
 var playBtn=document.getElementById("fmPlay");
 var timeEl=document.getElementById("fmTime");
@@ -1887,13 +1905,15 @@ function tick(ts){
  if(!playing)return;
  if(!lastTs)lastTs=ts;
  var dt=(ts-lastTs)/1000;lastTs=ts;
- setTime(t+dt*3.25,false);
- if(t>=T1){stop();return;}
+ contT+=dt*3.25; /* continuous clock; quantization must not reset it */
+ var nt=reduced?Math.round(contT/5)*5:contT; /* discrete 5-minute steps */
+ setTime(nt,false);
+ if(nt>=T1){stop();return;}
  raf=requestAnimationFrame(tick);
 }
 function play(){
  if(playing)return;
- playing=true;lastTs=0;
+ playing=true;lastTs=0;contT=t;
  playBtn.textContent="❚❚ Pause";
  playBtn.setAttribute("aria-pressed","true");
  if(t>=T1)setTime(T0,false);
@@ -1906,7 +1926,7 @@ function stop(){
  if(raf)cancelAnimationFrame(raf);
 }
 playBtn.addEventListener("click",function(){if(playing)stop();else play();});
-scrub.addEventListener("input",function(){stop();setTime(parseFloat(scrub.value),true);});
+scrub.addEventListener("input",function(){stop();var v=Math.max(T0,Math.min(T1,parseFloat(scrub.value)||0));contT=v;setTime(v,true);});
 function select(p){
  Array.prototype.forEach.call(planesEl.children,function(b){
   b.setAttribute("aria-pressed",b.getAttribute("data-id")===p.id?"true":"false");
@@ -1932,6 +1952,9 @@ cv.addEventListener("click",function(e){
   if((mx-x)*(mx-x)+(my-y)*(my-y)<169){select(PLANES[i]);return;}
  }
 });
+if("ResizeObserver" in window){new ResizeObserver(function(){fitCanvas();}).observe(cv);}
+window.addEventListener("resize",function(){fitCanvas();});
+fitCanvas();
 setTime(0,false);
 })();
 </script>

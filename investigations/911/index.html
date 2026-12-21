@@ -941,13 +941,14 @@
     statements recur across his campaigns and presidencies; and he visited the 9/11
     Memorial as President. This row is graded E2, not E1, because it bundles three claims
     and the September 14 visit has not yet been pinned to contemporaneous primary coverage.
-    A systematic Wayback CDX search of CNN.com for September 14–16, 2001 (homepage
-    snapshots, the full US-section URL index, the ALLPOLITICS index, and the main daily
-    stories) found no dedicated Trump coverage; the visit remains widely reported in
-    secondary sources. What the statements signalled politically is a separate question.
+    A systematic Wayback search of CNN.com for September 14–16, 2001 found no dedicated
+    Trump coverage: CDX queries returned nothing, and direct enumeration of CNN's own
+    daily section directories for all three days (19, 13, and 16 article slugs) contains
+    no Trump article. The visit remains widely reported in secondary sources. What the
+    statements signalled politically is a separate question.
     <span class="src">Source: news coverage; CNN Wayback archive search Sept 14–16 2001
-    returned no dedicated coverage (negative result logged). Grade raises to E1 only when
-    a contemporaneous primary source is cited.</span></div>
+    (CDX + daily directory enumeration) returned no dedicated coverage (negative result
+    logged). Grade raises to E1 only when a contemporaneous primary source is cited.</span></div>
 
   <div class="claim g2"><span class="badge E2">E2</span> Trump's awareness on the morning
     of September 11, 2001 is documented: he was told of the attacks while playing golf in
@@ -1465,8 +1466,18 @@
       is graded E2, not E1.</li>
     <li><b>Blocked path — Wayback CDX retries (Dec 21).</b> Repeated CDX queries (domain-wide
       and filtered, HTTP and HTTPS) returned gateway timeouts (504) and &ldquo;Temporarily
-      Offline&rdquo; responses. The pinning attempt is preserved as blocked, not failed; the
-      E2 grade stands until a successful query can pin the visit to a dated snapshot.</li>
+      Offline&rdquo; responses. The block was later bypassed by a different route (next
+      entry), which succeeded; the E2 grade stands.</li>
+    <li><b>Negative result — CNN daily directory enumeration, Sept 14&ndash;16 2001
+      (Dec 21, alternate route).</b> Because CDX was blocked, the pinning attempt was retried
+      through the Wayback availability API and CNN's own Apache directory listings for
+      <code>/2001/US/09/14/</code>, <code>/09/15/</code>, and <code>/09/16/</code>
+      (snapshots 20011005134655, 20011005142537, 20011005141534). The three days together
+      list 48 article slugs; none is a Trump article, and the September 14 homepage snapshot
+      and US-section index contain zero Trump mentions. This is a stronger, more direct
+      negative than the CDX result: CNN's own section directories for the window show no
+      dedicated Trump coverage. The September 14 visit remains unpinned to contemporaneous
+      CNN coverage; the row stays E2.</li>
   </ul>
 
   <p><b>Credits.</b> This investigation was built as an open, evidence-graded documentary:

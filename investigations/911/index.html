@@ -3284,6 +3284,8 @@ draw();
 .capbar .cap-text{margin:0 0 6px}
 .capbar .cap-src{font-size:11px;color:#8b98ab;margin:0 0 6px}
 .capbar .cap-ctl{display:flex;gap:8px}
+.capbar .cap-prog{height:3px;background:#2c3442;border-radius:2px;margin:0 0 8px;overflow:hidden}
+.capbar .cap-prog>div{height:100%;width:0;background:#6ea8fe}
 .capbar button{background:#232b38;color:#e8ecf3;border:1px solid #3a4557;border-radius:6px;
   padding:4px 12px;font:12px system-ui,sans-serif;cursor:pointer}
 .capbar button:hover{background:#2e3949}
@@ -3302,6 +3304,7 @@ draw();
 <button id="capToggle" type="button" aria-pressed="false" aria-controls="capbar">Captions: off</button>
 <button id="voToggle" type="button" aria-pressed="false" title="Play narration audio for the current chapter">&#9654; Listen</button>
 <div class="capbar" id="capbar" role="region" aria-label="Narration captions">
+  <div class="cap-prog" aria-hidden="true"><div id="capProgFill"></div></div>
   <div class="cap-meta">
     <span class="cap-title" id="capTitle"></span>
     <span class="cap-grade" id="capGrade"></span>
@@ -3327,6 +3330,38 @@ draw();
   var VO_AVAIL=["ch0","ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9","ch10","ch11","chep"];
   var vo=new Audio(); vo.preload="none";
   var voCur=null;
+  var voDur=0;
+  var progFill=document.getElementById("capProgFill");
+  /* --- caption–audio sync (word-count-proportional estimate) ------------ */
+  function paraWords(p){return p.text.trim().split(/\s+/).length;}
+  function estTimes(ch){
+    var times=[],t=0,i,total=0;
+    for(i=0;i<ch.narration.length;i++)total+=paraWords(ch.narration[i]);
+    var wpm=(isFinite(voDur)&&voDur>0)?total/(voDur/60):150;
+    for(i=0;i<ch.narration.length;i++){times.push(t);t+=paraWords(ch.narration[i])/wpm*60+0.4;}
+    return times;
+  }
+  function paraAt(time){
+    if(!NARR)return pIdx;
+    var times=estTimes(NARR.chapters[chIdx]),idx=0;
+    for(var i=0;i<times.length;i++){if(time>=times[i])idx=i;}
+    return idx;
+  }
+  function seekPara(i){
+    if(!NARR||!voCur)return;
+    if(!isFinite(vo.duration)||vo.duration<=0)return;
+    var times=estTimes(NARR.chapters[chIdx]);
+    try{vo.currentTime=Math.max(0,Math.min(times[i],vo.duration-0.1));}catch(e){}
+  }
+  vo.addEventListener("loadedmetadata",function(){voDur=vo.duration;});
+  window.__vo911=vo;
+  vo.addEventListener("timeupdate",function(){
+    if(vo.paused||!NARR)return;
+    if(isFinite(vo.duration)&&vo.duration>0&&progFill)progFill.style.width=(vo.currentTime/vo.duration*100)+"%";
+    if(!bar.classList.contains("on"))return;
+    var idx=paraAt(vo.currentTime);
+    if(idx!==pIdx){pIdx=idx;render();}
+  });
   var voPlay=document.getElementById("voPlay"), voTog=document.getElementById("voToggle");
   function voSrcFor(id){return VO_AVAIL.indexOf(id)>=0?"audio/vo-"+id+".mp3":null;}
   function curChapterId(){
@@ -3354,7 +3389,7 @@ draw();
   }
   vo.addEventListener("play",function(){voLabel(true);});
   vo.addEventListener("pause",function(){voLabel(false);});
-  vo.addEventListener("ended",function(){voLabel(false);});
+  vo.addEventListener("ended",function(){voLabel(false);if(progFill)progFill.style.width="0";});
   voPlay.addEventListener("click",voTogglePlay);
   voTog.addEventListener("click",function(){
     if(!bar.classList.contains("on"))setOn(true);
@@ -3376,7 +3411,7 @@ draw();
   function setChapter(id){
     if(!NARR) return;
     for(var i=0;i<NARR.chapters.length;i++){
-      if(NARR.chapters[i].id===id){chIdx=i;pIdx=0;render();syncVo();return;}
+      if(NARR.chapters[i].id===id){chIdx=i;pIdx=0;if(progFill)progFill.style.width="0";render();syncVo();return;}
     }
   }
   function setOn(on){
@@ -3401,11 +3436,11 @@ draw();
   document.getElementById("capClose").addEventListener("click",function(){setOn(false);tog.focus();});
   document.getElementById("capPrev").addEventListener("click",function(){
     if(!NARR)return; var ch=NARR.chapters[chIdx];
-    pIdx=(pIdx-1+ch.narration.length)%ch.narration.length; render();
+    pIdx=(pIdx-1+ch.narration.length)%ch.narration.length; render(); seekPara(pIdx);
   });
   document.getElementById("capNext").addEventListener("click",function(){
     if(!NARR)return; var ch=NARR.chapters[chIdx];
-    pIdx=(pIdx+1)%ch.narration.length; render();
+    pIdx=(pIdx+1)%ch.narration.length; render(); seekPara(pIdx);
   });
   document.addEventListener("keydown",function(e){
     if(!bar.classList.contains("on"))return;

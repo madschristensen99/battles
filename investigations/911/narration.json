@@ -25,7 +25,8 @@
         "built",
         "draft",
         "planned"
-      ]
+      ],
+      "caption_sync": "The caption bar estimates paragraph timing from word count scaled to the actual audio duration (proportional, not frame-accurate). Prev/Next seek the audio to the selected paragraph's estimated start."
     }
   },
   "chapters": [

@@ -1913,10 +1913,11 @@ function tick(ts){
 }
 function play(){
  if(playing)return;
- playing=true;lastTs=0;contT=t;
+ playing=true;lastTs=0;
  playBtn.textContent="❚❚ Pause";
  playBtn.setAttribute("aria-pressed","true");
  if(t>=T1)setTime(T0,false);
+ contT=t; /* seed AFTER the end-of-playback reset so replay restarts from 0 */
  raf=requestAnimationFrame(tick);
 }
 function stop(){
@@ -2322,7 +2323,6 @@ var cv=document.getElementById("ffCanvas");
 if(!cv||!cv.getContext)return;
 var ctx=cv.getContext("2d");
 var W=cv.width,H=cv.height;
-var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* --- timing model -------------------------------------------------------
    Window 17:20:50.00 -> 17:21:00.00 EDT (scrubber 0..10 s).

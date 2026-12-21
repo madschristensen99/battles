@@ -3298,11 +3298,18 @@ draw();
   border:1px solid #3a4557;border-radius:8px;padding:6px 12px;font:12px system-ui,sans-serif;cursor:pointer}
 #voToggle:hover{background:#2e3949}
 #voToggle:focus-visible{outline:2px solid #6ea8fe;outline-offset:1px}
+#voAllFixed{position:fixed;right:14px;bottom:90px;z-index:61;background:#232b38;color:#e8ecf3;
+  border:1px solid #3a4557;border-radius:8px;padding:6px 12px;font:12px system-ui,sans-serif;cursor:pointer}
+#voAllFixed:hover{background:#2e3949}
+#voAllFixed:focus-visible{outline:2px solid #6ea8fe;outline-offset:1px}
+body.capbar-on #voToggle,body.capbar-on #voAllFixed{display:none}
 #voPlay:disabled{opacity:.5;cursor:default}
-@media (max-width:640px){.capbar{font-size:13px;padding:8px 10px}}
+@media (max-width:640px){.capbar{font-size:13px;padding:8px 10px}
+  .capbar .cap-ctl{flex-wrap:wrap}.capbar button{padding:6px 10px}}
 </style>
 <button id="capToggle" type="button" aria-pressed="false" aria-controls="capbar">Captions: off</button>
 <button id="voToggle" type="button" aria-pressed="false" title="Play narration audio for the current chapter">&#9654; Listen</button>
+<button id="voAllFixed" type="button" aria-pressed="false" aria-label="Play all chapters continuously" title="Chain every chapter's narration from the beginning">&#9654; Play all</button>
 <div class="capbar" id="capbar" role="region" aria-label="Narration captions">
   <div class="cap-prog" aria-hidden="true"><div id="capProgFill"></div></div>
   <div class="cap-meta">
@@ -3401,10 +3408,16 @@ draw();
   });
   /* --- continuous play-all-chapters mode ---------------------------------- */
   var voAll=document.getElementById("voAll");
+  var voAllFixed=document.getElementById("voAllFixed");
   var playAll=false;
   function voAllLabel(){
-    voAll.innerHTML=playAll?"&#9632; Stop":"&#9654; Play all";
-    voAll.setAttribute("aria-pressed",playAll?"true":"false");
+    var html=playAll?"&#9632; Stop":"&#9654; Play all";
+    var pressed=playAll?"true":"false";
+    [voAll,voAllFixed].forEach(function(b){
+      if(!b)return;
+      b.innerHTML=html;
+      b.setAttribute("aria-pressed",pressed);
+    });
   }
   function railIndexFor(id){
     var secs=document.querySelectorAll("section.chapter");
@@ -3425,6 +3438,7 @@ draw();
   }
   function stopPlayAll(){playAll=false;voAllLabel();vo.pause();}
   voAll.addEventListener("click",function(){if(playAll)stopPlayAll();else startPlayAll();});
+  voAllFixed.addEventListener("click",function(){if(playAll)stopPlayAll();else startPlayAll();});
   vo.addEventListener("ended",function(){
     if(!playAll)return;
     var k=VO_AVAIL.indexOf(curChapterId());
@@ -3451,6 +3465,7 @@ draw();
   }
   function setOn(on){
     bar.classList.toggle("on",on);
+    document.body.classList.toggle("capbar-on",on);
     tog.setAttribute("aria-pressed",on?"true":"false");
     tog.textContent="Captions: "+(on?"on":"off");
     if(on&&!NARR){

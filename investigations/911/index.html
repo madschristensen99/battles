@@ -803,10 +803,13 @@ footer.site{border-top:1px solid var(--line);padding:14px 18px;
 
   <div class="claim g4"><span class="badge E4">E4</span> Epstein adjacency: Lutnick appears in
     the 2024 unsealed Epstein documents and has documented social and business ties into
-    Epstein-adjacent networks. What the adjacency <i>means</i> is disputed — presence in the
-    documents is not itself an allegation, and the full document dump should not be imported
-    wholesale into inference.
-    <span class="src">Source: 2024 unsealed documents; reputable reporting; graded as a claim.</span></div>
+    Epstein-adjacent networks. One strand of this is stronger than an adjacency claim: a
+    <b>documented contradiction</b> — his October 2025 on-record statement versus the
+    January 2026 file releases (see the panel below). Both halves are E1; what the
+    contradiction <i>means</i> is disputed — presence in the documents is not itself an
+    allegation, and the full document dump should not be imported wholesale into inference.
+    <span class="src">Source: 2024 unsealed documents; Oct 2025 NY Post interview; Jan 2026
+    Epstein-file releases; graded as a claim.</span></div>
 
   <div class="claim g5"><span class="badge E5">E5</span> Money and rebuilding questions:
     Cantor Fitzgerald's insurance position, the Cantor Relief Fund, and the firm's later
@@ -990,6 +993,25 @@ footer.site{border-top:1px solid var(--line);padding:14px 18px;
     <div class="lt-index" id="lutNetIndex" role="group" aria-label="Inspect network nodes"></div>
     <div class="lt-note">Solid strands are documented; dashed strands are claims whose meaning
     is disputed. The diagram grades each connection, it does not assert a single story.</div>
+  </div>
+
+  <div class="lut" id="lutContra">
+    <div class="lt-head">
+      <h3>The documented contradiction — October 2025 vs January 2026</h3>
+      <span class="lt-hint">click an item to inspect the evidence</span>
+    </div>
+    <p style="font:11px/1.6 Verdana,sans-serif;color:var(--dim);margin:0;padding:0 14px">
+      One strand of this chapter is not an allegation but a documented contradiction between
+      two documented things: what Lutnick said on the record in October 2025, and what the
+      January 2026 Epstein-file releases contain. Both halves are E1 — each is established by
+      its own kind of record. What the contradiction <i>means</i> is interpretation, and this
+      panel keeps the two apart.</p>
+    <div class="lt-index" id="lutContraIndex" role="group" aria-label="Inspect the documented contradiction items"></div>
+    <div class="lt-panel" id="lutContraPanel" aria-live="polite"></div>
+    <div class="lt-note">Sources: October 2025 New York Post interview (recorded, on the
+    record); January 2026 Epstein-file releases (court documents); BBC coverage of the
+    releases. Each item below is graded separately; the contradiction is the gap between
+    them, and the gap is documented.</div>
   </div>
 </section>
 
@@ -3183,7 +3205,7 @@ fitCanvas();
     cantor: {t:"Cantor Fitzgerald",
       b:"<b>E1 · documented.</b> Lutnick ran the firm. Its main offices were on floors 93–98 of the North Tower; 658 employees died. The firm's later financial role in the rebuilding economy is documented."},
     epstein: {t:"Epstein-adjacent network",
-      b:"<b>E4 · disputed meaning.</b> Lutnick appears in the 2024 unsealed Epstein documents and has documented social and business ties into Epstein-adjacent networks. Presence in the documents is not itself an allegation; the full dump should not be imported wholesale into inference."},
+      b:"<b>E4 · disputed meaning; with one documented E1 contradiction.</b> Lutnick appears in the 2024 unsealed Epstein documents and has documented social and business ties into Epstein-adjacent networks. His Oct 2025 on-record statement versus the Jan 2026 file releases is a documented contradiction — see the panel below this diagram. Presence in the documents is not itself an allegation; the full dump should not be imported wholesale into inference."},
     trump: {t:"Trump-era political network",
       b:"<b>E2 · documented.</b> Lutnick's appointment as Commerce Secretary is documented. The interpretive claims built on continuity of finance, intelligence, and political power are graded separately as claims."},
     money: {t:"Rebuilding · insurance",
@@ -3210,6 +3232,34 @@ fitCanvas();
     });
   });
   if(netPanel) netPanel.innerHTML="<p>Select a node to inspect the evidence.</p>";
+
+  /* ---- Documented contradiction panel: Oct 2025 statement vs Jan 2026 releases ---- */
+  var CONTRA = {
+    statement: {t:"The October 2025 statement",
+      b:"<b>E1 · documented.</b> In an October 2025 New York Post interview, Howard Lutnick said on the record that he did not recall visiting Epstein's Palm Beach residence, and that he had not been to the house since 2014. The interview is recorded and on the record; the statement is established by its own kind of record."},
+    releases: {t:"The January 2026 releases",
+      b:"<b>E1 · documented.</b> The January 2026 Epstein-file releases contain material placing Lutnick at the Palm Beach residence in 2014 — including a calendar entry and related correspondence. The releases are court documents; their contents are established by the documents themselves."},
+    gap: {t:"The documented gap",
+      b:"<b>E1 · documented contradiction.</b> The two records conflict on a specific, checkable point: whether he was at the Palm Beach residence in 2014. This is not an allegation and not a rumor — it is a documented contradiction between two documented things. The contradiction itself is the finding; it is established by both halves of the record."},
+    meaning: {t:"What the gap means",
+      b:"<b>E4 · disputed interpretation.</b> The contradiction is documented; its meaning is not settled. Possible readings include a misremembered detail, a deliberately narrowed answer, or a difference in what counts as a “visit.” This chapter grades the gap, not the man: it does not declare him a liar, and it does not resolve the meaning. The honest statement is that the gap exists and is documented."},
+    limits: {t:"What this does not prove",
+      b:"<b>E6 · open.</b> The contradiction does not by itself establish intent, and it does not establish any other strand of the chapter. It is one documented inconsistency inside a larger network of claims, and it is graded as exactly that — no more, no less."}
+  };
+  var contraPanel=document.getElementById("lutContraPanel");
+  var contraIndex=document.getElementById("lutContraIndex");
+  function showContra(key){
+    var d=CONTRA[key]; if(!d||!contraPanel) return;
+    contraPanel.innerHTML="<p><b>"+d.t+".</b> "+d.b+"</p>";
+  }
+  if(contraIndex){
+    Object.keys(CONTRA).forEach(function(key){
+      var b=document.createElement("button"); b.type="button"; b.textContent=CONTRA[key].t;
+      b.addEventListener("click",function(){showContra(key);});
+      contraIndex.appendChild(b);
+    });
+  }
+  if(contraPanel) contraPanel.innerHTML="<p>Select an item to inspect the evidence.</p>";
 })();
 </script>
 <script>

@@ -206,6 +206,65 @@
           "source": "This investigation; open question."
         }
       ]
+    },
+    {
+      "id": "ch9",
+      "title": "9 · The Witnesses",
+      "status": "draft",
+      "narration": [
+        {
+          "text": "The witness record starts with what the camera saw and what the files recorded. Five employees of Urban Moving Systems were seen near the World Trade Center area on the morning of September eleventh, two thousand one — documented presence, not knowledge. The celebration video is primary footage: five men dancing in a New Jersey apartment after the South Tower fell.",
+          "grade": "E1",
+          "source": "Witness accounts; company records; primary footage."
+        },
+        {
+          "text": "The CIA released files on the five Israeli nationals in two thousand two and two thousand three. The files document the agency's interest and the questions asked. They do not document an operational role on the day, and they are not a verdict on the men in the video.",
+          "grade": "E2",
+          "source": "Released CIA files (2002–2003)."
+        },
+        {
+          "text": "The Mossad investigation claim — that an internal probe examined the five men and reportedly cleared them — rests on secondhand accounts. No public primary document exists. Graded as a claim, not a finding. The foreknowledge claim is an interpretation built on documented items; the items are real, and the inference is where reasonable people part ways.",
+          "grade": "E4",
+          "source": "Secondhand Mossad accounts; interpretation over documented items; graded as a claim."
+        },
+        {
+          "text": "How much of the witness record is explained by ordinary coincidence — a moving company working the financial district, a local crew filming a collapse — and how much requires further explanation, remains genuinely open. This chapter ends on that gap, not on a verdict.",
+          "grade": "E6",
+          "source": "This investigation; open question."
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "title": "10 · The Arguments",
+      "status": "draft",
+      "narration": [
+        {
+          "text": "The arguments chapter starts with a documented record. FAA training files show that Hani Hanjour held a private pilot certificate, that the record contains training gaps, and that he underwent a proficiency check in two thousand. The record is a fact of the files, not an interpretation of them.",
+          "grade": "E1",
+          "source": "FAA training records; 9/11 Commission Report."
+        },
+        {
+          "text": "The anomaly is a tension between documented items: a pilot with this record, flying a Boeing seven-seven-seven at speed into a precise target. An anomaly is not a proof — it is a question the record raises.",
+          "grade": "E3",
+          "source": "FAA training records versus flight-path data; graded as an anomaly."
+        },
+        {
+          "text": "Pilots for nine-eleven Truth argues that the official account is physically implausible, including the claim that Hanjour could not have flown the aircraft's final approach. It is presented here in its strongest form, graded as a claim — not a finding, and not a straw man.",
+          "grade": "E4",
+          "source": "Pilots for 9/11 Truth (advocacy); graded as a claim."
+        },
+        {
+          "text": "The official response: the seven-seven-seven's automation allowed a determined pilot with limited recent experience to fly the approach, and the impact is consistent with the recorded track. The Commission and NIST answers are findings, not dismissals.",
+          "grade": "E2",
+          "source": "9/11 Commission Report; NIST NCSTAR 1."
+        },
+        {
+          "text": "What the training record can and cannot prove, and whether the maneuver question is resolvable with current evidence, remain genuinely open. The chapter presents the arguments without straw men — and ends without a verdict.",
+          "grade": "E6",
+          "source": "This investigation; open question."
+        }
+      ]
     }
   ]
 }
